@@ -28,39 +28,39 @@ class StructMethodRuleTest extends RuleTestCase
         $this->analyse([__DIR__ . '/../../../fixture/Struct/PHPStanRuleStruct.php'], [
             [
                 'Method setSetterNotVoid should return void',
-                123,
+                136,
             ],
             [
                 'Method getWrongGetSetTypes should return Shopware\\PayPalSDK\\Struct\\Struct but returns stdClass',
-                130,
-            ],
-            [
-                'Method setWrongGetSetTypes should have first param accept Shopware\\PayPalSDK\\Struct\\Struct but accepts stdClass',
-                135,
-            ],
-            [
-                'Method getWrongGetSetSignature should be public',
-                139,
-            ],
-            [
-                'Method getWrongGetSetSignature should return Shopware\\PayPalSDK\\Struct\\Struct but returns void',
-                139,
-            ],
-            [
-                'Method getWrongGetSetSignature should have no parameters',
-                139,
-            ],
-            [
-                'Method setWrongGetSetSignature should have a setter with one parameter',
                 143,
             ],
             [
+                'Method setWrongGetSetTypes should have first param accept Shopware\\PayPalSDK\\Struct\\Struct but accepts stdClass',
+                148,
+            ],
+            [
+                'Method getWrongGetSetSignature should be public',
+                152,
+            ],
+            [
+                'Method getWrongGetSetSignature should return Shopware\\PayPalSDK\\Struct\\Struct but returns void',
+                152,
+            ],
+            [
+                'Method getWrongGetSetSignature should have no parameters',
+                152,
+            ],
+            [
+                'Method setWrongGetSetSignature should have a setter with one parameter',
+                156,
+            ],
+            [
                 'Method getNullableCollectionGetter should not return null for a list',
-                157,
+                170,
             ],
             [
                 'Method getNullableArrayGetter should not return null for a list',
-                170,
+                183,
             ],
         ]);
     }
