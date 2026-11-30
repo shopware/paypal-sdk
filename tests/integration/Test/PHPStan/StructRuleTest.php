@@ -54,6 +54,10 @@ class StructRuleTest extends RuleTestCase
                 'Property $notNullableCollection is a collection and should be nullable',
                 39,
             ],
+            [
+                'Property $nonNullDefaultValue is nullable and should default to null',
+                46,
+            ],
         ]);
     }
 

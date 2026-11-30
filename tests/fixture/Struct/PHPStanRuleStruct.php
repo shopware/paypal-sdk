@@ -43,6 +43,8 @@ class PHPStanRuleStruct extends Struct
     /** @var string[]|null */
     protected ?array $nullableArrayGetter = null;
 
+    protected ?string $nonNullDefaultValue = 'value';
+
     public function getWrongVisibility(): string
     {
         return $this->wrongVisibility;
@@ -176,5 +178,15 @@ class PHPStanRuleStruct extends Struct
     public function setNullableArrayGetter(?array $nullableArrayGetter): void
     {
         $this->nullableArrayGetter = $nullableArrayGetter;
+    }
+
+    public function getNonNullDefaultValue(): ?string
+    {
+        return $this->nonNullDefaultValue;
+    }
+
+    public function setNonNullDefaultValue(?string $nonNullDefaultValue): void
+    {
+        $this->nonNullDefaultValue = $nonNullDefaultValue;
     }
 }

@@ -64,7 +64,7 @@ class StructRule implements Rule
 
         if (!$node->getNativeType()) {
             $errors[] = self::message($node, 'should have a native type', 'type');
-        } elseif (!$node->getNativeType()->isNull()->no() && $node->getDefault() === null) {
+        } elseif (!$node->getNativeType()->isNull()->no() && !self::defaultsToNull($node)) {
             $errors[] = self::message($node, 'is nullable and should default to null', 'default');
         } elseif ($node->getNativeType()->isNull()->no() && (new ObjectType(Collection::class))->isSuperTypeOf($node->getNativeType())->yes()) {
             $errors[] = self::message($node, 'is a collection and should be nullable', 'collection');
@@ -94,6 +94,13 @@ class StructRule implements Rule
         }
 
         return $errors;
+    }
+
+    private static function defaultsToNull(ClassPropertyNode $node): bool
+    {
+        $default = $node->getDefault();
+
+        return $default instanceof Node\Expr\ConstFetch && $default->name->toLowerString() === 'null';
     }
 
     private static function message(ClassPropertyNode $node, string $shouldMessage, string $identifier): IdentifierRuleError
