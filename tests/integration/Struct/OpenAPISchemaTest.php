@@ -153,12 +153,18 @@ class OpenAPISchemaTest extends TestCase
         foreach ($this->oa->_analysis->classes as $class => $classContext) {
             $schema = $this->schemaForSource($class);
 
-            if (!$schema || !\class_exists($class) || !\is_array($schema->properties)) {
+            if (!$schema || !\class_exists($class)) {
                 continue;
             }
 
+            // swagger-php moves the properties of a schema that extends another schema into an allOf member
+            $properties = \is_array($schema->properties) ? $schema->properties : [];
+            foreach (\is_array($schema->allOf) ? $schema->allOf : [] as $member) {
+                $properties = [...$properties, ...(\is_array($member->properties) ? $member->properties : [])];
+            }
+
             $expected = [];
-            foreach ($schema->properties as $property) {
+            foreach ($properties as $property) {
                 if ($property->nullable === true) {
                     $failures[] = $class . '::$' . $property->property . ' is nullable in the schema';
                 }

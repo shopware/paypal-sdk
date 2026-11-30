@@ -20,7 +20,7 @@ use OpenApi\Attributes as OA;
  *   token_notification_url: string,
  * }
  */
-#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_apple_pay')]
+#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_apple_pay', required: ['config'])]
 class ApplePay extends Paypal
 {
     /** @var ApplePayConfig */
