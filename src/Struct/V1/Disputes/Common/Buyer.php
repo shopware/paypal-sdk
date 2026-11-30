@@ -11,18 +11,18 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Pattern;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_disputes_common_buyer', required: ['name'])]
+#[OA\Schema(schema: 'paypal_v1_disputes_common_buyer')]
 class Buyer extends Struct
 {
     #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::NAME)]
-    protected string $name;
+    protected ?string $name = null;
 
-    public function getName(): string
+    public function getName(): ?string
     {
         return $this->name;
     }
 
-    public function setName(string $name): void
+    public function setName(?string $name): void
     {
         $this->name = $name;
     }

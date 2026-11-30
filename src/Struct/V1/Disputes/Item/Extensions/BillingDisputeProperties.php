@@ -15,17 +15,14 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperti
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperties\IncorrectTransactionAmount;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperties\PaymentByOtherMeans;
 
-#[OA\Schema(
-    schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties',
-    required: ['incorrectTransactionAmount']
-)]
+#[OA\Schema(schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties')]
 class BillingDisputeProperties extends Struct
 {
     #[OA\Property(ref: DuplicateTransaction::class)]
     protected ?DuplicateTransaction $duplicateTransaction = null;
 
     #[OA\Property(ref: IncorrectTransactionAmount::class)]
-    protected IncorrectTransactionAmount $incorrectTransactionAmount;
+    protected ?IncorrectTransactionAmount $incorrectTransactionAmount = null;
 
     #[OA\Property(ref: PaymentByOtherMeans::class)]
     protected ?PaymentByOtherMeans $paymentByOtherMeans = null;
@@ -46,12 +43,12 @@ class BillingDisputeProperties extends Struct
         $this->duplicateTransaction = $duplicateTransaction;
     }
 
-    public function getIncorrectTransactionAmount(): IncorrectTransactionAmount
+    public function getIncorrectTransactionAmount(): ?IncorrectTransactionAmount
     {
         return $this->incorrectTransactionAmount;
     }
 
-    public function setIncorrectTransactionAmount(IncorrectTransactionAmount $incorrectTransactionAmount): void
+    public function setIncorrectTransactionAmount(?IncorrectTransactionAmount $incorrectTransactionAmount): void
     {
         $this->incorrectTransactionAmount = $incorrectTransactionAmount;
     }

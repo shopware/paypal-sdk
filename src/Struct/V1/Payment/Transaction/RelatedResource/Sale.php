@@ -12,7 +12,7 @@ use Shopware\PayPalSDK\Struct\V1\Common\Value;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_sale',
-    required: ['id', 'state', 'amount', 'createTime', 'parentPayment', 'transactionFee']
+    required: ['id', 'state', 'amount', 'createTime', 'transactionFee']
 )]
 class Sale extends RelatedResource
 {

@@ -11,7 +11,7 @@ use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_refund',
-    required: ['id', 'state', 'amount', 'createTime', 'parentPayment']
+    required: ['id', 'state', 'amount', 'createTime']
 )]
 class Refund extends RelatedResource
 {

@@ -16,7 +16,7 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Offer\HistoryCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_offer',
-    required: ['buyerRequestedAmount', 'sellerOfferedAmount', 'offerType']
+    required: ['buyerRequestedAmount']
 )]
 class Offer extends Struct
 {
@@ -24,10 +24,10 @@ class Offer extends Struct
     protected Money $buyerRequestedAmount;
 
     #[OA\Property(ref: Money::class)]
-    protected Money $sellerOfferedAmount;
+    protected ?Money $sellerOfferedAmount = null;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
-    protected string $offerType;
+    protected ?string $offerType = null;
 
     #[OA\Property(type: 'array', items: new OA\Items(ref: History::class), minItems: 1, maxItems: 1000)]
     protected ?HistoryCollection $history = null;
@@ -42,22 +42,22 @@ class Offer extends Struct
         $this->buyerRequestedAmount = $buyerRequestedAmount;
     }
 
-    public function getSellerOfferedAmount(): Money
+    public function getSellerOfferedAmount(): ?Money
     {
         return $this->sellerOfferedAmount;
     }
 
-    public function setSellerOfferedAmount(Money $sellerOfferedAmount): void
+    public function setSellerOfferedAmount(?Money $sellerOfferedAmount): void
     {
         $this->sellerOfferedAmount = $sellerOfferedAmount;
     }
 
-    public function getOfferType(): string
+    public function getOfferType(): ?string
     {
         return $this->offerType;
     }
 
-    public function setOfferType(string $offerType): void
+    public function setOfferType(?string $offerType): void
     {
         $this->offerType = $offerType;
     }

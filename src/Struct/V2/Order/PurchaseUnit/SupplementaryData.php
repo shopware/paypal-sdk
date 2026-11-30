@@ -12,14 +12,14 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\SupplementaryData\Card;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\SupplementaryData\Risk;
 
-#[OA\Schema(schema: 'paypal_v2_order_purchase_unit_supplementary_data', required: ['risk'])]
+#[OA\Schema(schema: 'paypal_v2_order_purchase_unit_supplementary_data')]
 class SupplementaryData extends Struct
 {
     #[OA\Property(ref: Card::class)]
     protected ?Card $card = null;
 
     #[OA\Property(ref: Risk::class)]
-    protected Risk $risk;
+    protected ?Risk $risk = null;
 
     public function getCard(): ?Card
     {
@@ -31,12 +31,12 @@ class SupplementaryData extends Struct
         $this->card = $card;
     }
 
-    public function getRisk(): Risk
+    public function getRisk(): ?Risk
     {
         return $this->risk;
     }
 
-    public function setRisk(Risk $risk): void
+    public function setRisk(?Risk $risk): void
     {
         $this->risk = $risk;
     }

@@ -43,7 +43,7 @@ abstract class RelatedResource extends Struct
     protected ?string $receiptId = null;
 
     #[OA\Property(type: 'string')]
-    protected string $parentPayment;
+    protected ?string $parentPayment = null;
 
     #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
@@ -138,12 +138,12 @@ abstract class RelatedResource extends Struct
         $this->receiptId = $receiptId;
     }
 
-    public function getParentPayment(): string
+    public function getParentPayment(): ?string
     {
         return $this->parentPayment;
     }
 
-    public function setParentPayment(string $parentPayment): void
+    public function setParentPayment(?string $parentPayment): void
     {
         $this->parentPayment = $parentPayment;
     }

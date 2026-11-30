@@ -16,17 +16,7 @@ use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_capture',
-    required: [
-        'amount',
-        'isFinalCapture',
-        'id',
-        'state',
-        'reasonCode',
-        'parentPayment',
-        'transactionFee',
-        'createTime',
-        'updateTime',
-    ]
+    required: ['amount', 'isFinalCapture', 'id', 'state', 'transactionFee', 'createTime', 'updateTime']
 )]
 class Capture extends Struct
 {
@@ -43,10 +33,10 @@ class Capture extends Struct
     protected string $state;
 
     #[OA\Property(type: 'string')]
-    protected string $reasonCode;
+    protected ?string $reasonCode = null;
 
     #[OA\Property(type: 'string')]
-    protected string $parentPayment;
+    protected ?string $parentPayment = null;
 
     #[OA\Property(ref: TransactionFee::class)]
     protected TransactionFee $transactionFee;
@@ -100,22 +90,22 @@ class Capture extends Struct
         $this->state = $state;
     }
 
-    public function getReasonCode(): string
+    public function getReasonCode(): ?string
     {
         return $this->reasonCode;
     }
 
-    public function setReasonCode(string $reasonCode): void
+    public function setReasonCode(?string $reasonCode): void
     {
         $this->reasonCode = $reasonCode;
     }
 
-    public function getParentPayment(): string
+    public function getParentPayment(): ?string
     {
         return $this->parentPayment;
     }
 
-    public function setParentPayment(string $parentPayment): void
+    public function setParentPayment(?string $parentPayment): void
     {
         $this->parentPayment = $parentPayment;
     }

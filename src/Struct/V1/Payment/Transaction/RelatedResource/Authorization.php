@@ -11,7 +11,7 @@ use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_authorization',
-    required: ['id', 'state', 'amount', 'createTime', 'parentPayment', 'validUntil']
+    required: ['id', 'state', 'amount', 'createTime', 'validUntil']
 )]
 class Authorization extends RelatedResource
 {

@@ -13,14 +13,11 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperties;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\MerchandizeDisputeProperties;
 
-#[OA\Schema(
-    schema: 'paypal_v1_disputes_item_extensions',
-    required: ['merchantContacted', 'billingDisputeProperties']
-)]
+#[OA\Schema(schema: 'paypal_v1_disputes_item_extensions')]
 class Extensions extends Struct
 {
     #[OA\Property(type: 'boolean')]
-    protected bool $merchantContacted;
+    protected ?bool $merchantContacted = null;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected ?string $merchantContactedOutcome = null;
@@ -38,17 +35,17 @@ class Extensions extends Struct
     protected ?string $buyerContactedChannel = null;
 
     #[OA\Property(ref: BillingDisputeProperties::class)]
-    protected BillingDisputeProperties $billingDisputeProperties;
+    protected ?BillingDisputeProperties $billingDisputeProperties = null;
 
     #[OA\Property(ref: MerchandizeDisputeProperties::class)]
     protected ?MerchandizeDisputeProperties $merchandizeDisputeProperties = null;
 
-    public function isMerchantContacted(): bool
+    public function isMerchantContacted(): ?bool
     {
         return $this->merchantContacted;
     }
 
-    public function setMerchantContacted(bool $merchantContacted): void
+    public function setMerchantContacted(?bool $merchantContacted): void
     {
         $this->merchantContacted = $merchantContacted;
     }
@@ -103,12 +100,12 @@ class Extensions extends Struct
         $this->buyerContactedChannel = $buyerContactedChannel;
     }
 
-    public function getBillingDisputeProperties(): BillingDisputeProperties
+    public function getBillingDisputeProperties(): ?BillingDisputeProperties
     {
         return $this->billingDisputeProperties;
     }
 
-    public function setBillingDisputeProperties(BillingDisputeProperties $billingDisputeProperties): void
+    public function setBillingDisputeProperties(?BillingDisputeProperties $billingDisputeProperties): void
     {
         $this->billingDisputeProperties = $billingDisputeProperties;
     }

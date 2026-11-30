@@ -48,7 +48,7 @@ class SpecShapeTest extends TestCase
         static::assertSame('INV-1', $card->getLevel2()?->getInvoiceId());
         static::assertSame('48624', $level3->getShipsFromPostalCode());
         static::assertSame(2, $level3->getLineItems()->first()?->getQuantity());
-        static::assertSame('203.0.113.7', $data->getRisk()->getCustomer()?->getIpAddress());
+        static::assertSame('203.0.113.7', $data->getRisk()?->getCustomer()?->getIpAddress());
 
         $serialized = \json_decode(\json_encode($data, \JSON_THROW_ON_ERROR), true, 512, \JSON_THROW_ON_ERROR);
         static::assertIsArray($serialized);
