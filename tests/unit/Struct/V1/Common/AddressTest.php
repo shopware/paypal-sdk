@@ -41,5 +41,11 @@ class AddressTest extends TestCase
             'phone' => '0123456879',
             'line2' => 'some-line-2',
         ]];
+
+        yield [[
+            'city' => 'some-city',
+            'phone' => '0123456879',
+            'line1' => 'some-line-1',
+        ]];
     }
 }

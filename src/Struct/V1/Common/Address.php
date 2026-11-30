@@ -113,7 +113,7 @@ class Address extends Struct
         return [
             ...$data,
             ...($this->isset('line1') ? ['line1' => $this->line1] : []),
-            'line2' => $this->line2,
+            ...($this->isset('line2') ? ['line2' => $this->line2] : []),
         ];
     }
 }
