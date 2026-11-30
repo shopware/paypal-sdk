@@ -251,9 +251,10 @@ class StructTest extends TestCase
         static::assertSame(['flag' => false, 'count' => 0, 'zero' => '0', 'list' => []], $struct->jsonSerialize());
     }
 
-    public function testAssignSkipsArrayForNonArrayProperty(): void
+    public function testAssignThrowsForArrayOnNonArrayProperty(): void
     {
-        static::assertEmpty($this->cycleStruct(['id' => ['not' => 'a string']]));
+        $this->expectException(\TypeError::class);
+        (new TestStruct())->assign(['id' => ['not' => 'a string']]);
     }
 
     public function testAssignCachesOnlyCanonicalKeys(): void

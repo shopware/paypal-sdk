@@ -43,8 +43,8 @@ abstract class Struct implements \JsonSerializable
     }
 
     /**
-     * Null values keep the current value. Arrays that fit neither a nested struct, a collection
-     * nor an array property are skipped.
+     * Null values keep the current value. An empty array is skipped unless the property is a
+     * collection or accepts arrays.
      *
      * @param array<mixed> $data
      *
@@ -66,7 +66,7 @@ abstract class Struct implements \JsonSerializable
 
             if (\is_array($value)) {
                 $value = match (true) {
-                    $target === null => $acceptsArray ? $value : null,
+                    $target === null => $acceptsArray || $value !== [] ? $value : null,
                     \is_a($target, Collection::class, true) => $target::createFromAssociative($value),
                     $value === [] => null,
                     default => (new $target())->assign($value),
