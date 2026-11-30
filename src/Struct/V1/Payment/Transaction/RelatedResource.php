@@ -25,19 +25,19 @@ class RelatedResource extends Struct
     public const string REFUND = 'refund';
     public const string CAPTURE = 'capture';
 
-    #[OA\Property(ref: Sale::class)]
+    #[OA\Property(property: 'sale', ref: Sale::class)]
     protected ?Sale $sale = null;
 
-    #[OA\Property(ref: Authorization::class)]
+    #[OA\Property(property: 'authorization', ref: Authorization::class)]
     protected ?Authorization $authorization = null;
 
-    #[OA\Property(ref: Order::class)]
+    #[OA\Property(property: 'order', ref: Order::class)]
     protected ?Order $order = null;
 
-    #[OA\Property(ref: Refund::class)]
+    #[OA\Property(property: 'refund', ref: Refund::class)]
     protected ?Refund $refund = null;
 
-    #[OA\Property(ref: Capture::class)]
+    #[OA\Property(property: 'capture', ref: Capture::class)]
     protected ?Capture $capture = null;
 
     public function getSale(): ?Sale

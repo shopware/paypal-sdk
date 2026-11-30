@@ -13,7 +13,7 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Card\StoredCredential\Netwo
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_card_stored_credential',
-    required: ['paymentInitiator', 'paymentType', 'usage']
+    required: ['payment_initiator', 'payment_type', 'usage']
 )]
 class StoredCredential extends Struct
 {
@@ -28,16 +28,16 @@ class StoredCredential extends Struct
     public const string USAGE_SUBSEQUENT = 'SUBSEQUENT';
     public const string USAGE_DERIVED = 'DERIVED';
 
-    #[OA\Property(type: 'string', enum: [self::PAYMENT_INITIATOR_MERCHANT, self::PAYMENT_INITIATOR_CUSTOMER])]
+    #[OA\Property(property: 'payment_initiator', type: 'string', enum: [self::PAYMENT_INITIATOR_MERCHANT, self::PAYMENT_INITIATOR_CUSTOMER])]
     protected string $paymentInitiator;
 
-    #[OA\Property(type: 'string', enum: [self::PAYMENT_TYPE_RECURRING, self::PAYMENT_TYPE_ONE_TIME, self::PAYMENT_TYPE_UNSCHEDULED])]
+    #[OA\Property(property: 'payment_type', type: 'string', enum: [self::PAYMENT_TYPE_RECURRING, self::PAYMENT_TYPE_ONE_TIME, self::PAYMENT_TYPE_UNSCHEDULED])]
     protected string $paymentType;
 
-    #[OA\Property(type: 'string', enum: [self::USAGE_DERIVED, self::USAGE_FIRST, self::USAGE_SUBSEQUENT])]
+    #[OA\Property(property: 'usage', type: 'string', enum: [self::USAGE_DERIVED, self::USAGE_FIRST, self::USAGE_SUBSEQUENT])]
     protected string $usage;
 
-    #[OA\Property(ref: NetworkTransactionReference::class)]
+    #[OA\Property(property: 'previous_network_transaction_reference', ref: NetworkTransactionReference::class)]
     protected ?NetworkTransactionReference $previousNetworkTransactionReference = null;
 
     public function getPaymentInitiator(): string

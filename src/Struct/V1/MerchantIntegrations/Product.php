@@ -19,17 +19,17 @@ class Product extends Struct
     public const string VETTING_STATUS_APPROVED = 'APPROVED';
     public const string VETTING_STATUS_SUBSCRIBED = 'SUBSCRIBED';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'vetting_status', type: 'string')]
     protected ?string $vettingStatus = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected ?string $status = null;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
+    #[OA\Property(property: 'capabilities', type: 'array', items: new OA\Items(type: 'string'))]
     protected ?array $capabilities = null;
 
     public function getName(): string

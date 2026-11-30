@@ -18,10 +18,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_agentic_commerce_v1_customer', required: ['name'])]
 class Customer extends Struct
 {
-    #[OA\Property(ref: CustomerName::class)]
+    #[OA\Property(property: 'name', ref: CustomerName::class)]
     protected CustomerName $name;
 
-    #[OA\Property(ref: Phone::class)]
+    #[OA\Property(property: 'phone', ref: Phone::class)]
     protected ?Phone $phone = null;
 
     /**
@@ -31,6 +31,7 @@ class Customer extends Struct
      * The pattern verifies that an unquoted @ sign exists.
      */
     #[OA\Property(
+        property: 'email_address',
         type: 'string',
         maxLength: 254,
         minLength: 3,

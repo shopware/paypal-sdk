@@ -15,61 +15,61 @@ use Shopware\PayPalSDK\Struct\V1\Reporting\Money;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_item_detail')]
 class ItemDetail extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 1000, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'item_code', type: 'string', minLength: 1, maxLength: 1000, pattern: Pattern::TEXT)]
     protected ?string $itemCode = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'item_name', type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
     protected ?string $itemName = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'item_description', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::TEXT)]
     protected ?string $itemDescription = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'item_options', type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
     protected ?string $itemOptions = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'item_quantity', type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
     protected ?string $itemQuantity = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'item_unit_price', ref: Money::class)]
     protected ?Money $itemUnitPrice = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'item_amount', ref: Money::class)]
     protected ?Money $itemAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount_amount', ref: Money::class)]
     protected ?Money $discountAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'adjustment_amount', ref: Money::class)]
     protected ?Money $adjustmentAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'gift_wrap_amount', ref: Money::class)]
     protected ?Money $giftWrapAmount = null;
 
-    #[OA\Property(type: 'string', pattern: Pattern::DECIMAL)]
+    #[OA\Property(property: 'tax_percentage', type: 'string', pattern: Pattern::DECIMAL)]
     protected ?string $taxPercentage = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: TaxAmount::class), minItems: 1)]
+    #[OA\Property(property: 'tax_amounts', type: 'array', items: new OA\Items(ref: TaxAmount::class), minItems: 1)]
     protected ?TaxAmountCollection $taxAmounts = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'basic_shipping_amount', ref: Money::class)]
     protected ?Money $basicShippingAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'extra_shipping_amount', ref: Money::class)]
     protected ?Money $extraShippingAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'handling_amount', ref: Money::class)]
     protected ?Money $handlingAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'insurance_amount', ref: Money::class)]
     protected ?Money $insuranceAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'total_item_amount', ref: Money::class)]
     protected ?Money $totalItemAmount = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'invoice_number', type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
     protected ?string $invoiceNumber = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: CheckoutOption::class), minItems: 1)]
+    #[OA\Property(property: 'checkout_options', type: 'array', items: new OA\Items(ref: CheckoutOption::class), minItems: 1)]
     protected ?CheckoutOptionCollection $checkoutOptions = null;
 
     public function getItemCode(): ?string

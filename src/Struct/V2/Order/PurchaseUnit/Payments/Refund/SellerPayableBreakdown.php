@@ -13,20 +13,20 @@ use Shopware\PayPalSDK\Struct\V2\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_payments_refund_seller_payable_breakdown',
-    required: ['grossAmount', 'paypalFee', 'netAmount', 'totalRefundedAmount']
+    required: ['gross_amount', 'paypal_fee', 'net_amount', 'total_refunded_amount']
 )]
 class SellerPayableBreakdown extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'gross_amount', ref: Money::class)]
     protected Money $grossAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'paypal_fee', ref: Money::class)]
     protected Money $paypalFee;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'net_amount', ref: Money::class)]
     protected Money $netAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'total_refunded_amount', ref: Money::class)]
     protected Money $totalRefundedAmount;
 
     public function getGrossAmount(): Money

@@ -13,28 +13,28 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Shipping\Tracker\Item;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Shipping\Tracker\ItemCollection;
 
-#[OA\Schema(schema: 'paypal_v2_order_tracker', required: ['captureId', 'trackingNumber', 'carrier'])]
+#[OA\Schema(schema: 'paypal_v2_order_tracker', required: ['capture_id', 'tracking_number', 'carrier'])]
 class Tracker extends Struct
 {
     public const int MAX_LENGTH_TRACKING_NUMBER = 64;
     public const string CARRIER_OTHER = 'OTHER';
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 50, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'capture_id', type: 'string', minLength: 1, maxLength: 50, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected string $captureId;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_TRACKING_NUMBER, minLength: 1)]
+    #[OA\Property(property: 'tracking_number', type: 'string', maxLength: self::MAX_LENGTH_TRACKING_NUMBER, minLength: 1)]
     protected string $trackingNumber;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'carrier', type: 'string')]
     protected string $carrier;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 64)]
+    #[OA\Property(property: 'carrier_name_other', type: 'string', minLength: 1, maxLength: 64)]
     protected ?string $carrierNameOther = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'notify_payer', type: 'boolean')]
     protected ?bool $notifyPayer = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Item::class))]
+    #[OA\Property(property: 'items', type: 'array', items: new OA\Items(ref: Item::class))]
     protected ?ItemCollection $items = null;
 
     public function getCaptureId(): string

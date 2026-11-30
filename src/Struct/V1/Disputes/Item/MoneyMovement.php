@@ -14,23 +14,23 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_money_movement',
-    required: ['affectedParty', 'amount', 'initiatedTime', 'type', 'reason']
+    required: ['affected_party', 'amount', 'initiated_time', 'type', 'reason']
 )]
 class MoneyMovement extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'affected_party', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $affectedParty;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'amount', ref: Money::class)]
     protected Money $amount;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'initiated_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $initiatedTime;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'type', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $type;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'reason', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $reason;
 
     public function getAffectedParty(): string

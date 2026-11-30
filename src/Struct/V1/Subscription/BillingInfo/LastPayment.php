@@ -17,10 +17,10 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 #[OA\Schema(schema: 'paypal_v1_subscription_billing_info_last_payment', required: ['amount', 'time'])]
 class LastPayment extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'amount', ref: Money::class)]
     protected Money $amount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'time', type: 'string')]
     protected string $time;
 
     public function getAmount(): Money

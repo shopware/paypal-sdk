@@ -16,28 +16,28 @@ use Shopware\PayPalSDK\Struct\V1\Payment\PaymentInstruction\RecipientBankingInst
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_payment_instruction',
-    required: ['referenceNumber', 'recipientBankingInstruction', 'amount', 'paymentDueDate', 'instructionType']
+    required: ['reference_number', 'recipient_banking_instruction', 'amount', 'payment_due_date', 'instruction_type']
 )]
 class PaymentInstruction extends Struct
 {
     public const string TYPE_INVOICE = 'PAY_UPON_INVOICE';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reference_number', type: 'string')]
     protected string $referenceNumber;
 
-    #[OA\Property(ref: RecipientBankingInstruction::class)]
+    #[OA\Property(property: 'recipient_banking_instruction', ref: RecipientBankingInstruction::class)]
     protected RecipientBankingInstruction $recipientBankingInstruction;
 
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'amount', ref: Value::class)]
     protected Value $amount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_due_date', type: 'string')]
     protected string $paymentDueDate;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'instruction_type', type: 'string')]
     protected string $instructionType;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getReferenceNumber(): string

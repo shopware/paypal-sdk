@@ -20,45 +20,45 @@ use Shopware\PayPalSDK\Struct\V3\ManagedAccount\IndividualOwnerCollection;
 #[OA\Schema(
     schema: 'paypal_v3_managed_account',
     required: [
-        'accountId',
-        'legalCountryCode',
-        'businessEntity',
-        'externalId',
+        'account_id',
+        'legal_country_code',
+        'business_entity',
+        'external_id',
         'organization',
-        'primaryCurrencyCode',
-        'softDescriptor',
+        'primary_currency_code',
+        'soft_descriptor',
     ]
 )]
 class ManagedAccount extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'account_id', type: 'string')]
     protected string $accountId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'legal_country_code', type: 'string')]
     protected string $legalCountryCode;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: IndividualOwner::class))]
+    #[OA\Property(property: 'individual_owners', type: 'array', items: new OA\Items(ref: IndividualOwner::class))]
     protected ?IndividualOwnerCollection $individualOwners = null;
 
-    #[OA\Property(ref: BusinessEntity::class)]
+    #[OA\Property(property: 'business_entity', ref: BusinessEntity::class)]
     protected BusinessEntity $businessEntity;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'external_id', type: 'string')]
     protected string $externalId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'organization', type: 'string')]
     protected string $organization;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'primary_currency_code', type: 'string')]
     protected string $primaryCurrencyCode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'soft_descriptor', type: 'string')]
     protected string $softDescriptor;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Capability::class))]
+    #[OA\Property(property: 'capabilities', type: 'array', items: new OA\Items(ref: Capability::class))]
     protected ?CapabilityCollection $capabilities = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getAccountId(): string

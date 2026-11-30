@@ -15,11 +15,11 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Evidence\EvidenceInfo\TrackingInf
 #[OA\Schema(schema: 'paypal_v1_disputes_item_evidence_evidence_info')]
 class EvidenceInfo extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: TrackingInfo::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'tracking_info', type: 'array', items: new OA\Items(ref: TrackingInfo::class), minItems: 1, maxItems: 10)]
     protected ?TrackingInfoCollection $trackingInfo = null;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 100)]
+    #[OA\Property(property: 'refund_ids', type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 100)]
     protected ?array $refundIds = null;
 
     public function getTrackingInfo(): TrackingInfoCollection

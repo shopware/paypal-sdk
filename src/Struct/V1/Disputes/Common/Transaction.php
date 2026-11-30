@@ -14,41 +14,41 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_common_transaction',
-    required: ['buyerTransactionId', 'buyer', 'seller']
+    required: ['buyer_transaction_id', 'buyer', 'seller']
 )]
 class Transaction extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
+    #[OA\Property(property: 'buyer_transaction_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
     protected string $buyerTransactionId;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
+    #[OA\Property(property: 'seller_transaction_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
     protected ?string $sellerTransactionId = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
+    #[OA\Property(property: 'reference_id', type: 'string', minLength: 1, maxLength: 255)]
     protected ?string $referenceId = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'create_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $createTime = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'transaction_status', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected ?string $transactionStatus = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'gross_amount', ref: Money::class)]
     protected ?Money $grossAmount = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_COLON_HYPHEN_PIPE)]
+    #[OA\Property(property: 'invoice_number', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_COLON_HYPHEN_PIPE)]
     protected ?string $invoiceNumber = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
+    #[OA\Property(property: 'custom', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
     protected ?string $custom = null;
 
-    #[OA\Property(ref: Buyer::class)]
+    #[OA\Property(property: 'buyer', ref: Buyer::class)]
     protected Buyer $buyer;
 
-    #[OA\Property(ref: Seller::class)]
+    #[OA\Property(property: 'seller', ref: Seller::class)]
     protected Seller $seller;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Item::class), minItems: 1, maxItems: 100)]
+    #[OA\Property(property: 'items', type: 'array', items: new OA\Items(ref: Item::class), minItems: 1, maxItems: 100)]
     protected ?ItemCollection $items = null;
 
     public function getBuyerTransactionId(): string

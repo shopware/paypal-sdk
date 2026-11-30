@@ -20,28 +20,28 @@ abstract class Payment extends Struct
     public const int MAX_LENGTH_INVOICE_ID = 127;
     public const int MAX_LENGTH_NOTE_TO_PAYER = 255;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'status', readOnly: true, type: 'string')]
     protected string $status;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'id', readOnly: true, type: 'string')]
     protected string $id;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'amount', ref: Money::class)]
     protected ?Money $amount = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'custom_id', type: 'string', minLength: 1, maxLength: 127)]
     protected ?string $customId = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'create_time', type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $createTime = null;
 
-    #[OA\Property(type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'update_time', type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $updateTime = null;
 
-    #[OA\Property(ref: PaymentSupplementaryData::class)]
+    #[OA\Property(property: 'supplementary_data', ref: PaymentSupplementaryData::class)]
     protected ?PaymentSupplementaryData $supplementaryData = null;
 
     public function getStatus(): string

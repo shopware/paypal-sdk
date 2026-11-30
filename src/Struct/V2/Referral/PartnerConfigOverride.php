@@ -13,10 +13,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v2_referral_partner_config_override')]
 class PartnerConfigOverride extends Struct
 {
-    #[OA\Property(type: 'string', format: 'uri', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'return_url', type: 'string', format: 'uri', minLength: 1, maxLength: 127)]
     protected ?string $returnUrl = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'partner_logo_url', type: 'string')]
     protected ?string $partnerLogoUrl = null;
 
     public function getReturnUrl(): ?string

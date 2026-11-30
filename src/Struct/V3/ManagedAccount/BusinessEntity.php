@@ -20,32 +20,32 @@ use Shopware\PayPalSDK\Struct\V3\ManagedAccount\BusinessEntity\IncorporationDeta
 
 #[OA\Schema(
     schema: 'paypal_v3_managed_account_business_entity',
-    required: ['type', 'merchantCategoryCode', 'incorporationDetails', 'website', 'registeredBusinessAddress']
+    required: ['type', 'merchant_category_code', 'incorporation_details', 'website', 'registered_business_address']
 )]
 class BusinessEntity extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected string $type;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_category_code', type: 'string')]
     protected string $merchantCategoryCode;
 
-    #[OA\Property(ref: IncorporationDetails::class)]
+    #[OA\Property(property: 'incorporation_details', ref: IncorporationDetails::class)]
     protected IncorporationDetails $incorporationDetails;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Name::class))]
+    #[OA\Property(property: 'names', type: 'array', items: new OA\Items(ref: Name::class))]
     protected ?NameCollection $names = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Email::class))]
+    #[OA\Property(property: 'emails', type: 'array', items: new OA\Items(ref: Email::class))]
     protected ?EmailCollection $emails = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'website', type: 'string')]
     protected string $website;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'registered_business_address', ref: Address::class)]
     protected Address $registeredBusinessAddress;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PhoneNumber::class))]
+    #[OA\Property(property: 'phone_numbers', type: 'array', items: new OA\Items(ref: PhoneNumber::class))]
     protected ?PhoneNumberCollection $phoneNumbers = null;
 
     public function getType(): string

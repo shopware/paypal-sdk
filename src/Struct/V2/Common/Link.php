@@ -18,16 +18,16 @@ class Link extends Struct
     public const string RELATION_UP = 'up';
     public const string RELATION_ACTION_URL = 'action_url';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'href', type: 'string')]
     protected string $href;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'rel', type: 'string')]
     protected string $rel;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'method', type: 'string')]
     protected string $method;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'enc_type', type: 'string')]
     protected ?string $encType = null;
 
     public function getHref(): string

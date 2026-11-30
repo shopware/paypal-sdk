@@ -16,13 +16,13 @@ class Token extends AbstractPaymentSource
 {
     public const string TYPE_BILLING_AGREEMENT = 'BILLING_AGREEMENT';
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
     protected string $id;
 
-    #[OA\Property(type: 'string', enum: [self::TYPE_BILLING_AGREEMENT])]
+    #[OA\Property(property: 'type', type: 'string', enum: [self::TYPE_BILLING_AGREEMENT])]
     protected string $type = self::TYPE_BILLING_AGREEMENT;
 
-    #[OA\Property(ref: StoredPaymentSource::class)]
+    #[OA\Property(property: 'stored_payment_source', ref: StoredPaymentSource::class)]
     protected ?StoredPaymentSource $storedPaymentSource = null;
 
     public function getId(): string

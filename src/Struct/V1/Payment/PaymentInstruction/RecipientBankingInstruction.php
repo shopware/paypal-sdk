@@ -12,20 +12,20 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_payment_instruction_recipient_banking_instruction',
-    required: ['bankName', 'accountHolderName', 'internationalBankAccountNumber', 'bankIdentifierCode']
+    required: ['bank_name', 'account_holder_name', 'international_bank_account_number', 'bank_identifier_code']
 )]
 class RecipientBankingInstruction extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'bank_name', type: 'string')]
     protected string $bankName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'account_holder_name', type: 'string')]
     protected string $accountHolderName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'international_bank_account_number', type: 'string')]
     protected string $internationalBankAccountNumber;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'bank_identifier_code', type: 'string')]
     protected string $bankIdentifierCode;
 
     public function getBankName(): string

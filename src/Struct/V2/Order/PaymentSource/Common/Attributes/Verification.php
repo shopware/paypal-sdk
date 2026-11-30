@@ -16,7 +16,7 @@ class Verification extends Struct
     public const string METHOD_SCA_WHEN_REQUIRED = 'SCA_WHEN_REQUIRED';
     public const string METHOD_SCA_ALWAYS = 'SCA_ALWAYS';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'method', type: 'string')]
     protected ?string $method = null;
 
     public function getMethod(): ?string

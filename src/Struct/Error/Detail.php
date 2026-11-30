@@ -13,19 +13,19 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_error_detail')]
 class Detail extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'field', type: 'string')]
     protected ?string $field = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'value', type: 'string')]
     protected ?string $value = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'location', type: 'string')]
     protected ?string $location = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'issue', type: 'string')]
     protected ?string $issue = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected ?string $description = null;
 
     public function getField(): ?string

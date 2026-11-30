@@ -11,14 +11,14 @@ use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_refund',
-    required: ['id', 'state', 'amount', 'createTime']
+    required: ['id', 'state', 'amount', 'create_time']
 )]
 class Refund extends RelatedResource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'sale_id', type: 'string')]
     protected ?string $saleId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'capture_id', type: 'string')]
     protected ?string $captureId = null;
 
     public function getSaleId(): ?string

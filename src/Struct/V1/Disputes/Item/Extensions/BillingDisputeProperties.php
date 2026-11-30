@@ -18,19 +18,19 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperti
 #[OA\Schema(schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties')]
 class BillingDisputeProperties extends Struct
 {
-    #[OA\Property(ref: DuplicateTransaction::class)]
+    #[OA\Property(property: 'duplicate_transaction', ref: DuplicateTransaction::class)]
     protected ?DuplicateTransaction $duplicateTransaction = null;
 
-    #[OA\Property(ref: IncorrectTransactionAmount::class)]
+    #[OA\Property(property: 'incorrect_transaction_amount', ref: IncorrectTransactionAmount::class)]
     protected ?IncorrectTransactionAmount $incorrectTransactionAmount = null;
 
-    #[OA\Property(ref: PaymentByOtherMeans::class)]
+    #[OA\Property(property: 'payment_by_other_means', ref: PaymentByOtherMeans::class)]
     protected ?PaymentByOtherMeans $paymentByOtherMeans = null;
 
-    #[OA\Property(ref: CreditNotProcessed::class)]
+    #[OA\Property(property: 'credit_not_processed', ref: CreditNotProcessed::class)]
     protected ?CreditNotProcessed $creditNotProcessed = null;
 
-    #[OA\Property(ref: CanceledRecurringBilling::class)]
+    #[OA\Property(property: 'canceled_recurring_billing', ref: CanceledRecurringBilling::class)]
     protected ?CanceledRecurringBilling $canceledRecurringBilling = null;
 
     public function getDuplicateTransaction(): ?DuplicateTransaction

@@ -19,20 +19,20 @@ class ShippingOption extends Struct
 
     public const string TYPE_PICKUP = 'PICKUP';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'label', type: 'string')]
     protected string $label;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'amount', ref: Money::class)]
     protected Money $amount;
 
     /** @var self::TYPE_* */
-    #[OA\Property(type: 'string', enum: [self::TYPE_SHIPPING, self::TYPE_PICKUP])]
+    #[OA\Property(property: 'type', type: 'string', enum: [self::TYPE_SHIPPING, self::TYPE_PICKUP])]
     protected ?string $type = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'selected', type: 'boolean')]
     protected bool $selected;
 
     public function getId(): string

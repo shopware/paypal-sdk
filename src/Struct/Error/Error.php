@@ -15,31 +15,31 @@ use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 #[OA\Schema(schema: 'paypal_error')]
 class Error extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected ?string $name = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'message', type: 'string')]
     protected ?string $message = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'debug_id', type: 'string')]
     protected ?string $debugId = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Detail::class))]
+    #[OA\Property(property: 'details', type: 'array', items: new OA\Items(ref: Detail::class))]
     protected ?DetailCollection $details = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     /**
      * Only set if OAuth error occurs
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'error', type: 'string')]
     protected ?string $error = null;
 
     /**
      * Only set if OAuth error occurs
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'error_description', type: 'string')]
     protected ?string $errorDescription = null;
 
     public function getName(): ?string

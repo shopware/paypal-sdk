@@ -13,20 +13,20 @@ use Shopware\PayPalSDK\Struct\V1\Payment\Payer\PayerInfo;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_payer',
-    required: ['paymentMethod', 'status', 'payerInfo']
+    required: ['payment_method', 'status', 'payer_info']
 )]
 class Payer extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_method', type: 'string')]
     protected string $paymentMethod;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(ref: PayerInfo::class)]
+    #[OA\Property(property: 'payer_info', ref: PayerInfo::class)]
     protected PayerInfo $payerInfo;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'external_selected_funding_instrument_type', type: 'string')]
     protected ?string $externalSelectedFundingInstrumentType = null;
 
     public function getPaymentMethod(): string

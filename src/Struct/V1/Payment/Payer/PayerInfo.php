@@ -13,29 +13,29 @@ use Shopware\PayPalSDK\Struct\V1\Payment\Transaction\ItemList\ShippingAddress;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_payer_payer_info',
-    required: ['email', 'firstName', 'lastName', 'shippingAddress', 'phone', 'countryCode']
+    required: ['email', 'first_name', 'last_name', 'shipping_address', 'phone', 'country_code']
 )]
 class PayerInfo extends ExecutePayerInfo
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected string $email;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'first_name', type: 'string')]
     protected string $firstName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'last_name', type: 'string')]
     protected string $lastName;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected ?Address $billingAddress = null;
 
-    #[OA\Property(ref: ShippingAddress::class)]
+    #[OA\Property(property: 'shipping_address', ref: ShippingAddress::class)]
     protected ShippingAddress $shippingAddress;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'phone', type: 'string')]
     protected string $phone;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'country_code', type: 'string')]
     protected string $countryCode;
 
     public function getEmail(): string

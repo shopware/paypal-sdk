@@ -13,7 +13,7 @@ use Shopware\PayPalSDK\Struct\Pattern;
 #[OA\Schema(schema: 'paypal_v2_order_payment_source_p24', required: ['email'])]
 class P24 extends AbstractAPMPaymentSource
 {
-    #[OA\Property(type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::EMAIL_ADDRESS)]
+    #[OA\Property(property: 'email', type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::EMAIL_ADDRESS)]
     protected string $email;
 
     public function getEmail(): string

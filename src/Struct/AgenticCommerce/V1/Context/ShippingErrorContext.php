@@ -14,7 +14,7 @@ use Shopware\PayPalSDK\Struct\AgenticCommerce\V1\Referral\SuggestedCorrectionCol
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_shipping_error_context', required: ['specificIssue'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_shipping_error_context', required: ['specific_issue'])]
 class ShippingErrorContext extends AbstractContext
 {
     public const string ISSUE__MISSING_SHIPPING_ADDRESS = 'MISSING_SHIPPING_ADDRESS';
@@ -50,6 +50,7 @@ class ShippingErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'validation_failures',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -58,13 +59,14 @@ class ShippingErrorContext extends AbstractContext
     /**
      * Suggested address corrections
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: SuggestedCorrection::class))]
+    #[OA\Property(property: 'suggested_corrections', type: 'array', items: new OA\Items(ref: SuggestedCorrection::class))]
     protected ?SuggestedCorrectionCollection $suggestedCorrections = null;
 
     /**
      * Address validation quality score
      */
     #[OA\Property(
+        property: 'address_quality_score',
         type: 'number',
         maximum: 1,
         minimum: 0,
@@ -77,6 +79,7 @@ class ShippingErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'restricted_items',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -86,6 +89,7 @@ class ShippingErrorContext extends AbstractContext
      * Reason for shipping restriction
      */
     #[OA\Property(
+        property: 'restriction_reason',
         type: 'string',
         enum: self::RESTRICTED_REASONS,
     )]
@@ -94,19 +98,19 @@ class ShippingErrorContext extends AbstractContext
     /**
      * Whether PO Box was detected
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'po_box_detected', type: 'boolean')]
     protected ?bool $poBoxDetected = null;
 
     /**
      * Destination country code
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'destination_country', type: 'string')]
     protected ?string $destinationCountry = null;
 
     /**
      * Restricted region identifier
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'restricted_region', type: 'string')]
     protected ?string $restrictedRegion = null;
 
     /**
@@ -115,6 +119,7 @@ class ShippingErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'supported_countries',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -123,7 +128,7 @@ class ShippingErrorContext extends AbstractContext
     /**
      * Address string that failed validation
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'provided_address', type: 'string')]
     protected ?string $providedAddress = null;
 
     /**

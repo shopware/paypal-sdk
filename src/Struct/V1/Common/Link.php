@@ -13,16 +13,16 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_common_link', required: ['href', 'rel', 'method'])]
 class Link extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'href', type: 'string')]
     protected string $href;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'rel', type: 'string')]
     protected string $rel;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'method', type: 'string')]
     protected string $method;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'enc_type', type: 'string')]
     protected ?string $encType = null;
 
     public function getHref(): string

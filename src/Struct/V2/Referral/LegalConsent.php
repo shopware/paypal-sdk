@@ -16,10 +16,10 @@ class LegalConsent extends Struct
 {
     public const string CONSENT_TYPE_SHARE_DATA = 'SHARE_DATA_CONSENT';
 
-    #[OA\Property(type: 'string', default: self::CONSENT_TYPE_SHARE_DATA, enum: [self::CONSENT_TYPE_SHARE_DATA], minLength: 1, maxLength: 127, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'type', type: 'string', default: self::CONSENT_TYPE_SHARE_DATA, enum: [self::CONSENT_TYPE_SHARE_DATA], minLength: 1, maxLength: 127, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
     protected string $type = self::CONSENT_TYPE_SHARE_DATA;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'granted', type: 'boolean')]
     protected bool $granted;
 
     public function getType(): string

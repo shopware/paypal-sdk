@@ -11,10 +11,10 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
-#[OA\Schema(schema: 'paypal_v1_disputes_item_refund_details', required: ['allowedRefundAmount'])]
+#[OA\Schema(schema: 'paypal_v1_disputes_item_refund_details', required: ['allowed_refund_amount'])]
 class RefundDetails extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'allowed_refund_amount', ref: Money::class)]
     protected Money $allowedRefundAmount;
 
     public function getAllowedRefundAmount(): Money

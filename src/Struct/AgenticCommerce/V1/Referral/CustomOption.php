@@ -13,16 +13,16 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_custom_option', required: ['name', 'value', 'priceModifier'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_custom_option', required: ['name', 'value', 'price_modifier'])]
 class CustomOption extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'value', type: 'string')]
     protected string $value;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'price_modifier', type: 'string')]
     protected string $priceModifier;
 
     public function getName(): string

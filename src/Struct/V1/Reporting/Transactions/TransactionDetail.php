@@ -13,25 +13,25 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_transaction_detail')]
 class TransactionDetail extends Struct
 {
-    #[OA\Property(ref: TransactionInfo::class)]
+    #[OA\Property(property: 'transaction_info', ref: TransactionInfo::class)]
     protected ?TransactionInfo $transactionInfo = null;
 
-    #[OA\Property(ref: PayerInfo::class)]
+    #[OA\Property(property: 'payer_info', ref: PayerInfo::class)]
     protected ?PayerInfo $payerInfo = null;
 
-    #[OA\Property(ref: ShippingInfo::class)]
+    #[OA\Property(property: 'shipping_info', ref: ShippingInfo::class)]
     protected ?ShippingInfo $shippingInfo = null;
 
-    #[OA\Property(ref: CartInfo::class)]
+    #[OA\Property(property: 'cart_info', ref: CartInfo::class)]
     protected ?CartInfo $cartInfo = null;
 
-    #[OA\Property(ref: StoreInfo::class)]
+    #[OA\Property(property: 'store_info', ref: StoreInfo::class)]
     protected ?StoreInfo $storeInfo = null;
 
-    #[OA\Property(ref: AuctionInfo::class)]
+    #[OA\Property(property: 'auction_info', ref: AuctionInfo::class)]
     protected ?AuctionInfo $auctionInfo = null;
 
-    #[OA\Property(ref: IncentiveInfo::class)]
+    #[OA\Property(property: 'incentive_info', ref: IncentiveInfo::class)]
     protected ?IncentiveInfo $incentiveInfo = null;
 
     public function getTransactionInfo(): ?TransactionInfo

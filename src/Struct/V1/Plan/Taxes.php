@@ -16,10 +16,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_plan_taxes', required: ['percentage', 'inclusive'])]
 class Taxes extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'percentage', type: 'string')]
     protected string $percentage;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'inclusive', type: 'boolean')]
     protected bool $inclusive;
 
     public function getPercentage(): string

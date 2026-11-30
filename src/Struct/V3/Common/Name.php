@@ -13,19 +13,19 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v3_common_name', required: ['id', 'type'])]
 class Name extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'given_name', type: 'string', maxLength: 140)]
     protected ?string $givenName = null;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'surname', type: 'string', maxLength: 140)]
     protected ?string $surname = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'business_name', type: 'string')]
     protected ?string $businessName = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected string $type;
 
     public function getId(): string

@@ -15,7 +15,7 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_referral_meta_data',
-    required: ['costImpact', 'priority', 'waist', 'autoApplicable', 'estimatedTime', 'redirectRequired']
+    required: ['cost_impact', 'priority', 'waist', 'auto_applicable', 'estimated_time', 'redirect_required']
 )]
 class MetaData extends Struct
 {
@@ -23,22 +23,22 @@ class MetaData extends Struct
     public const string PRIORITY__MEDIUM = 'MEDIUM';
     public const string PRIORITY__LOW = 'LOW';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'cost_impact', type: 'string')]
     protected string $costImpact;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'priority', type: 'string')]
     protected string $priority;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'waist', type: 'string')]
     protected string $waist;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'auto_applicable', type: 'boolean')]
     protected bool $autoApplicable;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'estimated_time', type: 'string')]
     protected string $estimatedTime;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'redirect_required', type: 'boolean')]
     protected bool $redirectRequired;
 
     public function getCostImpact(): string

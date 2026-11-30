@@ -13,14 +13,14 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Common\Transaction;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties_duplicate_transaction',
-    required: ['receivedDuplicate', 'originalTransaction']
+    required: ['received_duplicate', 'original_transaction']
 )]
 class DuplicateTransaction extends Struct
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'received_duplicate', type: 'boolean')]
     protected bool $receivedDuplicate;
 
-    #[OA\Property(ref: Transaction::class)]
+    #[OA\Property(property: 'original_transaction', ref: Transaction::class)]
     protected Transaction $originalTransaction;
 
     public function isReceivedDuplicate(): bool

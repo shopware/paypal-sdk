@@ -16,13 +16,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_agentic_commerce_v1_applied_coupon')]
 class AppliedCoupon extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'code', type: 'string')]
     protected ?string $code = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected ?string $description = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount_amount', ref: Money::class)]
     protected ?Money $discountAmount = null;
 
     public function getCode(): ?string

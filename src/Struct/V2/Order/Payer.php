@@ -14,22 +14,22 @@ use Shopware\PayPalSDK\Struct\V2\Common\Address;
 use Shopware\PayPalSDK\Struct\V2\Common\Name;
 use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Phone;
 
-#[OA\Schema(schema: 'paypal_v2_order_payer', required: ['name', 'emailAddress'])]
+#[OA\Schema(schema: 'paypal_v2_order_payer', required: ['name', 'email_address'])]
 class Payer extends Struct
 {
-    #[OA\Property(ref: Name::class)]
+    #[OA\Property(property: 'name', ref: Name::class)]
     protected Name $name;
 
-    #[OA\Property(type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::CONTAINS_EMAIL_ADDRESS)]
+    #[OA\Property(property: 'email_address', type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::CONTAINS_EMAIL_ADDRESS)]
     protected string $emailAddress;
 
-    #[OA\Property(type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
+    #[OA\Property(property: 'payer_id', type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
     protected ?string $payerId = null;
 
-    #[OA\Property(ref: Phone::class)]
+    #[OA\Property(property: 'phone', ref: Phone::class)]
     protected ?Phone $phone = null;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'address', ref: Address::class)]
     protected ?Address $address = null;
 
     public function getName(): Name

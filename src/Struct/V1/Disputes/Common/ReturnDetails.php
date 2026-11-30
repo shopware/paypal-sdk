@@ -13,23 +13,23 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_common_return_details',
-    required: ['returnTime', 'mode', 'receipt', 'returnConfirmationNumber', 'returned']
+    required: ['return_time', 'mode', 'receipt', 'return_confirmation_number', 'returned']
 )]
 class ReturnDetails extends Struct
 {
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'return_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $returnTime;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_UNDERSCORE)]
+    #[OA\Property(property: 'mode', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_UNDERSCORE)]
     protected string $mode;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'receipt', type: 'boolean')]
     protected bool $receipt;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_COLON_HYPHEN)]
+    #[OA\Property(property: 'return_confirmation_number', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_COLON_HYPHEN)]
     protected string $returnConfirmationNumber;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'returned', type: 'boolean')]
     protected bool $returned;
 
     public function getReturnTime(): string

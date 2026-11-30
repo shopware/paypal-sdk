@@ -16,25 +16,25 @@ use Shopware\PayPalSDK\Struct\Struct;
 )]
 class Details extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'subtotal', type: 'string')]
     protected string $subtotal;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'shipping', type: 'string')]
     protected ?string $shipping = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tax', type: 'string')]
     protected ?string $tax = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'handling_fee', type: 'string')]
     protected ?string $handlingFee = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'shipping_discount', type: 'string')]
     protected ?string $shippingDiscount = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'discount', type: 'string')]
     protected ?string $discount = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'insurance', type: 'string')]
     protected ?string $insurance = null;
 
     public function getSubtotal(): string

@@ -10,17 +10,17 @@ namespace Shopware\PayPalSDK\Struct\V1\Webhook;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_webhook_application_context', required: ['eventContext'])]
+#[OA\Schema(schema: 'paypal_v1_webhook_application_context', required: ['event_context'])]
 class ApplicationContext extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'actor', type: 'string')]
     protected ?string $actor = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'event_context', type: 'string')]
     protected string $eventContext;
 
     /** @var list<string> */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
+    #[OA\Property(property: 'event_targets', type: 'array', items: new OA\Items(type: 'string'))]
     protected ?array $eventTargets = null;
 
     public function getActor(): ?string

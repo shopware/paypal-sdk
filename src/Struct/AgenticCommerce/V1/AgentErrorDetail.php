@@ -19,13 +19,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 )]
 class AgentErrorDetail extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'field', type: 'string')]
     protected string $field;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'issue', type: 'string')]
     protected string $issue;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected string $description;
 
     public function getField(): string

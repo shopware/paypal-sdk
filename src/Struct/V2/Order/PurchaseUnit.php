@@ -23,40 +23,40 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\SupplementaryData;
 #[OA\Schema(schema: 'paypal_v2_order_purchase_unit')]
 class PurchaseUnit extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 256)]
+    #[OA\Property(property: 'reference_id', type: 'string', minLength: 1, maxLength: 256)]
     protected ?string $referenceId = null;
 
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected ?Amount $amount = null;
 
-    #[OA\Property(ref: Payee::class)]
+    #[OA\Property(property: 'payee', ref: Payee::class)]
     protected ?Payee $payee = null;
 
-    #[OA\Property(ref: PaymentInstruction::class)]
+    #[OA\Property(property: 'payment_instruction', ref: PaymentInstruction::class)]
     protected ?PaymentInstruction $paymentInstruction = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 3000)]
+    #[OA\Property(property: 'description', type: 'string', minLength: 1, maxLength: 3000)]
     protected ?string $description = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
+    #[OA\Property(property: 'custom_id', type: 'string', minLength: 1, maxLength: 255)]
     protected ?string $customId = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'invoice_id', type: 'string', minLength: 1, maxLength: 127)]
     protected ?string $invoiceId = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Item::class))]
+    #[OA\Property(property: 'items', type: 'array', items: new OA\Items(ref: Item::class))]
     protected ?ItemCollection $items = null;
 
-    #[OA\Property(ref: Shipping::class)]
+    #[OA\Property(property: 'shipping', ref: Shipping::class)]
     protected ?Shipping $shipping = null;
 
-    #[OA\Property(ref: Payments::class)]
+    #[OA\Property(property: 'payments', ref: Payments::class)]
     protected ?Payments $payments = null;
 
-    #[OA\Property(ref: SupplementaryData::class)]
+    #[OA\Property(property: 'supplementary_data', ref: SupplementaryData::class)]
     protected ?SupplementaryData $supplementaryData = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ShippingOption::class))]
+    #[OA\Property(property: 'shipping_options', type: 'array', items: new OA\Items(ref: ShippingOption::class))]
     protected ?ShippingOptionCollection $shippingOptions = null;
 
     public function getReferenceId(): ?string

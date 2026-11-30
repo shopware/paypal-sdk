@@ -16,38 +16,38 @@ use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_capture',
-    required: ['amount', 'isFinalCapture', 'id', 'state', 'transactionFee', 'createTime', 'updateTime']
+    required: ['amount', 'is_final_capture', 'id', 'state', 'transaction_fee', 'create_time', 'update_time']
 )]
 class Capture extends Struct
 {
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected Amount $amount;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'is_final_capture', type: 'boolean')]
     protected bool $isFinalCapture;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected string $state;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reason_code', type: 'string')]
     protected ?string $reasonCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'parent_payment', type: 'string')]
     protected ?string $parentPayment = null;
 
-    #[OA\Property(ref: TransactionFee::class)]
+    #[OA\Property(property: 'transaction_fee', ref: TransactionFee::class)]
     protected TransactionFee $transactionFee;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getAmount(): Amount

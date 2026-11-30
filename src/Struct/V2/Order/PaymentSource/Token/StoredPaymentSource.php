@@ -12,17 +12,17 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_token_stored_payment_source',
-    required: ['paymentInitiator', 'paymentType', 'usage']
+    required: ['payment_initiator', 'payment_type', 'usage']
 )]
 class StoredPaymentSource extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_initiator', type: 'string')]
     protected string $paymentInitiator;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_type', type: 'string')]
     protected string $paymentType;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'usage', type: 'string')]
     protected string $usage;
 
     public function getPaymentInitiator(): string

@@ -14,7 +14,7 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\PaymentInstruction\PlatformF
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_payment_instruction',
-    required: ['disbursementMode', 'payeePricingTierId', 'payeeReceivableFxRateId']
+    required: ['disbursement_mode', 'payee_pricing_tier_id', 'payee_receivable_fx_rate_id']
 )]
 class PaymentInstruction extends Struct
 {
@@ -28,19 +28,19 @@ class PaymentInstruction extends Struct
     public const int MAX_LENGTH_PAYEE_PRICING_TIER_ID = 20;
     public const int MAX_LENGTH_PAYEE_RECEIVABLE_FX_RATE_ID = 4000;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PlatformFee::class), maxItems: 1)]
+    #[OA\Property(property: 'platform_fees', type: 'array', items: new OA\Items(ref: PlatformFee::class), maxItems: 1)]
     protected ?PlatformFeeCollection $platformFees = null;
 
     /**
      * @phpstan-var self::DISBURSEMENT_MODE_INSTANT|self::DISBURSEMENT_MODE_DELAYED
      */
-    #[OA\Property(type: 'string', enum: self::DISBURSEMENT_MODES)]
+    #[OA\Property(property: 'disbursement_mode', type: 'string', enum: self::DISBURSEMENT_MODES)]
     protected string $disbursementMode;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_PAYEE_PRICING_TIER_ID, minLength: 1)]
+    #[OA\Property(property: 'payee_pricing_tier_id', type: 'string', maxLength: self::MAX_LENGTH_PAYEE_PRICING_TIER_ID, minLength: 1)]
     protected string $payeePricingTierId;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_PAYEE_RECEIVABLE_FX_RATE_ID, minLength: 1)]
+    #[OA\Property(property: 'payee_receivable_fx_rate_id', type: 'string', maxLength: self::MAX_LENGTH_PAYEE_RECEIVABLE_FX_RATE_ID, minLength: 1)]
     protected string $payeeReceivableFxRateId;
 
     public function getPlatformFees(): PlatformFeeCollection

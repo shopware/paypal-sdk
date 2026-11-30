@@ -24,7 +24,7 @@ use OpenApi\Attributes as OA;
 class ApplePay extends Paypal
 {
     /** @var ApplePayConfig */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'mixed'))]
+    #[OA\Property(property: 'config', type: 'array', items: new OA\Items(type: 'mixed'))]
     protected array $config;
 
     /**

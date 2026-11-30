@@ -28,7 +28,7 @@ class PrivacyConsentValue extends Struct implements ValueInterface
     /**
      * Whether privacy policy was consented to
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'consented', type: 'boolean')]
     protected bool $consented;
 
     /**
@@ -37,6 +37,7 @@ class PrivacyConsentValue extends Struct implements ValueInterface
      * @var string[]
      */
     #[OA\Property(
+        property: 'consent_types',
         type: 'array',
         items: new OA\Items(type: 'string'),
         enum: [self::CONSENT_TYPE__ANALYTICS, self::CONSENT_TYPE__THIRD_PARTY_SHARING, self::CONSENT_TYPE__DATA_PROCESSING, self::CONSENT_TYPE__MARKETING]
@@ -46,13 +47,13 @@ class PrivacyConsentValue extends Struct implements ValueInterface
     /**
      * Privacy policy version
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'policy_version', type: 'string')]
     protected ?string $policyVersion = null;
 
     /**
      * When consent was given
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'consent_date', type: 'string')]
     protected ?string $consentDate = null;
 
     public function isConsented(): bool

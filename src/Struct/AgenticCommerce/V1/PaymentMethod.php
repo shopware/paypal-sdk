@@ -41,6 +41,7 @@ class PaymentMethod extends Struct
      * Payment method type - only PayPal is supported by this API
      */
     #[OA\Property(
+        property: 'type',
         type: 'string',
         enum: ['paypal']
     )]
@@ -49,19 +50,19 @@ class PaymentMethod extends Struct
     /**
      * PayPal payment token from cart creation or customer approval
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'token', type: 'string')]
     protected ?string $token = null;
 
     /**
      * PayPal payer identifier provided after customer approval
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payer_id', type: 'string')]
     protected ?string $payerId = null;
 
     /**
      * URL used to inform merchant that the PayPal buyer approved the order
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'approval_url', type: 'string')]
     protected ?string $approvalUrl = null;
 
     public function getType(): string

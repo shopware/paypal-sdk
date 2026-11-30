@@ -13,11 +13,11 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v2_order_purchase_unit_payments_common_seller_protection', required: ['status'])]
 class SellerProtection extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
+    #[OA\Property(property: 'dispute_categories', type: 'array', items: new OA\Items(type: 'string'))]
     protected ?array $disputeCategories = null;
 
     public function getStatus(): string

@@ -12,10 +12,10 @@ use Shopware\PayPalSDK\Struct\Pattern;
 
 abstract class AbstractAPMPaymentSource extends AbstractPaymentSource
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 300)]
+    #[OA\Property(property: 'name', type: 'string', minLength: 1, maxLength: 300)]
     protected ?string $name = null;
 
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
+    #[OA\Property(property: 'country_code', type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
     protected ?string $countryCode = null;
 
     public function getName(): ?string

@@ -13,14 +13,14 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties_common_agreed_refund_details',
-    required: ['merchantAgreedRefund', 'merchantAgreedRefundTime']
+    required: ['merchant_agreed_refund', 'merchant_agreed_refund_time']
 )]
 class AgreedRefundDetails extends Struct
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'merchant_agreed_refund', type: 'boolean')]
     protected bool $merchantAgreedRefund;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'merchant_agreed_refund_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $merchantAgreedRefundTime;
 
     public function isMerchantAgreedRefund(): bool

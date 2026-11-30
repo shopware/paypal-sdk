@@ -12,7 +12,7 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_token',
-    required: ['accessToken', 'tokenType', 'expiresIn', 'expireDateTime']
+    required: ['access_token', 'token_type', 'expires_in', 'expire_date_time']
 )]
 class Token extends Struct
 {
@@ -22,42 +22,42 @@ class Token extends Struct
      * Scopes expressed in the form of resource URL endpoints. The value of the scope parameter
      * is expressed as a list of space-delimited, case-sensitive strings.
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'scope', type: 'string')]
     protected ?string $scope = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'nonce', type: 'string')]
     protected ?string $nonce = null;
 
     /**
      * The access token issued by PayPal. After the access token
      * expires (see $expiresIn), you must request a new access token.
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'access_token', type: 'string')]
     protected string $accessToken;
 
     /**
      * The type of the token issued as described in OAuth2.0 RFC6749,
      * Section 7.1. Value is case insensitive.
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'token_type', type: 'string')]
     protected string $tokenType;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'app_id', type: 'string')]
     protected ?string $appId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id_token', type: 'string')]
     protected ?string $idToken = null;
 
     /**
      * The lifetime of the access token, in seconds.
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'expires_in', type: 'integer')]
     protected int $expiresIn;
 
     /**
      * Calculated expiration date
      */
-    #[OA\Property(type: 'string', format: 'date-time')]
+    #[OA\Property(property: 'expire_date_time', type: 'string', format: 'date-time')]
     protected \DateTimeImmutable $expireDateTime;
 
     /**

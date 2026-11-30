@@ -13,7 +13,7 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v3_managed_accounts')]
 class ManagedAccounts extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ManagedAccount::class))]
+    #[OA\Property(property: 'managed_accounts', type: 'array', items: new OA\Items(ref: ManagedAccount::class))]
     protected ?ManagedAccountCollection $managedAccounts = null;
 
     public function getManagedAccounts(): ManagedAccountCollection

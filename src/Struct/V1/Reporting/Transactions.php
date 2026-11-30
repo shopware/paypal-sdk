@@ -17,35 +17,35 @@ use Shopware\PayPalSDK\Struct\V1\Reporting\Transactions\TransactionDetailCollect
 
 #[OA\Schema(
     schema: 'paypal_v1_reporting_transactions',
-    required: ['accountNumber', 'startDate', 'endDate', 'lastRefreshedDatetime', 'page', 'totalItems', 'totalPages']
+    required: ['account_number', 'start_date', 'end_date', 'last_refreshed_datetime', 'page', 'total_items', 'total_pages']
 )]
 class Transactions extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: TransactionDetail::class), minItems: 1)]
+    #[OA\Property(property: 'transaction_details', type: 'array', items: new OA\Items(ref: TransactionDetail::class), minItems: 1)]
     protected ?TransactionDetailCollection $transactionDetails = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'account_number', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected string $accountNumber;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'start_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $startDate;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'end_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $endDate;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'last_refreshed_datetime', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $lastRefreshedDatetime;
 
-    #[OA\Property(type: 'integer', minimum: 0, maximum: 2147483647)]
+    #[OA\Property(property: 'page', type: 'integer', minimum: 0, maximum: 2147483647)]
     protected int $page;
 
-    #[OA\Property(type: 'integer', minimum: 0, maximum: 2147483647)]
+    #[OA\Property(property: 'total_items', type: 'integer', minimum: 0, maximum: 2147483647)]
     protected int $totalItems;
 
-    #[OA\Property(type: 'integer', minimum: 0, maximum: 2147483647)]
+    #[OA\Property(property: 'total_pages', type: 'integer', minimum: 0, maximum: 2147483647)]
     protected int $totalPages;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class), minItems: 1)]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class), minItems: 1)]
     protected ?LinkCollection $links = null;
 
     public function getTransactionDetails(): TransactionDetailCollection

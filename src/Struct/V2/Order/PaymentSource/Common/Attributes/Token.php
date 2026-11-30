@@ -15,10 +15,10 @@ class Token extends Struct
 {
     public const string TYPE_BANK_REFERENCE_TOKEN = 'BANK_REFERENCE_TOKEN';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected ?string $type = null;
 
     public function getId(): string

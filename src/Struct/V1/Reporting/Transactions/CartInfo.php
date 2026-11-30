@@ -14,13 +14,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_cart_info')]
 class CartInfo extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ItemDetail::class), minItems: 1)]
+    #[OA\Property(property: 'item_details', type: 'array', items: new OA\Items(ref: ItemDetail::class), minItems: 1)]
     protected ?ItemDetailCollection $itemDetails = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'tax_inclusive', type: 'boolean')]
     protected ?bool $taxInclusive = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'paypal_invoice_id', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::TEXT)]
     protected ?string $paypalInvoiceId = null;
 
     public function getItemDetails(): ItemDetailCollection

@@ -26,55 +26,55 @@ class CartItem extends Struct
     /**
      * Unique product identifier (optional in v1 for backwards compatibility)
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'item_id', type: 'string')]
     protected ?string $itemId = null;
 
     /**
      * Product variant identifier (color, size, etc.) - unique id of the product
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'variant_id', type: 'string')]
     protected ?string $variantId = null;
 
     /**
      * Item grouping identifier - passed when item is part of a group in honey catalog
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'parent_id', type: 'string')]
     protected ?string $parentId = null;
 
     /**
      * Number of items
      */
-    #[OA\Property(type: 'integer', minimum: 1)]
+    #[OA\Property(property: 'quantity', type: 'integer', minimum: 1)]
     protected int $quantity;
 
     /**
      * Product display name
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected ?string $name = null;
 
     /**
      * Product description
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected ?string $description = null;
 
     /**
      * URL for product details page
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'item_url', type: 'string')]
     protected ?string $itemUrl = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'price', ref: Money::class)]
     protected ?Money $price = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: SelectedAttribute::class))]
+    #[OA\Property(property: 'selected_attributes', type: 'array', items: new OA\Items(ref: SelectedAttribute::class))]
     protected ?SelectedAttributeCollection $selectedAttributes = null;
 
-    #[OA\Property(ref: GiftOptions::class)]
+    #[OA\Property(property: 'gift_options', ref: GiftOptions::class)]
     protected ?GiftOptions $giftOptions = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: CustomOption::class))]
+    #[OA\Property(property: 'custom_options', type: 'array', items: new OA\Items(ref: CustomOption::class))]
     protected ?CustomOptionCollection $customOptions = null;
 
     public function getItemId(): ?string

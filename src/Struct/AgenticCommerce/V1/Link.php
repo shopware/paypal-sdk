@@ -31,6 +31,7 @@ class Link extends Struct
      * Link relationship type
      */
     #[OA\Property(
+        property: 'rel',
         type: 'string',
         enum: [self::REL__SELF, self::REL__UPDATE, self::REL__CHECKOUT]
     )]
@@ -41,13 +42,14 @@ class Link extends Struct
      *
      * example: https://your-domain.com/api/paypal/v1/merchant-cart/CART-123
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'href', type: 'string')]
     protected string $href;
 
     /**
      * HTTP method for the link
      */
     #[OA\Property(
+        property: 'method',
         type: 'string',
         enum: [self::METHOD__GET, self::METHOD__POST, self::METHOD__PUT],
     )]
@@ -56,13 +58,13 @@ class Link extends Struct
     /**
      * Human-readable description of the link
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'title', type: 'string')]
     protected ?string $title = null;
 
     /**
      * Expected content type
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected ?string $type = null;
 
     public function getRel(): string

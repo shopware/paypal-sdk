@@ -16,32 +16,32 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_value_terms_acceptance_value',
-    required: ['accepted', 'termsVersions']
+    required: ['accepted', 'terms_versions']
 )]
 class TermsAcceptanceValue extends Struct implements ValueInterface
 {
     /**
      * Whether terms were accepted
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'accepted', type: 'boolean')]
     protected bool $accepted;
 
     /**
      * Version of terms accepted
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'terms_versions', type: 'string')]
     protected string $termsVersions;
 
     /**
      * When terms were accepted
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'acceptance_date', type: 'string')]
     protected ?string $acceptanceDate = null;
 
     /**
      * IP address of acceptance
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'ip_address', type: 'string')]
     protected ?string $ipAddress = null;
 
     public function isAccepted(): bool

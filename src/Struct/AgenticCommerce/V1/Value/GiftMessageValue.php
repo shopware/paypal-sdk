@@ -24,6 +24,7 @@ class GiftMessageValue extends Struct implements ValueInterface
      * Personal message for the recipient
      */
     #[OA\Property(
+        property: 'message',
         type: 'string',
         maxLength: 500,
     )]
@@ -32,7 +33,7 @@ class GiftMessageValue extends Struct implements ValueInterface
     /**
      * Name of the person sending the gift
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'sender_name', type: 'string')]
     protected ?string $senderName = null;
 
     public function getMessage(): string

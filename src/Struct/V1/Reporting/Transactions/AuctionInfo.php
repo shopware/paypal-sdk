@@ -14,16 +14,16 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_auction_info')]
 class AuctionInfo extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'auction_site', type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
     protected ?string $auctionSite = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'auction_item_site', type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
     protected ?string $auctionItemSite = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 500, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'auction_buyer_id', type: 'string', minLength: 1, maxLength: 500, pattern: Pattern::TEXT)]
     protected ?string $auctionBuyerId = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'auction_closing_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $auctionClosingDate = null;
 
     public function getAuctionSite(): ?string

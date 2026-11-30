@@ -15,19 +15,19 @@ use Shopware\PayPalSDK\Struct\V1\Payment\Transaction\ItemList\ShippingAddress;
 use Shopware\PayPalSDK\Struct\V1\Payment\Transaction\ItemList\ShippingOption;
 use Shopware\PayPalSDK\Struct\V1\Payment\Transaction\ItemList\ShippingOptionCollection;
 
-#[OA\Schema(schema: 'paypal_v1_payment_transaction_item_list', required: ['shippingAddress'])]
+#[OA\Schema(schema: 'paypal_v1_payment_transaction_item_list', required: ['shipping_address'])]
 class ItemList extends Struct
 {
-    #[OA\Property(ref: ShippingAddress::class)]
+    #[OA\Property(property: 'shipping_address', ref: ShippingAddress::class)]
     protected ShippingAddress $shippingAddress;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Item::class))]
+    #[OA\Property(property: 'items', type: 'array', items: new OA\Items(ref: Item::class))]
     protected ?ItemCollection $items = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ShippingOption::class))]
+    #[OA\Property(property: 'shipping_options', type: 'array', items: new OA\Items(ref: ShippingOption::class))]
     protected ?ShippingOptionCollection $shippingOptions = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'shipping_phone_number', type: 'string')]
     protected ?string $shippingPhoneNumber = null;
 
     public function getShippingAddress(): ShippingAddress

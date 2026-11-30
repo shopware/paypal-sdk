@@ -19,13 +19,13 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Paypal;
 )]
 class Vendor extends Paypal
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'eligible', type: 'boolean')]
     protected bool $eligible;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'network', type: 'string')]
     protected string $network;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'branded', type: 'boolean')]
     protected bool $branded;
 
     public function isEligible(): bool

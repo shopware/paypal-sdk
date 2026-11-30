@@ -18,69 +18,69 @@ use Shopware\PayPalSDK\Struct\V1\Common\Value;
     schema: 'paypal_v1_webhook_resource',
     required: [
         'id',
-        'updateTime',
+        'update_time',
         'amount',
-        'paymentMode',
-        'createTime',
-        'clearingTime',
-        'protectionEligibilityType',
-        'protectionEligibility',
-        'transactionFee',
-        'invoiceNumber',
+        'payment_mode',
+        'create_time',
+        'clearing_time',
+        'protection_eligibility_type',
+        'protection_eligibility',
+        'transaction_fee',
+        'invoice_number',
         'state',
     ]
 )]
 class Resource extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'parent_payment', type: 'string')]
     protected ?string $parentPayment = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'billing_agreement_id', type: 'string')]
     protected ?string $billingAgreementId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'sale_id', type: 'string')]
     protected ?string $saleId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'refund_reason_code', type: 'string')]
     protected ?string $refundReasonCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected Amount $amount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_mode', type: 'string')]
     protected string $paymentMode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'clearing_time', type: 'string')]
     protected string $clearingTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'protection_eligibility_type', type: 'string')]
     protected string $protectionEligibilityType;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'protection_eligibility', type: 'string')]
     protected string $protectionEligibility;
 
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'transaction_fee', ref: Value::class)]
     protected Value $transactionFee;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'invoice_number', type: 'string')]
     protected string $invoiceNumber;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected string $state;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_id', type: 'string')]
     protected ?string $merchantId = null;
 
     public function getId(): string

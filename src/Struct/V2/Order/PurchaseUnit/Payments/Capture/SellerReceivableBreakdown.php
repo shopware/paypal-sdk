@@ -13,17 +13,17 @@ use Shopware\PayPalSDK\Struct\V2\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_payments_capture_seller_receivable_breakdown',
-    required: ['grossAmount', 'netAmount']
+    required: ['gross_amount', 'net_amount']
 )]
 class SellerReceivableBreakdown extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'gross_amount', ref: Money::class)]
     protected Money $grossAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'paypal_fee', ref: Money::class)]
     protected ?Money $paypalFee = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'net_amount', ref: Money::class)]
     protected Money $netAmount;
 
     public function getGrossAmount(): Money

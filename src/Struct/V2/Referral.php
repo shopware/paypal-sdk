@@ -21,7 +21,7 @@ use Shopware\PayPalSDK\Struct\V2\Referral\PartnerConfigOverride;
 
 #[OA\Schema(
     schema: 'paypal_v2_referral',
-    required: ['businessEntity', 'preferredLanguageCode', 'trackingId', 'partnerConfigOverride', 'legalCountryCode']
+    required: ['business_entity', 'preferred_language_code', 'tracking_id', 'partner_config_override', 'legal_country_code']
 )]
 class Referral extends Struct
 {
@@ -37,36 +37,36 @@ class Referral extends Struct
     public const string CAPABILITY_APPLE_PAY = 'APPLE_PAY';
     public const string CAPABILITY_GOOGLE_PAY = 'GOOGLE_PAY';
 
-    #[OA\Property(ref: BusinessEntity::class)]
+    #[OA\Property(property: 'business_entity', ref: BusinessEntity::class)]
     protected BusinessEntity $businessEntity;
 
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 10, pattern: Pattern::LANGUAGE_ALPHA_REGION)]
+    #[OA\Property(property: 'preferred_language_code', type: 'string', minLength: 2, maxLength: 10, pattern: Pattern::LANGUAGE_ALPHA_REGION)]
     protected string $preferredLanguageCode;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'tracking_id', type: 'string', minLength: 1, maxLength: 127)]
     protected string $trackingId;
 
-    #[OA\Property(ref: PartnerConfigOverride::class)]
+    #[OA\Property(property: 'partner_config_override', ref: PartnerConfigOverride::class)]
     protected PartnerConfigOverride $partnerConfigOverride;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Operation::class), minItems: 1, maxItems: 5)]
+    #[OA\Property(property: 'operations', type: 'array', items: new OA\Items(ref: Operation::class), minItems: 1, maxItems: 5)]
     protected ?OperationCollection $operations = null;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 5)]
+    #[OA\Property(property: 'products', type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 5)]
     protected ?array $products = null;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 5)]
+    #[OA\Property(property: 'capabilities', type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 5)]
     protected ?array $capabilities = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: LegalConsent::class), minItems: 1, maxItems: 5)]
+    #[OA\Property(property: 'legal_consents', type: 'array', items: new OA\Items(ref: LegalConsent::class), minItems: 1, maxItems: 5)]
     protected ?LegalConsentCollection $legalConsents = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 10)]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
+    #[OA\Property(property: 'legal_country_code', type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
     protected string $legalCountryCode;
 
     public function getBusinessEntity(): BusinessEntity

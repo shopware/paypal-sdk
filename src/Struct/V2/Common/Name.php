@@ -10,13 +10,13 @@ namespace Shopware\PayPalSDK\Struct\V2\Common;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v2_common_name', required: ['givenName', 'surname'])]
+#[OA\Schema(schema: 'paypal_v2_common_name', required: ['given_name', 'surname'])]
 class Name extends Struct
 {
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'given_name', type: 'string', maxLength: 140)]
     protected string $givenName;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'surname', type: 'string', maxLength: 140)]
     protected string $surname;
 
     public function getGivenName(): string

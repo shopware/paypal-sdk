@@ -17,10 +17,10 @@ class Operation extends Struct
 {
     public const string OPERATION_TYPE_API_INTEGRATION = 'API_INTEGRATION';
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'operation', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
     protected string $operation;
 
-    #[OA\Property(ref: ApiIntegrationPreference::class)]
+    #[OA\Property(property: 'api_integration_preference', ref: ApiIntegrationPreference::class)]
     protected ?ApiIntegrationPreference $apiIntegrationPreference = null;
 
     public function getOperation(): string

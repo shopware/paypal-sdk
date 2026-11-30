@@ -14,14 +14,14 @@ use Shopware\PayPalSDK\Struct\V2\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_supplementary_data_card_level2',
-    required: ['invoiceId', 'taxTotal']
+    required: ['invoice_id', 'tax_total']
 )]
 class Level2 extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::INVOICE_ID)]
+    #[OA\Property(property: 'invoice_id', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::INVOICE_ID)]
     protected string $invoiceId;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'tax_total', ref: Money::class)]
     protected Money $taxTotal;
 
     public function getInvoiceId(): string

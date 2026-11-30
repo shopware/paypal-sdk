@@ -25,7 +25,7 @@ use Shopware\PayPalSDK\Struct\V3\PaymentToken;
 
 #[OA\Schema(
     schema: 'paypal_v1_webhook_event',
-    required: ['id', 'eventType', 'summary', 'createTime', 'eventVersion']
+    required: ['id', 'event_type', 'summary', 'create_time', 'event_version']
 )]
 class Event extends Struct
 {
@@ -48,20 +48,20 @@ class Event extends Struct
     private const string EVENT_FAMILY_CUSTOMER_MANAGED_ACCOUNT = 'CUSTOMER.MANAGED-ACCOUNT.';
     private const string EVENT_FAMILY_CUSTOMER_ACCOUNT_ENTITIES = 'CUSTOMER.ACCOUNT-ENTITIES.';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'resource_type', type: 'string')]
     protected ?string $resourceType = null;
 
     /** @var WebhookEventTypes::* */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'event_type', type: 'string')]
     protected string $eventType;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'summary', type: 'string')]
     protected string $summary;
 
-    #[OA\Property(nullable: false, oneOf: [
+    #[OA\Property(property: 'resource', nullable: false, oneOf: [
         new OA\Schema(ref: PaymentToken::class),
         new OA\Schema(ref: Order::class),
         new OA\Schema(ref: Authorization::class),
@@ -76,19 +76,19 @@ class Event extends Struct
     ])]
     protected ?Struct $resource = null;
 
-    #[OA\Property(type: 'string', format: 'date-time')]
+    #[OA\Property(property: 'create_time', type: 'string', format: 'date-time')]
     protected string $createTime;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(type: 'string', pattern: Pattern::VERSION)]
+    #[OA\Property(property: 'event_version', type: 'string', pattern: Pattern::VERSION)]
     protected string $eventVersion;
 
-    #[OA\Property(type: 'string', pattern: Pattern::VERSION)]
+    #[OA\Property(property: 'resource_version', type: 'string', pattern: Pattern::VERSION)]
     protected ?string $resourceVersion = null;
 
-    #[OA\Property(ref: ApplicationContext::class)]
+    #[OA\Property(property: 'application_context', ref: ApplicationContext::class)]
     protected ?ApplicationContext $applicationContext = null;
 
     public function assign(#[\SensitiveParameter] array $data): static

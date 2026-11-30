@@ -15,29 +15,29 @@ use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_do_void',
-    required: ['id', 'amount', 'state', 'parentPayment', 'createTime', 'updateTime']
+    required: ['id', 'amount', 'state', 'parent_payment', 'create_time', 'update_time']
 )]
 class DoVoid extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected Amount $amount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected string $state;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'parent_payment', type: 'string')]
     protected string $parentPayment;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getId(): string

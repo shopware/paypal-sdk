@@ -10,7 +10,7 @@ namespace Shopware\PayPalSDK\Struct\V1\Payment;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_payment_application_context', required: ['brandName', 'locale', 'landingPage'])]
+#[OA\Schema(schema: 'paypal_v1_payment_application_context', required: ['brand_name', 'locale', 'landing_page'])]
 class ApplicationContext extends Struct
 {
     public const string LANDING_PAGE_TYPE_LOGIN = 'Login';
@@ -23,19 +23,19 @@ class ApplicationContext extends Struct
     public const string USER_ACTION_TYPE_COMMIT = 'commit';
     public const string USER_ACTION_TYPE_CONTINUE = 'continue';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'brand_name', type: 'string')]
     protected string $brandName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'locale', type: 'string')]
     protected string $locale;
 
-    #[OA\Property(type: 'string', enum: self::LANDING_PAGE_TYPES)]
+    #[OA\Property(property: 'landing_page', type: 'string', enum: self::LANDING_PAGE_TYPES)]
     protected string $landingPage;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'shipping_preference', type: 'string')]
     protected ?string $shippingPreference = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'user_action', type: 'string')]
     protected ?string $userAction = null;
 
     public function getBrandName(): string

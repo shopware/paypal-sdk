@@ -512,7 +512,7 @@ final class StructConformance
      *
      * @param \ReflectionClass<Struct> $class
      */
-    private static function serializedField(\ReflectionClass $class, \ReflectionProperty $property): ?string
+    public static function serializedField(\ReflectionClass $class, \ReflectionProperty $property): ?string
     {
         $value = self::sampleValue($property);
         if ($value === null || $class->isAbstract()) {
@@ -548,7 +548,9 @@ final class StructConformance
             $name === 'float' => 1.5,
             $name === 'bool' => true,
             $name === 'array' => ['x'],
-            is_a($name, Collection::class, true), is_a($name, Struct::class, true) => (new \ReflectionClass($name))->isAbstract() ? null : new $name(),
+            // an empty collection is not serialized
+            is_a($name, Collection::class, true) => (new \ReflectionClass($name))->isAbstract() || (new \ReflectionClass($name::getExpectedClass()))->isAbstract() ? null : new $name([new ($name::getExpectedClass())()]),
+            is_a($name, Struct::class, true) => (new \ReflectionClass($name))->isAbstract() ? null : new $name(),
             is_a(\DateTimeImmutable::class, $name, true) => new \DateTimeImmutable(),
             default => null,
         };

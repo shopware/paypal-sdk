@@ -24,6 +24,7 @@ class DeliveryInstructionsValue extends Struct implements ValueInterface
      * Special delivery instructions
      */
     #[OA\Property(
+        property: 'instructions',
         type: 'string',
         maxLength: 200,
     )]
@@ -32,13 +33,13 @@ class DeliveryInstructionsValue extends Struct implements ValueInterface
     /**
      * Building or gate access code
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'access_code', type: 'string')]
     protected ?string $accessCode = null;
 
     /**
      * Contact phone for delivery
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'contact_phone', type: 'string')]
     protected ?string $contactPhone = null;
 
     public function getInstructions(): string

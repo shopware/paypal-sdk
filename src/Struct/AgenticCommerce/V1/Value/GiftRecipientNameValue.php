@@ -23,19 +23,19 @@ class GiftRecipientNameValue extends Struct implements ValueInterface
     /**
      * Recipient's full name
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
     /**
      * Recipient's first name
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'first_name', type: 'string')]
     protected ?string $firstName = null;
 
     /**
      * Recipient's last name
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'last_name', type: 'string')]
     protected ?string $lastName = null;
 
     public function getName(): string

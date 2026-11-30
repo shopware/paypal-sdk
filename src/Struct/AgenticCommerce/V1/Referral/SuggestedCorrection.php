@@ -15,17 +15,17 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_referral_suggested_correction',
-    required: ['postalCode', 'addressLine1', 'adminArea2']
+    required: ['postal_code', 'address_line_1', 'admin_area_2']
 )]
 class SuggestedCorrection extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'postal_code', type: 'string')]
     protected string $postalCode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'address_line_1', type: 'string')]
     protected string $addressLine1;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'admin_area_2', type: 'string')]
     protected string $adminArea2;
 
     public function getPostalCode(): string

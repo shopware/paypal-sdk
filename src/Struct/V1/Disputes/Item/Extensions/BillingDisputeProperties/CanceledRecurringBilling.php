@@ -14,14 +14,14 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperti
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties_canceled_recurring_billing',
-    required: ['expectedRefund', 'cancellationDetails']
+    required: ['expected_refund', 'cancellation_details']
 )]
 class CanceledRecurringBilling extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'expected_refund', ref: Money::class)]
     protected Money $expectedRefund;
 
-    #[OA\Property(ref: CancellationDetails::class)]
+    #[OA\Property(property: 'cancellation_details', ref: CancellationDetails::class)]
     protected CancellationDetails $cancellationDetails;
 
     public function getExpectedRefund(): Money

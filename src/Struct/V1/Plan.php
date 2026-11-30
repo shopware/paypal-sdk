@@ -17,28 +17,28 @@ use Shopware\PayPalSDK\Struct\V1\Plan\Taxes;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v1_plan', required: ['productId', 'name', 'status', 'paymentPreferences', 'taxes'])]
+#[OA\Schema(schema: 'paypal_v1_plan', required: ['product_id', 'name', 'status', 'payment_preferences', 'taxes'])]
 class Plan extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'product_id', type: 'string')]
     protected string $productId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected ?string $description = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: BillingCycle::class))]
+    #[OA\Property(property: 'billing_cycles', type: 'array', items: new OA\Items(ref: BillingCycle::class))]
     protected ?BillingCycleCollection $billingCycles = null;
 
-    #[OA\Property(ref: PaymentPreferences::class)]
+    #[OA\Property(property: 'payment_preferences', ref: PaymentPreferences::class)]
     protected PaymentPreferences $paymentPreferences;
 
-    #[OA\Property(ref: Taxes::class)]
+    #[OA\Property(property: 'taxes', ref: Taxes::class)]
     protected Taxes $taxes;
 
     public function getProductId(): string

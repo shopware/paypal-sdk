@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V1\Token;
+use Shopware\PayPalSDK\Tools\OpenApi\StructConformance;
 use Shopware\PayPalSDK\Util\CaseConverter;
 
 /**
@@ -169,7 +170,8 @@ class OpenAPISchemaTest extends TestCase
                     $failures[] = $class . '::$' . $property->property . ' is nullable in the schema';
                 }
 
-                if (\property_exists($class, $property->property) && !(new \ReflectionProperty($class, $property->property))->getType()?->allowsNull()) {
+                $name = $property->_context->property;
+                if (\is_string($name) && \property_exists($class, $name) && !(new \ReflectionProperty($class, $name))->getType()?->allowsNull()) {
                     $expected[] = $property->property;
                 }
             }
@@ -180,6 +182,37 @@ class OpenAPISchemaTest extends TestCase
 
             if ($required !== $expected) {
                 $failures[] = \sprintf('%s requires [%s] instead of its non-nullable properties [%s]', $class, \implode(', ', $required), \implode(', ', $expected));
+            }
+        }
+
+        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+    }
+
+    /**
+     * Generated types match the JSON only if every property names the field `jsonSerialize()` writes.
+     */
+    public function testPropertiesNameTheirJsonField(): void
+    {
+        $failures = [];
+
+        foreach ($this->oa->_analysis->classes as $class => $classContext) {
+            $class = \ltrim($class, '\\');
+            if (!\is_subclass_of($class, Struct::class)) {
+                continue;
+            }
+
+            $reflection = new \ReflectionClass($class);
+            foreach ($reflection->getProperties() as $property) {
+                $attribute = $property->getAttributes(Property::class)[0] ?? null;
+                if ($attribute === null || $property->getDeclaringClass()->getName() !== $class) {
+                    continue;
+                }
+
+                $expected = StructConformance::serializedField($reflection, $property) ?? CaseConverter::normalize($property->getName());
+                $name = $attribute->getArguments()['property'] ?? null;
+                if ($name !== $expected) {
+                    $failures[] = \sprintf('%s::$%s is named "%s" instead of "%s"', $class, $property->getName(), \is_string($name) ? $name : 'nothing', $expected);
+                }
             }
         }
 

@@ -13,10 +13,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_common_value', required: ['currency', 'value'])]
 class Value extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'currency', type: 'string')]
     protected string $currency;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'value', type: 'string')]
     protected string $value;
 
     public function getCurrency(): string

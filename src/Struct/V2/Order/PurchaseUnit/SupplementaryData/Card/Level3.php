@@ -15,26 +15,26 @@ use Shopware\PayPalSDK\Struct\V2\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_supplementary_data_card_level3',
-    required: ['shippingAmount', 'dutyAmount', 'discountAmount', 'shippingAddress', 'shipsFromPostalCode']
+    required: ['shipping_amount', 'duty_amount', 'discount_amount', 'shipping_address', 'ships_from_postal_code']
 )]
 class Level3 extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_amount', ref: Money::class)]
     protected Money $shippingAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'duty_amount', ref: Money::class)]
     protected Money $dutyAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount_amount', ref: Money::class)]
     protected Money $discountAmount;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'shipping_address', ref: Address::class)]
     protected Address $shippingAddress;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 60, pattern: Pattern::LEVEL_3_CODE)]
+    #[OA\Property(property: 'ships_from_postal_code', type: 'string', minLength: 1, maxLength: 60, pattern: Pattern::LEVEL_3_CODE)]
     protected string $shipsFromPostalCode;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: LineItem::class), minItems: 1, maxItems: 100)]
+    #[OA\Property(property: 'line_items', type: 'array', items: new OA\Items(ref: LineItem::class), minItems: 1, maxItems: 100)]
     protected ?LineItemCollection $lineItems = null;
 
     public function getShippingAmount(): Money

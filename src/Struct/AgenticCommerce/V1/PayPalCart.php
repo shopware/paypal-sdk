@@ -15,7 +15,7 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_pay_pal_cart',
-    required: ['id', 'status', 'validationStatus']
+    required: ['id', 'status', 'validation_status']
 )]
 class PayPalCart extends Struct
 {
@@ -58,10 +58,11 @@ class PayPalCart extends Struct
     private const array STATUSES = [self::STATUS__CREATED, self::STATUS__COMPLETE, self::STATUS__READY, self::STATUS__INCOMPLETE];
     private const array VALIDATION_STATUSES = [self::VALIDATION_STATUS__VALID, self::VALIDATION_STATUS__INVALID, self::VALIDATION_STATUS__REQUIRES_ADDITIONAL_INFORMATION];
 
-    #[OA\Property(type: 'string', readOnly: true)]
+    #[OA\Property(property: 'id', type: 'string', readOnly: true)]
     protected string $id;
 
     #[OA\Property(
+        property: 'status',
         type: 'string',
         enum: self::STATUSES,
         readOnly: true,
@@ -69,6 +70,7 @@ class PayPalCart extends Struct
     protected string $status;
 
     #[OA\Property(
+        property: 'validation_status',
         type: 'string',
         enum: self::VALIDATION_STATUSES,
         readOnly: true,
@@ -78,61 +80,61 @@ class PayPalCart extends Struct
     /**
      * List of issues preventing checkout (empty = ready)
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ValidationIssue::class))]
+    #[OA\Property(property: 'validation_issues', type: 'array', items: new OA\Items(ref: ValidationIssue::class))]
     protected ?ValidationIssueCollection $validationIssues = null;
 
-    #[OA\Property(ref: CartTotals::class)]
+    #[OA\Property(property: 'totals', ref: CartTotals::class)]
     protected ?CartTotals $totals = null;
 
     /**
      * Successfully applied coupons (server-calculated)
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: AppliedCoupon::class))]
+    #[OA\Property(property: 'applied_coupons', type: 'array', items: new OA\Items(ref: AppliedCoupon::class))]
     protected ?AppliedCouponCollection $appliedCoupons = null;
 
     /**
      * Available shipping methods with selection state
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ShippingOption::class))]
+    #[OA\Property(property: 'available_shipping_options', type: 'array', items: new OA\Items(ref: ShippingOption::class))]
     protected ?ShippingOptionCollection $availableShippingOptions = null;
 
     /**
      * HATEOAS navigation links for cart operations
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     /**
      * Products in the cart
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: CartItem::class))]
+    #[OA\Property(property: 'items', type: 'array', items: new OA\Items(ref: CartItem::class))]
     protected ?CartItemCollection $items = null;
 
-    #[OA\Property(ref: Customer::class)]
+    #[OA\Property(property: 'customer', ref: Customer::class)]
     protected ?Customer $customer = null;
 
-    #[OA\Property(ref: ShippingAddress::class)]
+    #[OA\Property(property: 'shipping_address', ref: ShippingAddress::class)]
     protected ?ShippingAddress $shippingAddress = null;
 
-    #[OA\Property(ref: BillingAddress::class)]
+    #[OA\Property(property: 'billing_address', ref: BillingAddress::class)]
     protected ?BillingAddress $billingAddress = null;
 
-    #[OA\Property(ref: PaymentMethod::class)]
+    #[OA\Property(property: 'payment_method', ref: PaymentMethod::class)]
     protected ?PaymentMethod $paymentMethod = null;
 
     /**
      * Custom checkout fields (age verification, etc.)
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: CheckoutField::class))]
+    #[OA\Property(property: 'checkout_fields', type: 'array', items: new OA\Items(ref: CheckoutField::class))]
     protected ?CheckoutFieldCollection $checkoutFields = null;
 
     /**
      * Discount coupons to apply or remove from cart
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Coupon::class))]
+    #[OA\Property(property: 'coupons', type: 'array', items: new OA\Items(ref: Coupon::class))]
     protected ?CouponCollection $coupons = null;
 
-    #[OA\Property(ref: GeoCoordinates::class)]
+    #[OA\Property(property: 'geo_coordinates', ref: GeoCoordinates::class)]
     protected ?GeoCoordinates $geoCoordinates = null;
 
     public function getId(): string

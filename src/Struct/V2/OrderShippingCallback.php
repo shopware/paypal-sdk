@@ -15,19 +15,19 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\ShippingOption;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnitCollection;
 
-#[OA\Schema(schema: 'paypal_v2_order_shipping_callback', required: ['id', 'shippingAddress'])]
+#[OA\Schema(schema: 'paypal_v2_order_shipping_callback', required: ['id', 'shipping_address'])]
 class OrderShippingCallback extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'shipping_address', ref: Address::class)]
     protected Address $shippingAddress;
 
-    #[OA\Property(ref: ShippingOption::class)]
+    #[OA\Property(property: 'shipping_option', ref: ShippingOption::class)]
     protected ?ShippingOption $shippingOption = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PurchaseUnit::class))]
+    #[OA\Property(property: 'purchase_units', type: 'array', items: new OA\Items(ref: PurchaseUnit::class))]
     protected ?PurchaseUnitCollection $purchaseUnits = null;
 
     public function getId(): string

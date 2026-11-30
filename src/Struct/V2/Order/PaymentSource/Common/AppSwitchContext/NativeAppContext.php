@@ -22,10 +22,10 @@ class NativeAppContext extends Struct
         self::OS_TYPE_OTHER,
     ];
 
-    #[OA\Property(type: 'string', enum: self::OS_TYPES)]
+    #[OA\Property(property: 'os_type', type: 'string', enum: self::OS_TYPES)]
     protected ?string $osType = null;
 
-    #[OA\Property(type: 'string', maxLength: 64, minLength: 1)]
+    #[OA\Property(property: 'os_version', type: 'string', maxLength: 64, minLength: 1)]
     protected ?string $osVersion = null;
 
     public function getOsType(): ?string

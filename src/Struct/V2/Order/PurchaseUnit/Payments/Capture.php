@@ -14,29 +14,29 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Payments\Common\SellerProtec
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_payments_capture',
-    required: ['status', 'id', 'sellerProtection', 'finalCapture', 'sellerReceivableBreakdown']
+    required: ['status', 'id', 'seller_protection', 'final_capture', 'seller_receivable_breakdown']
 )]
 class Capture extends Payment
 {
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_INVOICE_ID)]
+    #[OA\Property(property: 'invoice_id', type: 'string', maxLength: self::MAX_LENGTH_INVOICE_ID)]
     protected ?string $invoiceId = null;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_NOTE_TO_PAYER)]
+    #[OA\Property(property: 'note_to_payer', type: 'string', maxLength: self::MAX_LENGTH_NOTE_TO_PAYER)]
     protected ?string $noteToPayer = null;
 
-    #[OA\Property(readOnly: true, ref: SellerProtection::class)]
+    #[OA\Property(property: 'seller_protection', readOnly: true, ref: SellerProtection::class)]
     protected SellerProtection $sellerProtection;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'final_capture', type: 'boolean')]
     protected bool $finalCapture;
 
-    #[OA\Property(readOnly: true, ref: SellerReceivableBreakdown::class)]
+    #[OA\Property(property: 'seller_receivable_breakdown', readOnly: true, ref: SellerReceivableBreakdown::class)]
     protected SellerReceivableBreakdown $sellerReceivableBreakdown;
 
-    #[OA\Property(ref: ProcessorResponse::class)]
+    #[OA\Property(property: 'processor_response', ref: ProcessorResponse::class)]
     protected ?ProcessorResponse $processorResponse = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'disbursement_mode', type: 'string')]
     protected ?string $disbursementMode = null;
 
     public function getInvoiceId(): ?string

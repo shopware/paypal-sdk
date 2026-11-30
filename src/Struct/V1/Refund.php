@@ -18,66 +18,66 @@ use Shopware\PayPalSDK\Struct\V1\Common\Value;
     schema: 'paypal_v1_refund',
     required: [
         'amount',
-        'invoiceNumber',
+        'invoice_number',
         'description',
         'reason',
         'id',
-        'createTime',
-        'updateTime',
+        'create_time',
+        'update_time',
         'state',
-        'refundFromTransactionFee',
-        'totalRefundedAmount',
-        'refundFromReceivedAmount',
-        'saleId',
-        'captureId',
-        'parentPayment',
+        'refund_from_transaction_fee',
+        'total_refunded_amount',
+        'refund_from_received_amount',
+        'sale_id',
+        'capture_id',
+        'parent_payment',
     ]
 )]
 class Refund extends Struct
 {
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected Amount $amount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'invoice_number', type: 'string')]
     protected string $invoiceNumber;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected string $description;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reason', type: 'string')]
     protected string $reason;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected string $state;
 
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'refund_from_transaction_fee', ref: Value::class)]
     protected Value $refundFromTransactionFee;
 
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'total_refunded_amount', ref: Value::class)]
     protected Value $totalRefundedAmount;
 
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'refund_from_received_amount', ref: Value::class)]
     protected Value $refundFromReceivedAmount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'sale_id', type: 'string')]
     protected string $saleId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'capture_id', type: 'string')]
     protected string $captureId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'parent_payment', type: 'string')]
     protected string $parentPayment;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getAmount(): Amount

@@ -18,16 +18,16 @@ use Shopware\PayPalSDK\Struct\V1\Webhook\EventTypeCollection;
 #[OA\Schema(schema: 'paypal_v1_webhook', required: ['id', 'url'])]
 class Webhook extends Struct
 {
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'id', readOnly: true, type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string', format: 'uri', maxLength: 2048)]
+    #[OA\Property(property: 'url', type: 'string', format: 'uri', maxLength: 2048)]
     protected string $url;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: EventType::class), maxItems: 500)]
+    #[OA\Property(property: 'event_types', type: 'array', items: new OA\Items(ref: EventType::class), maxItems: 500)]
     protected ?EventTypeCollection $eventTypes = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getId(): string

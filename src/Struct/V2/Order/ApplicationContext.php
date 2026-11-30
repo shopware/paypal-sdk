@@ -29,25 +29,26 @@ class ApplicationContext extends Struct
     public const string USER_ACTION_CONTINUE = 'CONTINUE';
     public const string USER_ACTION_PAY_NOW = 'PAY_NOW';
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'brand_name', type: 'string', minLength: 1, maxLength: 127)]
     protected ?string $brandName = null;
 
-    #[OA\Property(type: 'string', enum: self::LANDING_PAGE_TYPES)]
+    #[OA\Property(property: 'landing_page', type: 'string', enum: self::LANDING_PAGE_TYPES)]
     protected ?string $landingPage = null;
 
     #[OA\Property(
+        property: 'shipping_preference',
         type: 'string',
         enum: [self::SHIPPING_PREFERENCE_SET_PROVIDED_ADDRESS, self::SHIPPING_PREFERENCE_NO_SHIPPING, self::SHIPPING_PREFERENCE_GET_FROM_FILE],
     )]
     protected ?string $shippingPreference = null;
 
-    #[OA\Property(type: 'string', enum: [self::USER_ACTION_CONTINUE, self::USER_ACTION_PAY_NOW])]
+    #[OA\Property(property: 'user_action', type: 'string', enum: [self::USER_ACTION_CONTINUE, self::USER_ACTION_PAY_NOW])]
     protected ?string $userAction = null;
 
-    #[OA\Property(type: 'string', format: 'uri')]
+    #[OA\Property(property: 'return_url', type: 'string', format: 'uri')]
     protected ?string $returnUrl = null;
 
-    #[OA\Property(type: 'string', format: 'uri')]
+    #[OA\Property(property: 'cancel_url', type: 'string', format: 'uri')]
     protected ?string $cancelUrl = null;
 
     public function getBrandName(): ?string

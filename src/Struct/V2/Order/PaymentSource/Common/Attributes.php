@@ -18,19 +18,19 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Attributes\Verificat
 #[OA\Schema(schema: 'paypal_v2_order_payment_source_common_attributes')]
 class Attributes extends Struct
 {
-    #[OA\Property(ref: Vault::class)]
+    #[OA\Property(property: 'vault', ref: Vault::class)]
     protected ?Vault $vault = null;
 
-    #[OA\Property(ref: Mandate::class)]
+    #[OA\Property(property: 'mandate', ref: Mandate::class)]
     protected ?Mandate $mandate = null;
 
-    #[OA\Property(ref: Token::class)]
+    #[OA\Property(property: 'token', ref: Token::class)]
     protected ?Token $token = null;
 
-    #[OA\Property(ref: Customer::class)]
+    #[OA\Property(property: 'customer', ref: Customer::class)]
     protected ?Customer $customer = null;
 
-    #[OA\Property(ref: Verification::class)]
+    #[OA\Property(property: 'verification', ref: Verification::class)]
     protected ?Verification $verification = null;
 
     public function getVault(): ?Vault

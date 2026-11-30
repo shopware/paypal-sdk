@@ -18,45 +18,45 @@ use Shopware\PayPalSDK\Struct\V1\MerchantIntegrations\ProductCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_merchant_integrations',
-    required: ['merchantId', 'paymentsReceivable', 'legalName', 'primaryEmailConfirmed']
+    required: ['merchant_id', 'payments_receivable', 'legal_name', 'primary_email_confirmed']
 )]
 class MerchantIntegrations extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_id', type: 'string')]
     protected string $merchantId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tracking_id', type: 'string')]
     protected ?string $trackingId = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Product::class))]
+    #[OA\Property(property: 'products', type: 'array', items: new OA\Items(ref: Product::class))]
     protected ?ProductCollection $products = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Capability::class))]
+    #[OA\Property(property: 'capabilities', type: 'array', items: new OA\Items(ref: Capability::class))]
     protected ?CapabilityCollection $capabilities = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: OauthIntegration::class))]
+    #[OA\Property(property: 'oauth_integrations', type: 'array', items: new OA\Items(ref: OauthIntegration::class))]
     protected ?OauthIntegrationCollection $oauthIntegrations = null;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
+    #[OA\Property(property: 'granted_permissions', type: 'array', items: new OA\Items(type: 'string'))]
     protected ?array $grantedPermissions = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'payments_receivable', type: 'boolean')]
     protected bool $paymentsReceivable;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'legal_name', type: 'string')]
     protected string $legalName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'primary_email', type: 'string')]
     protected ?string $primaryEmail = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'primary_email_confirmed', type: 'boolean')]
     protected bool $primaryEmailConfirmed;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'primary_currency', type: 'string')]
     protected ?string $primaryCurrency = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'country', type: 'string')]
     protected ?string $country = null;
 
     public function getMerchantId(): string

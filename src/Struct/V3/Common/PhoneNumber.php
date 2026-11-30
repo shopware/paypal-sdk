@@ -10,19 +10,19 @@ namespace Shopware\PayPalSDK\Struct\V3\Common;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v3_common_phone_number', required: ['id', 'nationalNumber', 'countryCode', 'type'])]
+#[OA\Schema(schema: 'paypal_v3_common_phone_number', required: ['id', 'national_number', 'country_code', 'type'])]
 class PhoneNumber extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string', maxLength: 3, minLength: 1)]
+    #[OA\Property(property: 'national_number', type: 'string', maxLength: 3, minLength: 1)]
     protected string $nationalNumber;
 
-    #[OA\Property(type: 'string', maxLength: 14, minLength: 1)]
+    #[OA\Property(property: 'country_code', type: 'string', maxLength: 14, minLength: 1)]
     protected string $countryCode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected string $type;
 
     public function getId(): string

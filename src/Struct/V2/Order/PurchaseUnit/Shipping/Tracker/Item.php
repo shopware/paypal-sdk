@@ -16,19 +16,19 @@ class Item extends Struct
     public const int MAX_LENGTH_SKU = 127;
     public const int MAX_LENGTH_URL = 2048;
 
-    #[OA\Property(type: 'string', minLength: 1)]
+    #[OA\Property(property: 'name', type: 'string', minLength: 1)]
     protected ?string $name = null;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'quantity', type: 'integer')]
     protected ?int $quantity = null;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_SKU, minLength: 1)]
+    #[OA\Property(property: 'sku', type: 'string', maxLength: self::MAX_LENGTH_SKU, minLength: 1)]
     protected ?string $sku = null;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_URL, format: 'uri', minLength: 1)]
+    #[OA\Property(property: 'url', type: 'string', maxLength: self::MAX_LENGTH_URL, format: 'uri', minLength: 1)]
     protected ?string $url = null;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_URL, format: 'uri', minLength: 1)]
+    #[OA\Property(property: 'image_url', type: 'string', maxLength: self::MAX_LENGTH_URL, format: 'uri', minLength: 1)]
     protected ?string $imageUrl = null;
 
     public function getName(): ?string

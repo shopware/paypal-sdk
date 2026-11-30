@@ -23,7 +23,7 @@ abstract class AbstractContext extends Struct
     /**
      * Specific business rule issue type
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'specific_issue', type: 'string')]
     protected string $specificIssue;
 
     public function getSpecificIssue(): string

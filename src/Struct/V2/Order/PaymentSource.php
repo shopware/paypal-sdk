@@ -35,67 +35,67 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Venmo;
 #[OA\Schema(schema: 'paypal_v2_order_payment_source')]
 class PaymentSource extends Struct
 {
-    #[OA\Property(ref: Afterpay::class)]
+    #[OA\Property(property: 'afterpay', ref: Afterpay::class)]
     protected ?Afterpay $afterpay = null;
 
-    #[OA\Property(ref: ApplePay::class)]
+    #[OA\Property(property: 'apple_pay', ref: ApplePay::class)]
     protected ?ApplePay $applePay = null;
 
-    #[OA\Property(ref: PayUponInvoice::class)]
+    #[OA\Property(property: 'pay_upon_invoice', ref: PayUponInvoice::class)]
     protected ?PayUponInvoice $payUponInvoice = null;
 
-    #[OA\Property(ref: Bancontact::class)]
+    #[OA\Property(property: 'bancontact', ref: Bancontact::class)]
     protected ?Bancontact $bancontact = null;
 
-    #[OA\Property(ref: Blik::class)]
+    #[OA\Property(property: 'blik', ref: Blik::class)]
     protected ?Blik $blik = null;
 
-    #[OA\Property(ref: Boletobancario::class)]
+    #[OA\Property(property: 'boletobancario', ref: Boletobancario::class)]
     protected ?Boletobancario $boletobancario = null;
 
-    #[OA\Property(ref: Card::class)]
+    #[OA\Property(property: 'card', ref: Card::class)]
     protected ?Card $card = null;
 
-    #[OA\Property(ref: Eps::class)]
+    #[OA\Property(property: 'eps', ref: Eps::class)]
     protected ?Eps $eps = null;
 
-    #[OA\Property(ref: Ideal::class)]
+    #[OA\Property(property: 'ideal', ref: Ideal::class)]
     protected ?Ideal $ideal = null;
 
-    #[OA\Property(ref: Klarna::class)]
+    #[OA\Property(property: 'klarna', ref: Klarna::class)]
     protected ?Klarna $klarna = null;
 
-    #[OA\Property(ref: Multibanco::class)]
+    #[OA\Property(property: 'multibanco', ref: Multibanco::class)]
     protected ?Multibanco $multibanco = null;
 
-    #[OA\Property(ref: MyBank::class)]
+    #[OA\Property(property: 'mybank', ref: MyBank::class)]
     protected ?MyBank $mybank = null;
 
-    #[OA\Property(ref: Oxxo::class)]
+    #[OA\Property(property: 'oxxo', ref: Oxxo::class)]
     protected ?Oxxo $oxxo = null;
 
-    #[OA\Property(ref: P24::class)]
+    #[OA\Property(property: 'p24', ref: P24::class)]
     protected ?P24 $p24 = null;
 
-    #[OA\Property(ref: Paypal::class)]
+    #[OA\Property(property: 'paypal', ref: Paypal::class)]
     protected ?Paypal $paypal = null;
 
-    #[OA\Property(ref: Swish::class)]
+    #[OA\Property(property: 'swish', ref: Swish::class)]
     protected ?Swish $swish = null;
 
-    #[OA\Property(ref: Token::class)]
+    #[OA\Property(property: 'token', ref: Token::class)]
     protected ?Token $token = null;
 
-    #[OA\Property(ref: Trustly::class)]
+    #[OA\Property(property: 'trustly', ref: Trustly::class)]
     protected ?Trustly $trustly = null;
 
-    #[OA\Property(ref: GooglePay::class)]
+    #[OA\Property(property: 'google_pay', ref: GooglePay::class)]
     protected ?GooglePay $googlePay = null;
 
-    #[OA\Property(ref: Venmo::class)]
+    #[OA\Property(property: 'venmo', ref: Venmo::class)]
     protected ?Venmo $venmo = null;
 
-    #[OA\Property(ref: Bank::class)]
+    #[OA\Property(property: 'bank', ref: Bank::class)]
     protected ?Bank $bank = null;
 
     public function getAfterpay(): ?Afterpay

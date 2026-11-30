@@ -27,13 +27,14 @@ class AgeVerificationValue extends Struct implements ValueInterface
     /**
      * Whether age verification was confirmed
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'confirmed', type: 'boolean')]
     protected bool $confirmed;
 
     /**
      * Method used for age verification
      */
     #[OA\Property(
+        property: 'verification_method',
         type: 'string',
         enum: [self::METHOD__SELF_DECLARATION, self::METHOD__ID_VERIFICATION, self::METHOD__THIRD_PARTY],
     )]
@@ -42,7 +43,7 @@ class AgeVerificationValue extends Struct implements ValueInterface
     /**
      * When verification was completed
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'verification_date', type: 'string')]
     protected ?string $verificationDate = null;
 
     public function isConfirmed(): bool

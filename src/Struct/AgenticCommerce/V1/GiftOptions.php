@@ -21,13 +21,13 @@ class GiftOptions extends Struct
     /**
      * Whether this is a gift
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'is_gift', type: 'boolean')]
     protected ?bool $isGift = null;
 
     /**
      * Gift recipient information
      */
-    #[OA\Property(ref: Recipient::class)]
+    #[OA\Property(property: 'recipient', ref: Recipient::class)]
     protected ?Recipient $recipient = null;
 
     /**
@@ -36,6 +36,7 @@ class GiftOptions extends Struct
      * example: 2024-12-25T09:00:00Z
      */
     #[OA\Property(
+        property: 'delivery_date',
         type: 'string',
         maxLength: 64,
         minLength: 20,
@@ -46,13 +47,14 @@ class GiftOptions extends Struct
     /**
      * Name of gift sender
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'sender_name', type: 'string')]
     protected ?string $senderName = null;
 
     /**
      * Personal message (max 500 characters)
      */
     #[OA\Property(
+        property: 'gift_message',
         type: 'string',
         maxLength: 500,
     )]
@@ -61,7 +63,7 @@ class GiftOptions extends Struct
     /**
      * Whether to include gift wrapping
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'gift_wrap', type: 'boolean')]
     protected ?bool $giftWrap = null;
 
     public function isGift(): ?bool

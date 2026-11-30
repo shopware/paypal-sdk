@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v2_order_purchase_unit_payments_capture_processor_response')]
 class ProcessorResponse extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'avs_code', type: 'string')]
     protected ?string $avsCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'cvv_code', type: 'string')]
     protected ?string $cvvCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'response_code', type: 'string')]
     protected ?string $responseCode = null;
 
     public function getAvsCode(): ?string

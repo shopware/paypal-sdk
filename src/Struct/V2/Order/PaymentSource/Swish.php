@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(schema: 'paypal_v2_order_payment_source_swish', required: ['phone'])]
 class Swish extends AbstractAPMPaymentSource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'phone', type: 'string')]
     protected string $phone;
 
     public function getPhone(): string

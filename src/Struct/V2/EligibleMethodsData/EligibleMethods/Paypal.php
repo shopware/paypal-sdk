@@ -13,10 +13,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_paypal', required: ['canBeVaulted'])]
+#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_paypal', required: ['can_be_vaulted'])]
 class Paypal extends Struct
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'can_be_vaulted', type: 'boolean')]
     protected bool $canBeVaulted;
 
     public function isCanBeVaulted(): bool

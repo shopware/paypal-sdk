@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v1_plan_billing_cycle_frequency', required: ['intervalUnit', 'intervalCount'])]
+#[OA\Schema(schema: 'paypal_v1_plan_billing_cycle_frequency', required: ['interval_unit', 'interval_count'])]
 class Frequency extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'interval_unit', type: 'string')]
     protected string $intervalUnit;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'interval_count', type: 'integer')]
     protected int $intervalCount;
 
     public function getIntervalUnit(): string

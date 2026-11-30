@@ -12,24 +12,24 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_merchant_integrations_oauth_integration_oauth_third_party',
-    required: ['merchantClientId', 'partnerClientId', 'scopes']
+    required: ['merchant_client_id', 'partner_client_id', 'scopes']
 )]
 class OauthThirdParty extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'access_token', type: 'string')]
     protected ?string $accessToken = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_client_id', type: 'string')]
     protected string $merchantClientId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'partner_client_id', type: 'string')]
     protected string $partnerClientId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'refresh_token', type: 'string')]
     protected ?string $refreshToken = null;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
+    #[OA\Property(property: 'scopes', type: 'array', items: new OA\Items(type: 'string'))]
     protected array $scopes;
 
     public function getAccessToken(): ?string

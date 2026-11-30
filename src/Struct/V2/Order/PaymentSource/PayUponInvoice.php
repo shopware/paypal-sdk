@@ -15,29 +15,29 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\PayUponInvoice\DepositBankD
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_pay_upon_invoice',
-    required: ['name', 'email', 'birthDate', 'phone', 'billingAddress']
+    required: ['name', 'email', 'birth_date', 'phone', 'billing_address']
 )]
 class PayUponInvoice extends AbstractPaymentSource
 {
-    #[OA\Property(ref: Name::class)]
+    #[OA\Property(property: 'name', ref: Name::class)]
     protected Name $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected string $email;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'birth_date', type: 'string')]
     protected string $birthDate;
 
-    #[OA\Property(ref: PhoneNumber::class)]
+    #[OA\Property(property: 'phone', ref: PhoneNumber::class)]
     protected PhoneNumber $phone;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected Address $billingAddress;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_reference', type: 'string')]
     protected ?string $paymentReference = null;
 
-    #[OA\Property(ref: DepositBankDetails::class)]
+    #[OA\Property(property: 'deposit_bank_details', ref: DepositBankDetails::class)]
     protected ?DepositBankDetails $depositBankDetails = null;
 
     public function getName(): Name

@@ -20,19 +20,19 @@ class Tracker extends Struct
     public const string STATUS_SHIPPED = 'SHIPPED';
     public const string STATUS_CANCELLED = 'CANCELLED';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected ?string $status = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'notify_payer', type: 'boolean')]
     protected ?bool $notifyPayer = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Item::class))]
+    #[OA\Property(property: 'items', type: 'array', items: new OA\Items(ref: Item::class))]
     protected ?ItemCollection $items = null;
 
     public function getId(): string

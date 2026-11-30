@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_data_error_context', required: ['specificIssue'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_data_error_context', required: ['specific_issue'])]
 class DataErrorContext extends AbstractContext
 {
     public const string ISSUE__MISSING_CHECKOUT_FIELDS = 'MISSING_CHECKOUT_FIELDS';
@@ -33,49 +33,49 @@ class DataErrorContext extends AbstractContext
     /**
      * Name of the field with validation error
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'field_name', type: 'string')]
     protected ?string $fieldName = null;
 
     /**
      * Value that failed validation
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'provided_value', type: 'string')]
     protected ?string $providedValue = null;
 
     /**
      * Expected format description
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'expected_format', type: 'string')]
     protected ?string $expectedFormat = null;
 
     /**
      * Maximum allowed length
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'max_length', type: 'integer')]
     protected ?int $maxLength = null;
 
     /**
      * Minimum required length
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'min_length', type: 'integer')]
     protected ?int $minLength = null;
 
     /**
      * Current value length
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'current_length', type: 'integer')]
     protected ?int $currentLength = null;
 
     /**
      * Required regex pattern
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'regex_pattern', type: 'string')]
     protected ?string $regexPattern = null;
 
     /**
      * Suggested corrected value
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'suggested_value', type: 'string')]
     protected ?string $suggestedValue = null;
 
     /**
@@ -84,6 +84,7 @@ class DataErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'allowed_values',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -95,6 +96,7 @@ class DataErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'required_fields',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -106,6 +108,7 @@ class DataErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'field_descriptions',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]

@@ -28,40 +28,40 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\PaypalPayLa
 #[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods')]
 class EligibleMethods extends Struct
 {
-    #[OA\Property(ref: Paypal::class)]
+    #[OA\Property(property: 'paypal', ref: Paypal::class)]
     protected ?Paypal $paypal = null;
 
-    #[OA\Property(ref: PaypalPayLater::class)]
+    #[OA\Property(property: 'paypal_pay_later', ref: PaypalPayLater::class)]
     protected ?PaypalPayLater $paypalPayLater = null;
 
-    #[OA\Property(ref: ApplePay::class)]
+    #[OA\Property(property: 'apple_pay', ref: ApplePay::class)]
     protected ?ApplePay $applePay = null;
 
-    #[OA\Property(ref: GooglePay::class)]
+    #[OA\Property(property: 'google_pay', ref: GooglePay::class)]
     protected ?GooglePay $googlePay = null;
 
-    #[OA\Property(ref: AdvancedCards::class)]
+    #[OA\Property(property: 'advanced_cards', ref: AdvancedCards::class)]
     protected ?AdvancedCards $advancedCards = null;
 
-    #[OA\Property(ref: Eps::class)]
+    #[OA\Property(property: 'eps', ref: Eps::class)]
     protected ?Eps $eps = null;
 
-    #[OA\Property(ref: P24::class)]
+    #[OA\Property(property: 'p_2_4', ref: P24::class)]
     protected ?P24 $p24 = null;
 
-    #[OA\Property(ref: Blik::class)]
+    #[OA\Property(property: 'blik', ref: Blik::class)]
     protected ?Blik $blik = null;
 
-    #[OA\Property(ref: Ideal::class)]
+    #[OA\Property(property: 'ideal', ref: Ideal::class)]
     protected ?Ideal $ideal = null;
 
-    #[OA\Property(ref: Bizum::class)]
+    #[OA\Property(property: 'bizum', ref: Bizum::class)]
     protected ?Bizum $bizum = null;
 
-    #[OA\Property(ref: Bancontact::class)]
+    #[OA\Property(property: 'bancontact', ref: Bancontact::class)]
     protected ?Bancontact $bancontact = null;
 
-    #[OA\Property(ref: Klarna::class)]
+    #[OA\Property(property: 'klarna', ref: Klarna::class)]
     protected ?Klarna $klarna = null;
 
     public function getPayPal(): ?Paypal

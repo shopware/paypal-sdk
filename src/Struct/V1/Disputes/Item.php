@@ -35,7 +35,7 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\SupportingInfoCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item',
-    required: ['disputeId', 'createTime', 'updateTime', 'reason', 'status', 'disputeAmount', 'disputeLifeCycleStage']
+    required: ['dispute_id', 'create_time', 'update_time', 'reason', 'status', 'dispute_amount', 'dispute_life_cycle_stage']
 )]
 class Item extends Struct
 {
@@ -55,79 +55,79 @@ class Item extends Struct
         self::DISPUTE_STATE_APPEALABLE,
     ];
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
+    #[OA\Property(property: 'dispute_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
     protected string $disputeId;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'create_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $createTime;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'update_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $updateTime;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: DisputedTransaction::class), minItems: 1, maxItems: 1000)]
+    #[OA\Property(property: 'disputed_transactions', type: 'array', items: new OA\Items(ref: DisputedTransaction::class), minItems: 1, maxItems: 1000)]
     protected ?DisputedTransactionCollection $disputedTransactions = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'reason', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $reason;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'status', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $status;
 
-    #[OA\Property(type: 'string', enum: self::DISPUTE_STATES, minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'dispute_state', type: 'string', enum: self::DISPUTE_STATES, minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected ?string $disputeState = null;
 
-    #[OA\Property(ref: DisputeAmount::class)]
+    #[OA\Property(property: 'dispute_amount', ref: DisputeAmount::class)]
     protected DisputeAmount $disputeAmount;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::ALNUM_DOT_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'external_reason_code', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::ALNUM_DOT_UNDERSCORE_HYPHEN)]
     protected ?string $externalReasonCode = null;
 
-    #[OA\Property(ref: DisputeOutcome::class)]
+    #[OA\Property(property: 'dispute_outcome', ref: DisputeOutcome::class)]
     protected ?DisputeOutcome $disputeOutcome = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Adjudication::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'adjudications', type: 'array', items: new OA\Items(ref: Adjudication::class), minItems: 1, maxItems: 10)]
     protected ?AdjudicationCollection $adjudications = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: MoneyMovement::class), minItems: 1, maxItems: 50)]
+    #[OA\Property(property: 'money_movements', type: 'array', items: new OA\Items(ref: MoneyMovement::class), minItems: 1, maxItems: 50)]
     protected ?MoneyMovementCollection $moneyMovements = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'dispute_life_cycle_stage', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $disputeLifeCycleStage;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::DISPUTE_CHANNEL)]
+    #[OA\Property(property: 'dispute_channel', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::DISPUTE_CHANNEL)]
     protected ?string $disputeChannel = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Message::class), minItems: 1, maxItems: 1000)]
+    #[OA\Property(property: 'messages', type: 'array', items: new OA\Items(ref: Message::class), minItems: 1, maxItems: 1000)]
     protected ?MessageCollection $messages = null;
 
-    #[OA\Property(ref: Extensions::class)]
+    #[OA\Property(property: 'extensions', ref: Extensions::class)]
     protected ?Extensions $extensions = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Evidence::class), minItems: 1, maxItems: 100)]
+    #[OA\Property(property: 'evidences', type: 'array', items: new OA\Items(ref: Evidence::class), minItems: 1, maxItems: 100)]
     protected ?EvidenceCollection $evidences = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'buyer_response_due_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $buyerResponseDueDate = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'seller_response_due_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $sellerResponseDueDate = null;
 
-    #[OA\Property(ref: Offer::class)]
+    #[OA\Property(property: 'offer', ref: Offer::class)]
     protected ?Offer $offer = null;
 
-    #[OA\Property(ref: RefundDetails::class)]
+    #[OA\Property(property: 'refund_details', ref: RefundDetails::class)]
     protected ?RefundDetails $refundDetails = null;
 
-    #[OA\Property(ref: CommunicationDetails::class)]
+    #[OA\Property(property: 'communication_details', ref: CommunicationDetails::class)]
     protected ?CommunicationDetails $communicationDetails = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PartnerAction::class))]
+    #[OA\Property(property: 'partner_actions', type: 'array', items: new OA\Items(ref: PartnerAction::class))]
     protected ?PartnerActionCollection $partnerActions = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: SupportingInfo::class), minItems: 1, maxItems: 100)]
+    #[OA\Property(property: 'supporting_info', type: 'array', items: new OA\Items(ref: SupportingInfo::class), minItems: 1, maxItems: 100)]
     protected ?SupportingInfoCollection $supportingInfo = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 10)]
     protected ?LinkCollection $links = null;
 
     public function getDisputeId(): string

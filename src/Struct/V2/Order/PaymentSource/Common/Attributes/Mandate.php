@@ -20,7 +20,7 @@ class Mandate extends Struct
         self::TYPE_RECURRENT,
     ];
 
-    #[OA\Property(type: 'string', enum: self::MANDATE_TYPES)]
+    #[OA\Property(property: 'type', type: 'string', enum: self::MANDATE_TYPES)]
     protected ?string $type = null;
 
     public function getType(): ?string

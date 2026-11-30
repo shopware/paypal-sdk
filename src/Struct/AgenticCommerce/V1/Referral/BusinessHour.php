@@ -15,17 +15,17 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_referral_business_hour',
-    required: ['openTime', 'closeTime', 'timezone']
+    required: ['open_time', 'close_time', 'timezone']
 )]
 class BusinessHour extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'open_time', type: 'string')]
     protected string $openTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'close_time', type: 'string')]
     protected string $closeTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'timezone', type: 'string')]
     protected string $timezone;
 
     public function getOpenTime(): string

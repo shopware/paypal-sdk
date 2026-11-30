@@ -13,29 +13,29 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_partner_action',
-    required: ['id', 'name', 'createTime', 'updateTime', 'dueTime', 'status', 'amount']
+    required: ['id', 'name', 'create_time', 'update_time', 'due_time', 'status', 'amount']
 )]
 class PartnerAction extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'due_time', type: 'string')]
     protected string $dueTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'amount', ref: Money::class)]
     protected Money $amount;
 
     public function getId(): string

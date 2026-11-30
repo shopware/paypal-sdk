@@ -15,7 +15,7 @@ use Shopware\PayPalSDK\Struct\V1\Shipping\TrackerCollection;
 #[OA\Schema(schema: 'paypal_v1_shipping')]
 class Shipping extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Tracker::class))]
+    #[OA\Property(property: 'trackers', type: 'array', items: new OA\Items(ref: Tracker::class))]
     protected ?TrackerCollection $trackers = null;
 
     public function getTrackers(): TrackerCollection

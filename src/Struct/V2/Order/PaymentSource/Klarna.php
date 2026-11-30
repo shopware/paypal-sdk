@@ -14,26 +14,26 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Klarna\AuthorizationContext
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_klarna',
-    required: ['emailAddress', 'phone', 'name', 'countryCode']
+    required: ['email_address', 'phone', 'name', 'country_code']
 )]
 class Klarna extends AbstractPaymentSource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email_address', type: 'string')]
     protected string $emailAddress;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'phone', type: 'string')]
     protected string $phone;
 
-    #[OA\Property(ref: Name::class)]
+    #[OA\Property(property: 'name', ref: Name::class)]
     protected Name $name;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected ?Address $billingAddress = null;
 
-    #[OA\Property(type: 'string', maxLength: 2, minLength: 2)]
+    #[OA\Property(property: 'country_code', type: 'string', maxLength: 2, minLength: 2)]
     protected string $countryCode;
 
-    #[OA\Property(ref: AuthorizationContext::class)]
+    #[OA\Property(property: 'authorization_context', ref: AuthorizationContext::class)]
     protected ?AuthorizationContext $authorizationContext = null;
 
     public function getEmailAddress(): string

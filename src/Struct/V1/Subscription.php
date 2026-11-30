@@ -23,57 +23,57 @@ use Shopware\PayPalSDK\Struct\V1\Subscription\Subscriber;
     schema: 'paypal_v1_subscription',
     required: [
         'id',
-        'planId',
-        'startTime',
+        'plan_id',
+        'start_time',
         'quantity',
-        'shippingAmount',
+        'shipping_amount',
         'subscriber',
-        'applicationContext',
+        'application_context',
         'status',
-        'statusUpdateTime',
-        'createTime',
-        'updateTime',
+        'status_update_time',
+        'create_time',
+        'update_time',
     ]
 )]
 class Subscription extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'plan_id', type: 'string')]
     protected string $planId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'start_time', type: 'string')]
     protected string $startTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'quantity', type: 'string')]
     protected string $quantity;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_amount', ref: Money::class)]
     protected Money $shippingAmount;
 
-    #[OA\Property(ref: Subscriber::class)]
+    #[OA\Property(property: 'subscriber', ref: Subscriber::class)]
     protected Subscriber $subscriber;
 
-    #[OA\Property(ref: BillingInfo::class)]
+    #[OA\Property(property: 'billing_info', ref: BillingInfo::class)]
     protected ?BillingInfo $billingInfo = null;
 
-    #[OA\Property(ref: ApplicationContext::class)]
+    #[OA\Property(property: 'application_context', ref: ApplicationContext::class)]
     protected ApplicationContext $applicationContext;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status_update_time', type: 'string')]
     protected string $statusUpdateTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getId(): string
