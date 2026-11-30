@@ -107,6 +107,13 @@ abstract class Struct implements \JsonSerializable
 
     public function unset(string $propertyName): void
     {
+        // an uninitialized property makes its getter throw, so nullable ones are reset to null
+        if (\property_exists($this, $propertyName) && (new \ReflectionProperty($this, $propertyName))->getType()?->allowsNull()) {
+            $this->{$propertyName} = null;
+
+            return;
+        }
+
         unset($this->{$propertyName});
     }
 

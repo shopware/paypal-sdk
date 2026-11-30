@@ -332,6 +332,26 @@ class StructTest extends TestCase
         static::assertSame([], $violations);
     }
 
+    public function testUnsetResetsNullablePropertiesToNull(): void
+    {
+        $struct = new class extends Struct {
+            protected ?string $note = 'note';
+
+            protected string $id = 'id';
+
+            public function getNote(): ?string
+            {
+                return $this->note;
+            }
+        };
+        $struct->unset('note');
+        $struct->unset('id');
+
+        static::assertNull($struct->getNote());
+        static::assertFalse($struct->isset('id'));
+        static::assertSame([], $struct->jsonSerialize());
+    }
+
     /**
      * @param array<string, mixed> $data
      *
