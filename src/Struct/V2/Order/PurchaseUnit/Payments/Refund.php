@@ -22,7 +22,7 @@ class Refund extends Payment
     #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_NOTE_TO_PAYER, minLength: 1)]
     protected ?string $noteToPayer = null;
 
-    #[OA\Property(ref: SellerPayableBreakdown::class)]
+    #[OA\Property(readOnly: true, ref: SellerPayableBreakdown::class)]
     protected SellerPayableBreakdown $sellerPayableBreakdown;
 
     public function getInvoiceId(): ?string

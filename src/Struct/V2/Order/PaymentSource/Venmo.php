@@ -24,22 +24,22 @@ class Venmo extends AbstractPaymentSource implements VaultedPaymentSourceInterfa
     #[OA\Property(type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::CONTAINS_EMAIL_ADDRESS)]
     protected string $emailAddress;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 50, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN_OR_EMPTY)]
+    #[OA\Property(readOnly: true, type: 'string', minLength: 1, maxLength: 50, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN_OR_EMPTY)]
     protected string $userName;
 
-    #[OA\Property(type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
+    #[OA\Property(readOnly: true, type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
     protected string $accountId;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
     protected ?string $vaultId = null;
 
-    #[OA\Property(ref: Name::class)]
+    #[OA\Property(readOnly: true, ref: Name::class)]
     protected Name $name;
 
     #[OA\Property(ref: PhoneNumber::class)]
     protected ?PhoneNumber $phoneNumber = null;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(readOnly: true, ref: Address::class)]
     protected Address $address;
 
     #[OA\Property(ref: Attributes::class)]

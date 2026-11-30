@@ -18,7 +18,7 @@ use Shopware\PayPalSDK\Struct\V1\Webhook\EventTypeCollection;
 #[OA\Schema(schema: 'paypal_v1_webhook', required: ['id', 'url'])]
 class Webhook extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $id;
 
     #[OA\Property(type: 'string', format: 'uri', maxLength: 2048)]

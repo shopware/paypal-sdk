@@ -20,10 +20,10 @@ abstract class Payment extends Struct
     public const int MAX_LENGTH_INVOICE_ID = 127;
     public const int MAX_LENGTH_NOTE_TO_PAYER = 255;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $id;
 
     #[OA\Property(ref: Money::class)]

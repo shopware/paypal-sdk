@@ -27,7 +27,7 @@ class Vault extends Struct
     #[OA\Property(type: 'string')]
     protected ?string $usageType = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $status;
 
     #[OA\Property(type: 'string')]

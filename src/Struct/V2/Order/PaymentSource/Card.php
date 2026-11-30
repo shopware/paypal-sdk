@@ -21,7 +21,7 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Attributes;
 )]
 class Card extends AbstractAPMPaymentSource implements VaultedPaymentSourceInterface
 {
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 4, pattern: Pattern::CARD_LAST_DIGITS)]
+    #[OA\Property(readOnly: true, type: 'string', minLength: 2, maxLength: 4, pattern: Pattern::CARD_LAST_DIGITS)]
     protected string $lastDigits;
 
     #[OA\Property(type: 'string')]

@@ -17,13 +17,13 @@ class EventType extends Struct
     #[OA\Property(type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $description;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $resourceVersion;
 
     public function getName(): string

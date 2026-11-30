@@ -30,7 +30,7 @@ class Order extends Struct
     #[OA\Property(type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $updateTime = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(readOnly: true, type: 'string')]
     protected string $id;
 
     #[OA\Property(type: 'string', enum: [ConstantsV2::INTENT_CAPTURE, ConstantsV2::INTENT_AUTHORIZE])]

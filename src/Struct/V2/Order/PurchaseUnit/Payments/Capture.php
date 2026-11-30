@@ -24,13 +24,13 @@ class Capture extends Payment
     #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_NOTE_TO_PAYER)]
     protected ?string $noteToPayer = null;
 
-    #[OA\Property(ref: SellerProtection::class)]
+    #[OA\Property(readOnly: true, ref: SellerProtection::class)]
     protected SellerProtection $sellerProtection;
 
     #[OA\Property(type: 'boolean')]
     protected bool $finalCapture;
 
-    #[OA\Property(ref: SellerReceivableBreakdown::class)]
+    #[OA\Property(readOnly: true, ref: SellerReceivableBreakdown::class)]
     protected SellerReceivableBreakdown $sellerReceivableBreakdown;
 
     #[OA\Property(ref: ProcessorResponse::class)]
