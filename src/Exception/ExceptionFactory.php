@@ -18,7 +18,14 @@ class ExceptionFactory
         $error = self::readError(\is_array($content) ? $content : [], $response) ?? self::errorFromStatus($response);
         // an OAuth error has the debug ID only in the header
         $debugId = $response->getHeaderLine('PayPal-Debug-Id') ?: $error->getDebugId();
-        $arguments = [$error->getName() ?? '', $error->getMessage() ?? '', $response, $debugId, $error->getLinks(), $error->getDetails()];
+        $arguments = [
+            'errorCode' => $error->getName() ?? '',
+            'reason' => $error->getMessage() ?? '',
+            'response' => $response,
+            'debugId' => $debugId,
+            'links' => $error->getLinks(),
+            'details' => $error->getDetails(),
+        ];
 
         return match ($response->getStatusCode()) {
             // PayPal answers a malformed client token domain with 401 `invalid_domain`, although the credentials are fine
