@@ -18,14 +18,7 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\BillingDisputeProperti
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties_credit_not_processed',
-    required: [
-        'issueType',
-        'expectedRefund',
-        'cancellationDetails',
-        'productDetails',
-        'serviceDetails',
-        'agreedRefundDetails',
-    ]
+    required: ['issueType', 'expectedRefund', 'cancellationDetails', 'agreedRefundDetails']
 )]
 class CreditNotProcessed extends Struct
 {
@@ -39,10 +32,10 @@ class CreditNotProcessed extends Struct
     protected CancellationDetails $cancellationDetails;
 
     #[OA\Property(ref: ProductDetails::class)]
-    protected ProductDetails $productDetails;
+    protected ?ProductDetails $productDetails = null;
 
     #[OA\Property(ref: ServiceDetails::class)]
-    protected ServiceDetails $serviceDetails;
+    protected ?ServiceDetails $serviceDetails = null;
 
     #[OA\Property(ref: AgreedRefundDetails::class)]
     protected AgreedRefundDetails $agreedRefundDetails;
@@ -77,22 +70,22 @@ class CreditNotProcessed extends Struct
         $this->cancellationDetails = $cancellationDetails;
     }
 
-    public function getProductDetails(): ProductDetails
+    public function getProductDetails(): ?ProductDetails
     {
         return $this->productDetails;
     }
 
-    public function setProductDetails(ProductDetails $productDetails): void
+    public function setProductDetails(?ProductDetails $productDetails): void
     {
         $this->productDetails = $productDetails;
     }
 
-    public function getServiceDetails(): ServiceDetails
+    public function getServiceDetails(): ?ServiceDetails
     {
         return $this->serviceDetails;
     }
 
-    public function setServiceDetails(ServiceDetails $serviceDetails): void
+    public function setServiceDetails(?ServiceDetails $serviceDetails): void
     {
         $this->serviceDetails = $serviceDetails;
     }

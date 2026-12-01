@@ -13,7 +13,7 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_evidence_evidence_info_tracking_info',
-    required: ['carrierName', 'carrierNameOther', 'trackingUrl', 'trackingNumber']
+    required: ['carrierName', 'trackingUrl', 'trackingNumber']
 )]
 class TrackingInfo extends Struct
 {
@@ -21,7 +21,7 @@ class TrackingInfo extends Struct
     protected string $carrierName;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 2000)]
-    protected string $carrierNameOther;
+    protected ?string $carrierNameOther = null;
 
     #[OA\Property(type: 'string', format: 'uri')]
     protected string $trackingUrl;
@@ -39,12 +39,12 @@ class TrackingInfo extends Struct
         $this->carrierName = $carrierName;
     }
 
-    public function getCarrierNameOther(): string
+    public function getCarrierNameOther(): ?string
     {
         return $this->carrierNameOther;
     }
 
-    public function setCarrierNameOther(string $carrierNameOther): void
+    public function setCarrierNameOther(?string $carrierNameOther): void
     {
         $this->carrierNameOther = $carrierNameOther;
     }

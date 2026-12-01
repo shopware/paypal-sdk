@@ -14,14 +14,14 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Evidence\Document;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Evidence\DocumentCollection;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Evidence\EvidenceInfo;
 
-#[OA\Schema(schema: 'paypal_v1_disputes_item_evidence', required: ['evidenceType', 'evidenceInfo', 'notes', 'itemId'])]
+#[OA\Schema(schema: 'paypal_v1_disputes_item_evidence', required: ['evidenceType', 'notes'])]
 class Evidence extends Struct
 {
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $evidenceType;
 
     #[OA\Property(ref: EvidenceInfo::class)]
-    protected EvidenceInfo $evidenceInfo;
+    protected ?EvidenceInfo $evidenceInfo = null;
 
     #[OA\Property(type: 'array', items: new OA\Items(ref: Document::class), minItems: 1, maxItems: 100)]
     protected ?DocumentCollection $documents = null;
@@ -30,7 +30,7 @@ class Evidence extends Struct
     protected string $notes;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM)]
-    protected string $itemId;
+    protected ?string $itemId = null;
 
     public function getEvidenceType(): string
     {
@@ -42,12 +42,12 @@ class Evidence extends Struct
         $this->evidenceType = $evidenceType;
     }
 
-    public function getEvidenceInfo(): EvidenceInfo
+    public function getEvidenceInfo(): ?EvidenceInfo
     {
         return $this->evidenceInfo;
     }
 
-    public function setEvidenceInfo(EvidenceInfo $evidenceInfo): void
+    public function setEvidenceInfo(?EvidenceInfo $evidenceInfo): void
     {
         $this->evidenceInfo = $evidenceInfo;
     }
@@ -72,12 +72,12 @@ class Evidence extends Struct
         $this->notes = $notes;
     }
 
-    public function getItemId(): string
+    public function getItemId(): ?string
     {
         return $this->itemId;
     }
 
-    public function setItemId(string $itemId): void
+    public function setItemId(?string $itemId): void
     {
         $this->itemId = $itemId;
     }

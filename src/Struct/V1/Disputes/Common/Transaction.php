@@ -14,18 +14,7 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_common_transaction',
-    required: [
-        'buyerTransactionId',
-        'sellerTransactionId',
-        'referenceId',
-        'createTime',
-        'transactionStatus',
-        'grossAmount',
-        'invoiceNumber',
-        'custom',
-        'buyer',
-        'seller',
-    ]
+    required: ['buyerTransactionId', 'buyer', 'seller']
 )]
 class Transaction extends Struct
 {
@@ -33,25 +22,25 @@ class Transaction extends Struct
     protected string $buyerTransactionId;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_HYPHEN)]
-    protected string $sellerTransactionId;
+    protected ?string $sellerTransactionId = null;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
-    protected string $referenceId;
+    protected ?string $referenceId = null;
 
     #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
-    protected string $createTime;
+    protected ?string $createTime = null;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
-    protected string $transactionStatus;
+    protected ?string $transactionStatus = null;
 
     #[OA\Property(ref: Money::class)]
-    protected Money $grossAmount;
+    protected ?Money $grossAmount = null;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_COLON_HYPHEN_PIPE)]
-    protected string $invoiceNumber;
+    protected ?string $invoiceNumber = null;
 
     #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
-    protected string $custom;
+    protected ?string $custom = null;
 
     #[OA\Property(ref: Buyer::class)]
     protected Buyer $buyer;
@@ -72,72 +61,72 @@ class Transaction extends Struct
         $this->buyerTransactionId = $buyerTransactionId;
     }
 
-    public function getSellerTransactionId(): string
+    public function getSellerTransactionId(): ?string
     {
         return $this->sellerTransactionId;
     }
 
-    public function setSellerTransactionId(string $sellerTransactionId): void
+    public function setSellerTransactionId(?string $sellerTransactionId): void
     {
         $this->sellerTransactionId = $sellerTransactionId;
     }
 
-    public function getReferenceId(): string
+    public function getReferenceId(): ?string
     {
         return $this->referenceId;
     }
 
-    public function setReferenceId(string $referenceId): void
+    public function setReferenceId(?string $referenceId): void
     {
         $this->referenceId = $referenceId;
     }
 
-    public function getCreateTime(): string
+    public function getCreateTime(): ?string
     {
         return $this->createTime;
     }
 
-    public function setCreateTime(string $createTime): void
+    public function setCreateTime(?string $createTime): void
     {
         $this->createTime = $createTime;
     }
 
-    public function getTransactionStatus(): string
+    public function getTransactionStatus(): ?string
     {
         return $this->transactionStatus;
     }
 
-    public function setTransactionStatus(string $transactionStatus): void
+    public function setTransactionStatus(?string $transactionStatus): void
     {
         $this->transactionStatus = $transactionStatus;
     }
 
-    public function getGrossAmount(): Money
+    public function getGrossAmount(): ?Money
     {
         return $this->grossAmount;
     }
 
-    public function setGrossAmount(Money $grossAmount): void
+    public function setGrossAmount(?Money $grossAmount): void
     {
         $this->grossAmount = $grossAmount;
     }
 
-    public function getInvoiceNumber(): string
+    public function getInvoiceNumber(): ?string
     {
         return $this->invoiceNumber;
     }
 
-    public function setInvoiceNumber(string $invoiceNumber): void
+    public function setInvoiceNumber(?string $invoiceNumber): void
     {
         $this->invoiceNumber = $invoiceNumber;
     }
 
-    public function getCustom(): string
+    public function getCustom(): ?string
     {
         return $this->custom;
     }
 
-    public function setCustom(string $custom): void
+    public function setCustom(?string $custom): void
     {
         $this->custom = $custom;
     }

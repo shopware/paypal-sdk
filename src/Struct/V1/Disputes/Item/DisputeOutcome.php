@@ -12,14 +12,14 @@ use Shopware\PayPalSDK\Struct\Pattern;
 use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
-#[OA\Schema(schema: 'paypal_v1_disputes_item_dispute_outcome', required: ['outcomeCode', 'amountRefunded'])]
+#[OA\Schema(schema: 'paypal_v1_disputes_item_dispute_outcome', required: ['outcomeCode'])]
 class DisputeOutcome extends Struct
 {
     #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $outcomeCode;
 
     #[OA\Property(ref: Money::class)]
-    protected Money $amountRefunded;
+    protected ?Money $amountRefunded = null;
 
     public function getOutcomeCode(): string
     {
@@ -31,12 +31,12 @@ class DisputeOutcome extends Struct
         $this->outcomeCode = $outcomeCode;
     }
 
-    public function getAmountRefunded(): Money
+    public function getAmountRefunded(): ?Money
     {
         return $this->amountRefunded;
     }
 
-    public function setAmountRefunded(Money $amountRefunded): void
+    public function setAmountRefunded(?Money $amountRefunded): void
     {
         $this->amountRefunded = $amountRefunded;
     }

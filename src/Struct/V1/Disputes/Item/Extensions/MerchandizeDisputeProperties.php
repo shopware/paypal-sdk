@@ -15,7 +15,7 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Common\ServiceDetails;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_extensions_merchandize_dispute_properties',
-    required: ['issueType', 'productDetails', 'serviceDetails']
+    required: ['issueType']
 )]
 class MerchandizeDisputeProperties extends Struct
 {
@@ -23,10 +23,10 @@ class MerchandizeDisputeProperties extends Struct
     protected string $issueType;
 
     #[OA\Property(ref: ProductDetails::class)]
-    protected ProductDetails $productDetails;
+    protected ?ProductDetails $productDetails = null;
 
     #[OA\Property(ref: ServiceDetails::class)]
-    protected ServiceDetails $serviceDetails;
+    protected ?ServiceDetails $serviceDetails = null;
 
     public function getIssueType(): string
     {
@@ -38,22 +38,22 @@ class MerchandizeDisputeProperties extends Struct
         $this->issueType = $issueType;
     }
 
-    public function getProductDetails(): ProductDetails
+    public function getProductDetails(): ?ProductDetails
     {
         return $this->productDetails;
     }
 
-    public function setProductDetails(ProductDetails $productDetails): void
+    public function setProductDetails(?ProductDetails $productDetails): void
     {
         $this->productDetails = $productDetails;
     }
 
-    public function getServiceDetails(): ServiceDetails
+    public function getServiceDetails(): ?ServiceDetails
     {
         return $this->serviceDetails;
     }
 
-    public function setServiceDetails(ServiceDetails $serviceDetails): void
+    public function setServiceDetails(?ServiceDetails $serviceDetails): void
     {
         $this->serviceDetails = $serviceDetails;
     }

@@ -12,7 +12,7 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_token',
-    required: ['scope', 'nonce', 'accessToken', 'tokenType', 'appId', 'expiresIn', 'expireDateTime']
+    required: ['accessToken', 'tokenType', 'expiresIn', 'expireDateTime']
 )]
 class Token extends Struct
 {
@@ -23,10 +23,10 @@ class Token extends Struct
      * is expressed as a list of space-delimited, case-sensitive strings.
      */
     #[OA\Property(type: 'string')]
-    protected string $scope;
+    protected ?string $scope = null;
 
     #[OA\Property(type: 'string')]
-    protected string $nonce;
+    protected ?string $nonce = null;
 
     /**
      * The access token issued by PayPal. After the access token
@@ -43,7 +43,7 @@ class Token extends Struct
     protected string $tokenType;
 
     #[OA\Property(type: 'string')]
-    protected string $appId;
+    protected ?string $appId = null;
 
     #[OA\Property(type: 'string')]
     protected ?string $idToken = null;
@@ -77,22 +77,22 @@ class Token extends Struct
         return $newToken;
     }
 
-    public function getScope(): string
+    public function getScope(): ?string
     {
         return $this->scope;
     }
 
-    public function setScope(string $scope): void
+    public function setScope(?string $scope): void
     {
         $this->scope = $scope;
     }
 
-    public function getNonce(): string
+    public function getNonce(): ?string
     {
         return $this->nonce;
     }
 
-    public function setNonce(string $nonce): void
+    public function setNonce(?string $nonce): void
     {
         $this->nonce = $nonce;
     }
@@ -117,12 +117,12 @@ class Token extends Struct
         $this->tokenType = $tokenType;
     }
 
-    public function getAppId(): string
+    public function getAppId(): ?string
     {
         return $this->appId;
     }
 
-    public function setAppId(string $appId): void
+    public function setAppId(?string $appId): void
     {
         $this->appId = $appId;
     }
