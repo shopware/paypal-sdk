@@ -59,6 +59,8 @@ final class Pattern
 
     public const string DISPUTE_MERCHANT_ID = '^[0-9A-Za-z]+$';
 
+    public const string EVENT_TYPE = '^[a-zA-Z0-9.]+$';
+
     public const string INVOICE_ID = '^[\w‘\-.,":;\!?]*$';
 
     public const string LEVEL_3_CODE = '^[a-zA-Z0-9_\'.-]*$';
@@ -68,6 +70,8 @@ final class Pattern
     public const string UPC = '^[0-9]{0,17}$';
 
     public const string VERSION = '^([0-9]+.[0-9]+)$';
+
+    public const string WEBHOOK_ID = '^[a-zA-Z0-9]+$';
 
     /**
      * `Y` or `N`
