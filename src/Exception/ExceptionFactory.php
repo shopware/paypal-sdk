@@ -16,8 +16,8 @@ class ExceptionFactory
     {
         $content = \json_decode((string) $response->getBody(), true) ?: [];
         $error = self::readError(\is_array($content) ? $content : [], $response) ?? self::errorFromStatus($response);
-        // the header also names the debug ID of an OAuth error, whose body has none
-        $debugId = $response->getHeaderLine('PayPal-Debug-Id') ?: null;
+        // an OAuth error has the debug ID only in the header
+        $debugId = $response->getHeaderLine('PayPal-Debug-Id') ?: $error->getDebugId();
         $arguments = [$error->getName() ?? '', $error->getMessage() ?? '', $response, $debugId, $error->getLinks(), $error->getDetails()];
 
         return match ($response->getStatusCode()) {

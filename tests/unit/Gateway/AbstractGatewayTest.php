@@ -9,6 +9,7 @@ namespace Shopware\PayPalSDK\Tests\Unit\Gateway;
 
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -161,7 +162,17 @@ class AbstractGatewayTest extends TestCase
         );
     }
 
-    public function testRequestRetriesWithRefreshedTokenOnInvalidCachedToken(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideRequestRetriesWithRefreshedTokenOnInvalidCachedToken(): iterable
+    {
+        yield 'OAuth error' => ['{"error":"invalid_token","error_description":"Access Token not found in cache"}'];
+        yield 'REST error' => ['{"name":"INVALID_TOKEN","message":"Access Token not found in cache"}'];
+    }
+
+    #[DataProvider('provideRequestRetriesWithRefreshedTokenOnInvalidCachedToken')]
+    public function testRequestRetriesWithRefreshedTokenOnInvalidCachedToken(string $body): void
     {
         $this->useRealRequestService();
 
@@ -169,7 +180,7 @@ class AbstractGatewayTest extends TestCase
         $this->gateways->setCachedToken($context, $this->createToken('CACHED-TOKEN'));
 
         // 1. the API rejects the cached token
-        $this->client->addResponse($this->createInvalidTokenResponse());
+        $this->client->addResponse(new Response(401, [], $body));
         // 2. the token gateway fetches a fresh token
         $this->client->addResponse($this->createTokenResponse('REFRESHED-TOKEN'));
         // 3. the original request is retried and succeeds

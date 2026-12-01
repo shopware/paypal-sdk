@@ -47,6 +47,7 @@ class ExceptionFactoryTest extends TestCase
 
         static::assertSame(ApiException::class, $exception::class);
         static::assertSame('The error "DUPLICATE_INVOICE_ID" occurred with the following message: Duplicate invoice ID.', $exception->getMessage());
+        static::assertSame('1234567890', $exception->debugId, 'Without the header, the debug ID comes from the body.');
     }
 
     /**
