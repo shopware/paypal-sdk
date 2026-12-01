@@ -36,6 +36,8 @@ class CaseConverterTest extends TestCase
         yield ['_fooBar', '_foo_bar'];
         yield ['fooBar_', 'foo_bar_'];
         yield ['fooBar2', 'foo_bar_2'];
-        yield ['p24', 'p_2_4'];
+        yield 'PayPal key with digits' => ['p24', 'p24'];
+        yield 'V1 address line' => ['line1', 'line1'];
+        yield 'camelCase PayPal key' => ['encType', 'encType'];
     }
 }

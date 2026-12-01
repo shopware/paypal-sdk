@@ -276,7 +276,7 @@ final class StructConformance
             $serialized = self::serializedField($reflection, $property);
             foreach ($defining as $pairing) {
                 $field = $pairing->field($name);
-                if ($pairing->isRequest && $serialized !== null && $serialized !== $field) {
+                if ($serialized !== null && $serialized !== $field) {
                     $findings[] = new Finding(Finding::FIELD, $class, $name, \sprintf('jsonSerialize() writes "%s", spec field "%s" (%s)', $serialized, $field, $pairing));
                 }
             }

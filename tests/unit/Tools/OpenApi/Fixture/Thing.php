@@ -22,7 +22,7 @@ class Thing extends Struct
     #[OA\Property(type: 'string', enum: ['A', 'B', 'D'])]
     protected string $kind;
 
-    protected string $line1;
+    protected string $street1;
 
     protected string $postCode;
 

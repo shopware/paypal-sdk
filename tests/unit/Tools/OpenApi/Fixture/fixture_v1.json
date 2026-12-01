@@ -34,7 +34,7 @@
                 "properties": {
                     "name": {"type": "string", "minLength": 1, "maxLength": 3000},
                     "kind": {"type": "string", "enum": ["A", "B"]},
-                    "line1": {"type": "string"},
+                    "street1": {"type": "string"},
                     "postcode": {"type": "string"},
                     "count": {"type": "string"},
                     "parts": {"type": "array", "items": {"$ref": "#/components/schemas/part_alias"}}
