@@ -11,19 +11,19 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Pattern;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_reporting_balances', required: ['accountId', 'asOfTime', 'lastRefreshTime'])]
+#[OA\Schema(schema: 'paypal_v1_reporting_balances', required: ['account_id', 'as_of_time', 'last_refresh_time'])]
 class Balances extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Balance::class), maxItems: 200)]
+    #[OA\Property(property: 'balances', type: 'array', items: new OA\Items(ref: Balance::class), maxItems: 200)]
     protected ?BalanceCollection $balances = null;
 
-    #[OA\Property(type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
+    #[OA\Property(property: 'account_id', type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
     protected string $accountId;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'as_of_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $asOfTime;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'last_refresh_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $lastRefreshTime;
 
     public function getBalances(): BalanceCollection

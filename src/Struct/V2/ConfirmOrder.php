@@ -14,10 +14,10 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource;
 /**
  * @see https://developer.paypal.com/docs/api/orders/v2/#orders_confirm
  */
-#[OA\Schema(schema: 'paypal_v2_confirm_order', required: ['paymentSource'])]
+#[OA\Schema(schema: 'paypal_v2_confirm_order', required: ['payment_source'])]
 class ConfirmOrder extends Struct
 {
-    #[OA\Property(ref: PaymentSource::class)]
+    #[OA\Property(property: 'payment_source', ref: PaymentSource::class)]
     protected PaymentSource $paymentSource;
 
     public function getPaymentSource(): PaymentSource

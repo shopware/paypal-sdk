@@ -20,28 +20,28 @@ use Shopware\PayPalSDK\Struct\V3\ManagedAccount\IndividualOwner\BirthDetails;
 use Shopware\PayPalSDK\Struct\V3\ManagedAccount\IndividualOwner\IdentificationDocument;
 use Shopware\PayPalSDK\Struct\V3\ManagedAccount\IndividualOwner\IdentificationDocumentCollection;
 
-#[OA\Schema(schema: 'paypal_v3_managed_account_individual_owner', required: ['id', 'primaryResidence', 'birthDetails'])]
+#[OA\Schema(schema: 'paypal_v3_managed_account_individual_owner', required: ['id', 'primary_residence', 'birth_details'])]
 class IndividualOwner extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Name::class))]
+    #[OA\Property(property: 'names', type: 'array', items: new OA\Items(ref: Name::class))]
     protected ?NameCollection $names = null;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'primary_residence', ref: Address::class)]
     protected Address $primaryResidence;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PhoneNumber::class))]
+    #[OA\Property(property: 'phone_numbers', type: 'array', items: new OA\Items(ref: PhoneNumber::class))]
     protected ?PhoneNumberCollection $phoneNumbers = null;
 
-    #[OA\Property(ref: BirthDetails::class)]
+    #[OA\Property(property: 'birth_details', ref: BirthDetails::class)]
     protected BirthDetails $birthDetails;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: IdentificationDocument::class))]
+    #[OA\Property(property: 'identification_documents', type: 'array', items: new OA\Items(ref: IdentificationDocument::class))]
     protected ?IdentificationDocumentCollection $identificationDocuments = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Email::class))]
+    #[OA\Property(property: 'emails', type: 'array', items: new OA\Items(ref: Email::class))]
     protected ?EmailCollection $emails = null;
 
     public function getId(): string

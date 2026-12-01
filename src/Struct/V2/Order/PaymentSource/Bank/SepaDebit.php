@@ -12,22 +12,22 @@ use Shopware\PayPalSDK\Struct\V2\Common\Address;
 use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\AbstractPaymentSource;
 use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Attributes;
 
-#[OA\Schema(schema: 'paypal_v2_order_payment_source_bank_sepa_debit', required: ['iban', 'accountHolderName'])]
+#[OA\Schema(schema: 'paypal_v2_order_payment_source_bank_sepa_debit', required: ['iban', 'account_holder_name'])]
 class SepaDebit extends AbstractPaymentSource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'iban', type: 'string')]
     protected string $iban;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'account_holder_name', type: 'string')]
     protected string $accountHolderName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'iban_last_chars', type: 'string')]
     protected ?string $ibanLastChars = null;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected ?Address $billingAddress = null;
 
-    #[OA\Property(ref: Attributes::class)]
+    #[OA\Property(property: 'attributes', ref: Attributes::class)]
     protected ?Attributes $attributes = null;
 
     public function getIban(): string

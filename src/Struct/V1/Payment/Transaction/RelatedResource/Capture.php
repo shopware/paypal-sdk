@@ -12,17 +12,17 @@ use Shopware\PayPalSDK\Struct\V1\Common\Value;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_capture',
-    required: ['id', 'state', 'amount', 'createTime', 'custom', 'transactionFee', 'invoiceNumber']
+    required: ['id', 'state', 'amount', 'create_time', 'custom', 'transaction_fee', 'invoice_number']
 )]
 class Capture extends RelatedResource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'custom', type: 'string')]
     protected string $custom;
 
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'transaction_fee', ref: Value::class)]
     protected Value $transactionFee;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'invoice_number', type: 'string')]
     protected string $invoiceNumber;
 
     public function getCustom(): string

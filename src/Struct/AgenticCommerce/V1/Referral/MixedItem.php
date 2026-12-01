@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_mixed_item', required: ['itemId', 'currency'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_mixed_item', required: ['item_id', 'currency'])]
 class MixedItem extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'item_id', type: 'string')]
     protected string $itemId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'currency', type: 'string')]
     protected string $currency;
 
     public function getItemId(): string

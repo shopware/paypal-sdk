@@ -15,16 +15,16 @@ use Shopware\PayPalSDK\Struct\V1\Reporting\Money;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_incentive_detail')]
 class IncentiveDetail extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 500, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'incentive_type', type: 'string', minLength: 1, maxLength: 500, pattern: Pattern::TEXT)]
     protected ?string $incentiveType = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'incentive_code', type: 'string', minLength: 1, maxLength: 200, pattern: Pattern::TEXT)]
     protected ?string $incentiveCode = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'incentive_amount', ref: Money::class)]
     protected ?Money $incentiveAmount = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 100, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'incentive_program_code', type: 'string', minLength: 1, maxLength: 100, pattern: Pattern::TEXT)]
     protected ?string $incentiveProgramCode = null;
 
     public function getIncentiveType(): ?string

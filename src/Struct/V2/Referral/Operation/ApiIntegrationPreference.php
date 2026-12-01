@@ -14,7 +14,7 @@ use Shopware\PayPalSDK\Struct\V2\Referral\Operation\ApiIntegrationPreference\Res
 #[OA\Schema(schema: 'paypal_v2_referral_operation_api_integration_preference')]
 class ApiIntegrationPreference extends Struct
 {
-    #[OA\Property(ref: RestApiIntegration::class)]
+    #[OA\Property(property: 'rest_api_integration', ref: RestApiIntegration::class)]
     protected ?RestApiIntegration $restApiIntegration = null;
 
     public function getRestApiIntegration(): ?RestApiIntegration

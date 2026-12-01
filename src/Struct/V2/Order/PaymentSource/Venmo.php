@@ -17,32 +17,32 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Attributes;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_venmo',
-    required: ['emailAddress', 'userName', 'accountId', 'name', 'address']
+    required: ['email_address', 'user_name', 'account_id', 'name', 'address']
 )]
 class Venmo extends AbstractPaymentSource implements VaultedPaymentSourceInterface
 {
-    #[OA\Property(type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::CONTAINS_EMAIL_ADDRESS)]
+    #[OA\Property(property: 'email_address', type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::CONTAINS_EMAIL_ADDRESS)]
     protected string $emailAddress;
 
-    #[OA\Property(readOnly: true, type: 'string', minLength: 1, maxLength: 50, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN_OR_EMPTY)]
+    #[OA\Property(property: 'user_name', readOnly: true, type: 'string', minLength: 1, maxLength: 50, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN_OR_EMPTY)]
     protected string $userName;
 
-    #[OA\Property(readOnly: true, type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
+    #[OA\Property(property: 'account_id', readOnly: true, type: 'string', minLength: 13, maxLength: 13, pattern: Pattern::ACCOUNT_ID)]
     protected string $accountId;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'vault_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
     protected ?string $vaultId = null;
 
-    #[OA\Property(readOnly: true, ref: Name::class)]
+    #[OA\Property(property: 'name', readOnly: true, ref: Name::class)]
     protected Name $name;
 
-    #[OA\Property(ref: PhoneNumber::class)]
+    #[OA\Property(property: 'phone_number', ref: PhoneNumber::class)]
     protected ?PhoneNumber $phoneNumber = null;
 
-    #[OA\Property(readOnly: true, ref: Address::class)]
+    #[OA\Property(property: 'address', readOnly: true, ref: Address::class)]
     protected Address $address;
 
-    #[OA\Property(ref: Attributes::class)]
+    #[OA\Property(property: 'attributes', ref: Attributes::class)]
     protected ?Attributes $attributes = null;
 
     public function getEmailAddress(): string

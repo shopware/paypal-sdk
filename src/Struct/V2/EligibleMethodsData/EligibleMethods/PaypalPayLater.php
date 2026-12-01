@@ -19,10 +19,10 @@ class PaypalPayLater extends Paypal
     /**
      * ISO 3166-1 alpha-2 country code
      */
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
+    #[OA\Property(property: 'country_code', type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
     protected ?string $countryCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'product_code', type: 'string')]
     protected ?string $productCode = null;
 
     public function getCountryCode(): ?string

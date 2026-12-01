@@ -16,10 +16,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_selected_attribute', required: ['name', 'value'])]
 class SelectedAttribute extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'value', type: 'string')]
     protected string $value;
 
     public function getValue(): string

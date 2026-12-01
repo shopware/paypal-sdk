@@ -14,20 +14,20 @@ use Shopware\PayPalSDK\Struct\V1\MerchantIntegrations\OauthIntegration\OauthThir
 
 #[OA\Schema(
     schema: 'paypal_v1_merchant_integrations_oauth_integration',
-    required: ['integrationMethod', 'integrationType']
+    required: ['integration_method', 'integration_type']
 )]
 class OauthIntegration extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'integration_method', type: 'string')]
     protected string $integrationMethod;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'integration_type', type: 'string')]
     protected string $integrationType;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected ?string $status = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: OauthThirdParty::class))]
+    #[OA\Property(property: 'oauth_third_party', type: 'array', items: new OA\Items(ref: OauthThirdParty::class))]
     protected ?OauthThirdPartyCollection $oauthThirdParty = null;
 
     public function getIntegrationMethod(): string

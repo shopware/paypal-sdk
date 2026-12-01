@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_inventory_issue_context', required: ['specificIssue'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_inventory_issue_context', required: ['specific_issue'])]
 class InventoryIssueContext extends AbstractContext
 {
     public const string ISSUE__ITEM_OUT_OF_STOCK = 'ITEM_OUT_OF_STOCK';
@@ -29,25 +29,27 @@ class InventoryIssueContext extends AbstractContext
     /**
      * Product item identifier
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'item_id', type: 'string')]
     protected ?string $itemId = null;
 
     /**
      * Product variant identifier if applicable
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'variant_id', type: 'string')]
     protected ?string $variantId = null;
 
     /**
      * Currently available quantity
      */
     #[OA\Property(
+        property: 'available_quantity',
         type: 'integer',
         minimum: 0,
     )]
     protected ?int $availableQuantity = null;
 
     #[OA\Property(
+        property: 'requested_quantity',
         type: 'integer',
         minimum: 1,
     )]
@@ -57,6 +59,7 @@ class InventoryIssueContext extends AbstractContext
      * Quantity reserved for other transactions
      */
     #[OA\Property(
+        property: 'reserved_quantity',
         type: 'integer',
         minimum: 0,
     )]
@@ -65,25 +68,25 @@ class InventoryIssueContext extends AbstractContext
     /**
      * Expected restock date
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'restock_date', type: 'string')]
     protected ?string $restockDate = null;
 
     /**
      * Estimated shipping date for back-orders
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'estimated_ship_date', type: 'string')]
     protected ?string $estimatedShipDate = null;
 
     /**
      * Maximum allowed back-order quantity
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'back_order_limit', type: 'integer')]
     protected ?int $backOrderLimit = null;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'current_back_orders', type: 'integer')]
     protected ?int $currentBackOrders = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'discontinuation_date', type: 'string')]
     protected ?string $discontinuationDate = null;
 
     /**
@@ -92,6 +95,7 @@ class InventoryIssueContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'suggested_alternatives',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -100,19 +104,19 @@ class InventoryIssueContext extends AbstractContext
     /**
      * Whether newer version is available
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'upgrade_available', type: 'boolean')]
     protected ?bool $upgradeAvailable = null;
 
     /**
      * When seasonal product becomes available
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'seasonal_start_date', type: 'string')]
     protected ?string $seasonalStartDate = null;
 
     /**
      * When item was last sold
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'last_sold', type: 'string')]
     protected ?string $lastSold = null;
 
     public function getItemId(): ?string

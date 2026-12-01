@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_supplementary_data', required: ['buyerCountryCode'])]
+#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_supplementary_data', required: ['buyer_country_code'])]
 class SupplementaryData extends Struct
 {
     /**
      * ISO 3166-1 alpha-2 country code
      */
-    #[OA\Property(type: 'string', maxLength: 2, minLength: 2)]
+    #[OA\Property(property: 'buyer_country_code', type: 'string', maxLength: 2, minLength: 2)]
     protected string $buyerCountryCode;
 
     public function getBuyerCountryCode(): string

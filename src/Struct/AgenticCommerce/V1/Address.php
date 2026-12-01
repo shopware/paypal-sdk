@@ -16,7 +16,7 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_address',
-    required: ['countryCode']
+    required: ['country_code']
 )]
 class Address extends Struct
 {
@@ -25,6 +25,7 @@ class Address extends Struct
      * Needed for data entry, and Compliance and Risk checks. This field needs to pass the full address.
      */
     #[OA\Property(
+        property: 'address_line_1',
         type: 'string',
         maxLength: 300,
         minLength: 0,
@@ -32,6 +33,7 @@ class Address extends Struct
     protected ?string $addressLine1 = null;
 
     #[OA\Property(
+        property: 'address_line_2',
         type: 'string',
         maxLength: 300,
         minLength: 0,
@@ -44,6 +46,7 @@ class Address extends Struct
      * A county. US. A state. Canada. A province. Japan. A prefecture. Switzerland. A kanton.
      */
     #[OA\Property(
+        property: 'admin_area_1',
         type: 'string',
         maxLength: 300,
         minLength: 0,
@@ -54,6 +57,7 @@ class Address extends Struct
      * A city, town, or village. Smaller than admin_area_level_1.
      */
     #[OA\Property(
+        property: 'admin_area_2',
         type: 'string',
         maxLength: 120,
         minLength: 0,
@@ -65,6 +69,7 @@ class Address extends Struct
      * Typically required for countries with a postal code or an equivalent. See postal code.
      */
     #[OA\Property(
+        property: 'postal_code',
         type: 'string',
         maxLength: 60,
         minLength: 0,
@@ -75,6 +80,7 @@ class Address extends Struct
      * The 2-character ISO 3166-1 alpha-2 country code
      */
     #[OA\Property(
+        property: 'country_code',
         type: 'string',
         maxLength: 2,
         minLength: 2,

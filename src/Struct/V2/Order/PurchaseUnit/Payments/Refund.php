@@ -12,17 +12,17 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Payments\Refund\SellerPayabl
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_payments_refund',
-    required: ['status', 'id', 'sellerPayableBreakdown']
+    required: ['status', 'id', 'seller_payable_breakdown']
 )]
 class Refund extends Payment
 {
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_INVOICE_ID, minLength: 1)]
+    #[OA\Property(property: 'invoice_id', type: 'string', maxLength: self::MAX_LENGTH_INVOICE_ID, minLength: 1)]
     protected ?string $invoiceId = null;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_NOTE_TO_PAYER, minLength: 1)]
+    #[OA\Property(property: 'note_to_payer', type: 'string', maxLength: self::MAX_LENGTH_NOTE_TO_PAYER, minLength: 1)]
     protected ?string $noteToPayer = null;
 
-    #[OA\Property(readOnly: true, ref: SellerPayableBreakdown::class)]
+    #[OA\Property(property: 'seller_payable_breakdown', readOnly: true, ref: SellerPayableBreakdown::class)]
     protected SellerPayableBreakdown $sellerPayableBreakdown;
 
     public function getInvoiceId(): ?string

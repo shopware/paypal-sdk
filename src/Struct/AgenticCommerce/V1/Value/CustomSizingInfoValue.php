@@ -25,13 +25,14 @@ class CustomSizingInfoValue extends Struct implements ValueInterface
     /**
      * Body measurements
      */
-    #[OA\Property(ref: Measurements::class)]
+    #[OA\Property(property: 'measurements', ref: Measurements::class)]
     protected Measurements $measurements;
 
     /**
      * Fit preference
      */
     #[OA\Property(
+        property: 'size_preference',
         type: 'string',
         enum: [self::SIZE__TIGHT, self::SIZE__REGULAR, self::SIZE__LOOSE],
     )]
@@ -40,7 +41,7 @@ class CustomSizingInfoValue extends Struct implements ValueInterface
     /**
      * Special sizing requirements
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'special_requirements', type: 'string')]
     protected ?string $specialRequirements = null;
 
     public function getMeasurements(): Measurements

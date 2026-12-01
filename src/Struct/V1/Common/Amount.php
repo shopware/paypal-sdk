@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_common_amount', required: ['total', 'currency'])]
 class Amount extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'total', type: 'string')]
     protected string $total;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'currency', type: 'string')]
     protected string $currency;
 
-    #[OA\Property(ref: Details::class)]
+    #[OA\Property(property: 'details', ref: Details::class)]
     protected ?Details $details = null;
 
     public function getTotal(): string

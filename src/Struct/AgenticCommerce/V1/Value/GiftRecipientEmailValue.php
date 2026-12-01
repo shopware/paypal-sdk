@@ -23,13 +23,13 @@ class GiftRecipientEmailValue extends Struct implements ValueInterface
     /**
      * Recipient's email address
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected string $email;
 
     /**
      * Whether email was verified
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'verified', type: 'boolean')]
     protected ?bool $verified = null;
 
     public function getEmail(): string

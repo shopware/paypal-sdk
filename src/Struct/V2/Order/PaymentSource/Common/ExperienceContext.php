@@ -36,37 +36,37 @@ class ExperienceContext extends Struct
 
     public const string ACQUIRING_CHANNEL_ECOMMERCE = 'ECOMMERCE';
 
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 10, pattern: Pattern::LANGUAGE)]
+    #[OA\Property(property: 'locale', type: 'string', minLength: 2, maxLength: 10, pattern: Pattern::LANGUAGE)]
     protected ?string $locale = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'brand_name', type: 'string', minLength: 1, maxLength: 127)]
     protected ?string $brandName = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'logo_url', type: 'string')]
     protected ?string $logoUrl = null;
 
-    #[OA\Property(type: 'string', enum: self::LANDING_PAGE_TYPES)]
+    #[OA\Property(property: 'landing_page', type: 'string', enum: self::LANDING_PAGE_TYPES)]
     protected ?string $landingPage = null;
 
-    #[OA\Property(type: 'string', enum: [self::SHIPPING_PREFERENCE_SET_PROVIDED_ADDRESS, self::SHIPPING_PREFERENCE_NO_SHIPPING, self::SHIPPING_PREFERENCE_GET_FROM_FILE])]
+    #[OA\Property(property: 'shipping_preference', type: 'string', enum: [self::SHIPPING_PREFERENCE_SET_PROVIDED_ADDRESS, self::SHIPPING_PREFERENCE_NO_SHIPPING, self::SHIPPING_PREFERENCE_GET_FROM_FILE])]
     protected ?string $shippingPreference = null;
 
-    #[OA\Property(type: 'string', enum: [self::USER_ACTION_CONTINUE, self::USER_ACTION_PAY_NOW])]
+    #[OA\Property(property: 'user_action', type: 'string', enum: [self::USER_ACTION_CONTINUE, self::USER_ACTION_PAY_NOW])]
     protected ?string $userAction = null;
 
-    #[OA\Property(type: 'string', format: 'uri')]
+    #[OA\Property(property: 'return_url', type: 'string', format: 'uri')]
     protected ?string $returnUrl = null;
 
-    #[OA\Property(type: 'string', format: 'uri')]
+    #[OA\Property(property: 'cancel_url', type: 'string', format: 'uri')]
     protected ?string $cancelUrl = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'acquiring_channel', type: 'string')]
     protected ?string $acquiringChannel = null;
 
     /**
      * Only: PayPal Wallet
      */
-    #[OA\Property(type: 'string', enum: [self::PAYMENT_METHOD_PREFERENCE_UNRESTRICTED, self::PAYMENT_METHOD_PREFERENCE_IMMEDIATE_REQUIRED])]
+    #[OA\Property(property: 'payment_method_preference', type: 'string', enum: [self::PAYMENT_METHOD_PREFERENCE_UNRESTRICTED, self::PAYMENT_METHOD_PREFERENCE_IMMEDIATE_REQUIRED])]
     protected ?string $paymentMethodPreference = null;
 
     /**
@@ -74,19 +74,19 @@ class ExperienceContext extends Struct
      *
      * @var string[]
      */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
+    #[OA\Property(property: 'customer_service_instructions', type: 'array', items: new OA\Items(type: 'string'))]
     protected ?array $customerServiceInstructions = null;
 
-    #[OA\Property(ref: OrderUpdateCallbackConfig::class)]
+    #[OA\Property(property: 'order_update_callback_config', ref: OrderUpdateCallbackConfig::class)]
     protected ?OrderUpdateCallbackConfig $orderUpdateCallbackConfig = null;
 
-    #[OA\Property(ref: AppSwitchContext::class)]
+    #[OA\Property(property: 'app_switch_context', ref: AppSwitchContext::class)]
     protected ?AppSwitchContext $appSwitchContext = null;
 
     /**
      * Only: PayPal Wallet
      */
-    #[OA\Property(ref: PreferredPaymentSource::class)]
+    #[OA\Property(property: 'preferred_payment_source', ref: PreferredPaymentSource::class)]
     protected ?PreferredPaymentSource $preferredPaymentSource = null;
 
     public function getLocale(): ?string

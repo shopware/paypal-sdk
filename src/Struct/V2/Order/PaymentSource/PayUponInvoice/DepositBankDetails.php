@@ -12,20 +12,20 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_pay_upon_invoice_deposit_bank_details',
-    required: ['bic', 'bankName', 'iban', 'accountHolderName']
+    required: ['bic', 'bank_name', 'iban', 'account_holder_name']
 )]
 class DepositBankDetails extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'bic', type: 'string')]
     protected string $bic;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'bank_name', type: 'string')]
     protected string $bankName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'iban', type: 'string')]
     protected string $iban;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'account_holder_name', type: 'string')]
     protected string $accountHolderName;
 
     public function getBic(): string

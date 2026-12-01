@@ -15,106 +15,106 @@ use Shopware\PayPalSDK\Struct\V1\Reporting\Money;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_transaction_info')]
 class TransactionInfo extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'paypal_account_id', type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $paypalAccountId = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'transaction_id', type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $transactionId = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'paypal_reference_id', type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $paypalReferenceId = null;
 
-    #[OA\Property(type: 'string', minLength: 3, maxLength: 3, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'paypal_reference_id_type', type: 'string', minLength: 3, maxLength: 3, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $paypalReferenceIdType = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 5, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'transaction_event_code', type: 'string', minLength: 1, maxLength: 5, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $transactionEventCode = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'transaction_initiation_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $transactionInitiationDate = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'transaction_updated_date', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $transactionUpdatedDate = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'transaction_amount', ref: Money::class)]
     protected ?Money $transactionAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'fee_amount', ref: Money::class)]
     protected ?Money $feeAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount_amount', ref: Money::class)]
     protected ?Money $discountAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'insurance_amount', ref: Money::class)]
     protected ?Money $insuranceAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'sales_tax_amount', ref: Money::class)]
     protected ?Money $salesTaxAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_amount', ref: Money::class)]
     protected ?Money $shippingAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_discount_amount', ref: Money::class)]
     protected ?Money $shippingDiscountAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_tax_amount', ref: Money::class)]
     protected ?Money $shippingTaxAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'other_amount', ref: Money::class)]
     protected ?Money $otherAmount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'tip_amount', ref: Money::class)]
     protected ?Money $tipAmount = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 1, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'transaction_status', type: 'string', minLength: 1, maxLength: 1, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $transactionStatus = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 256, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'transaction_subject', type: 'string', minLength: 1, maxLength: 256, pattern: Pattern::TEXT)]
     protected ?string $transactionSubject = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'transaction_note', type: 'string', minLength: 1, maxLength: 4000, pattern: Pattern::TEXT)]
     protected ?string $transactionNote = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'payment_tracking_id', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $paymentTrackingId = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'bank_reference_id', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $bankReferenceId = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'ending_balance', ref: Money::class)]
     protected ?Money $endingBalance = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'available_balance', ref: Money::class)]
     protected ?Money $availableBalance = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'invoice_id', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::TEXT)]
     protected ?string $invoiceId = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::TEXT)]
+    #[OA\Property(property: 'custom_field', type: 'string', minLength: 1, maxLength: 127, pattern: Pattern::TEXT)]
     protected ?string $customField = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2, pattern: Pattern::ALNUM_OR_EMPTY)]
+    #[OA\Property(property: 'protection_eligibility', type: 'string', minLength: 1, maxLength: 2, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $protectionEligibility = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 25, pattern: Pattern::ALNUM_DOT_OR_EMPTY)]
+    #[OA\Property(property: 'credit_term', type: 'string', minLength: 1, maxLength: 25, pattern: Pattern::ALNUM_DOT_OR_EMPTY)]
     protected ?string $creditTerm = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'credit_transactional_fee', ref: Money::class)]
     protected ?Money $creditTransactionalFee = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'credit_promotional_fee', ref: Money::class)]
     protected ?Money $creditPromotionalFee = null;
 
-    #[OA\Property(type: 'string', pattern: Pattern::DECIMAL)]
+    #[OA\Property(property: 'annual_percentage_rate', type: 'string', pattern: Pattern::DECIMAL)]
     protected ?string $annualPercentageRate = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 20, pattern: Pattern::ALNUM_HYPHEN_OR_EMPTY)]
+    #[OA\Property(property: 'payment_method_type', type: 'string', minLength: 1, maxLength: 20, pattern: Pattern::ALNUM_HYPHEN_OR_EMPTY)]
     protected ?string $paymentMethodType = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 64)]
+    #[OA\Property(property: 'instrument_type', type: 'string', minLength: 1, maxLength: 64)]
     protected ?string $instrumentType = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 64)]
+    #[OA\Property(property: 'instrument_sub_type', type: 'string', minLength: 1, maxLength: 64)]
     protected ?string $instrumentSubType = null;
 
     public function getPaypalAccountId(): ?string

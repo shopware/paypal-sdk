@@ -35,10 +35,10 @@ class Capability extends Struct
         self::STATUS_PENDING,
     ];
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string', enum: self::STATUSES)]
+    #[OA\Property(property: 'status', type: 'string', enum: self::STATUSES)]
     protected string $status;
 
     public function getName(): string

@@ -10,10 +10,10 @@ namespace Shopware\PayPalSDK\Struct\V3\PaymentToken;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v3_payment_token_metadata', required: ['orderId'])]
+#[OA\Schema(schema: 'paypal_v3_payment_token_metadata', required: ['order_id'])]
 class Metadata extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'order_id', type: 'string')]
     protected string $orderId;
 
     public function getOrderId(): string

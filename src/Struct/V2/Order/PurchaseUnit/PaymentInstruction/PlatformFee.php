@@ -15,10 +15,10 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Payee;
 #[OA\Schema(schema: 'paypal_v2_order_purchase_unit_payment_instruction_platform_fee', required: ['amount', 'payee'])]
 class PlatformFee extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'amount', ref: Money::class)]
     protected Money $amount;
 
-    #[OA\Property(ref: Payee::class)]
+    #[OA\Property(property: 'payee', ref: Payee::class)]
     protected Payee $payee;
 
     public function getAmount(): Money

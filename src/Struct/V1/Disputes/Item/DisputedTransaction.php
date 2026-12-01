@@ -13,7 +13,7 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Common\Transaction;
 #[OA\Schema(schema: 'paypal_v1_disputes_item_disputed_transaction')]
 class DisputedTransaction extends Transaction
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'seller_protection_eligible', type: 'boolean')]
     protected ?bool $sellerProtectionEligible = null;
 
     public function isSellerProtectionEligible(): ?bool

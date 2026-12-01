@@ -14,29 +14,29 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_common_item',
-    required: ['itemId', 'itemDescription', 'itemQuantity', 'partnerTransactionId', 'reason', 'disputeAmount', 'notes']
+    required: ['item_id', 'item_description', 'item_quantity', 'partner_transaction_id', 'reason', 'dispute_amount', 'notes']
 )]
 class Item extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
+    #[OA\Property(property: 'item_id', type: 'string', minLength: 1, maxLength: 255)]
     protected string $itemId;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
+    #[OA\Property(property: 'item_description', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
     protected string $itemDescription;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 10, pattern: Pattern::POSITIVE_INTEGER)]
+    #[OA\Property(property: 'item_quantity', type: 'string', minLength: 1, maxLength: 10, pattern: Pattern::POSITIVE_INTEGER)]
     protected string $itemQuantity;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM)]
+    #[OA\Property(property: 'partner_transaction_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM)]
     protected string $partnerTransactionId;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'reason', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $reason;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'dispute_amount', ref: Money::class)]
     protected Money $disputeAmount;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
+    #[OA\Property(property: 'notes', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
     protected string $notes;
 
     public function getItemId(): string

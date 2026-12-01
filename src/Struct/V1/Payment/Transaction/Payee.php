@@ -10,13 +10,13 @@ namespace Shopware\PayPalSDK\Struct\V1\Payment\Transaction;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_payment_transaction_payee', required: ['merchantId'])]
+#[OA\Schema(schema: 'paypal_v1_payment_transaction_payee', required: ['merchant_id'])]
 class Payee extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_id', type: 'string')]
     protected string $merchantId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected ?string $email = null;
 
     public function getMerchantId(): string

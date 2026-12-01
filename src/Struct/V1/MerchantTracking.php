@@ -13,16 +13,16 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V1\Common\Link;
 use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
-#[OA\Schema(schema: 'paypal_v1_merchant_tracking', required: ['merchantId', 'trackingId'])]
+#[OA\Schema(schema: 'paypal_v1_merchant_tracking', required: ['merchant_id', 'tracking_id'])]
 class MerchantTracking extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_id', type: 'string')]
     protected string $merchantId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tracking_id', type: 'string')]
     protected string $trackingId;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getMerchantId(): string

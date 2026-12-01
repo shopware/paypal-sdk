@@ -20,14 +20,14 @@ class Patch extends Struct
     public const string OPERATION_COPY = 'copy';
     public const string OPERATION_TEST = 'test';
 
-    #[OA\Property(type: 'string', enum: [self::OPERATION_ADD, self::OPERATION_REPLACE, self::OPERATION_REMOVE, self::OPERATION_MOVE, self::OPERATION_COPY, self::OPERATION_TEST])]
+    #[OA\Property(property: 'op', type: 'string', enum: [self::OPERATION_ADD, self::OPERATION_REPLACE, self::OPERATION_REMOVE, self::OPERATION_MOVE, self::OPERATION_COPY, self::OPERATION_TEST])]
     protected string $op;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'path', type: 'string')]
     protected string $path;
 
     /** @var int|float|string|bool|mixed[]|null */
-    #[OA\Property(nullable: false, oneOf: [
+    #[OA\Property(property: 'value', nullable: false, oneOf: [
         new OA\Schema(type: 'integer'),
         new OA\Schema(type: 'number'),
         new OA\Schema(type: 'string'),
@@ -36,7 +36,7 @@ class Patch extends Struct
     ])]
     protected int|float|string|bool|array|null $value = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'from', type: 'string')]
     protected ?string $from = null;
 
     public function getOp(): string

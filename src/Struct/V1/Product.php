@@ -16,13 +16,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_product', required: ['name', 'description', 'type'])]
 class Product extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected string $description;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected string $type;
 
     public function getName(): string

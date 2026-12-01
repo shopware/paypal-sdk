@@ -23,19 +23,19 @@ class Preferences extends Struct
     public const string PAYMENT_FLOW_VAULT_WITH_PAYMENT = 'VAULT_WITH_PAYMENT';
     public const string PAYMENT_FLOW_VAULT_WITHOUT_PAYMENT = 'VAULT_WITHOUT_PAYMENT';
 
-    #[OA\Property(type: 'string', enum: [self::PAYMENT_FLOW_ONE_TIME_PAYMENT, self::PAYMENT_FLOW_RECURRING_PAYMENT, self::PAYMENT_FLOW_VAULT_WITH_PAYMENT, self::PAYMENT_FLOW_VAULT_WITHOUT_PAYMENT])]
+    #[OA\Property(property: 'payment_flow', type: 'string', enum: [self::PAYMENT_FLOW_ONE_TIME_PAYMENT, self::PAYMENT_FLOW_RECURRING_PAYMENT, self::PAYMENT_FLOW_VAULT_WITH_PAYMENT, self::PAYMENT_FLOW_VAULT_WITHOUT_PAYMENT])]
     protected ?string $paymentFlow = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'commit', type: 'boolean')]
     protected ?bool $commit = null;
 
-    #[OA\Property(type: 'string', enum: [ConstantsV2::INTENT_CAPTURE, ConstantsV2::INTENT_AUTHORIZE])]
+    #[OA\Property(property: 'intent', type: 'string', enum: [ConstantsV2::INTENT_CAPTURE, ConstantsV2::INTENT_AUTHORIZE])]
     protected ?string $intent = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'vault', type: 'boolean')]
     protected ?bool $vault = null;
 
-    #[OA\Property(ref: PaymentSourceConstraint::class)]
+    #[OA\Property(property: 'payment_source_constraint', ref: PaymentSourceConstraint::class)]
     protected ?PaymentSourceConstraint $paymentSourceConstraint = null;
 
     public function getPaymentFlow(): ?string

@@ -25,7 +25,7 @@ use OpenApi\Attributes as OA;
 class GooglePay extends Paypal
 {
     /** @var GooglePayConfig */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'mixed'))]
+    #[OA\Property(property: 'config', type: 'array', items: new OA\Items(type: 'mixed'))]
     protected array $config;
 
     /**

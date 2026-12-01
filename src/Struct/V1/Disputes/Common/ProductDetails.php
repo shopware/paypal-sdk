@@ -13,24 +13,24 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_common_product_details',
-    required: ['productReceived', 'productReceivedTime', 'purchaseUrl', 'returnDetails']
+    required: ['product_received', 'product_received_time', 'purchase_url', 'return_details']
 )]
 class ProductDetails extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'product_received', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $productReceived;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'product_received_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $productReceivedTime;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'sub_reasons', type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 10)]
     protected ?array $subReasons = null;
 
-    #[OA\Property(type: 'string', format: 'uri')]
+    #[OA\Property(property: 'purchase_url', type: 'string', format: 'uri')]
     protected string $purchaseUrl;
 
-    #[OA\Property(ref: ReturnDetails::class)]
+    #[OA\Property(property: 'return_details', ref: ReturnDetails::class)]
     protected ReturnDetails $returnDetails;
 
     public function getProductReceived(): string

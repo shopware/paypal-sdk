@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_payment_error_context', required: ['specificIssue'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_payment_error_context', required: ['specific_issue'])]
 class PaymentErrorContext extends AbstractContext
 {
     public const string ISSUE__PAYMENT_AMOUNT_TOO_LARGE = 'PAYMENT_AMOUNT_TOO_LARGE';
@@ -29,55 +29,55 @@ class PaymentErrorContext extends AbstractContext
     /**
      * Total order amount
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'order_total', type: 'string')]
     protected ?string $orderTotal = null;
 
     /**
      * Maximum payment limit
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_limit', type: 'string')]
     protected ?string $paymentLimit = null;
 
     /**
      * Minimum payment amount
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'minimum_amount', type: 'string')]
     protected ?string $minimumAmount = null;
 
     /**
      * Amount exceeding limit
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'excess_amount', type: 'string')]
     protected ?string $excessAmount = null;
 
     /**
      * Payment method being used
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_method', type: 'string')]
     protected ?string $paymentMethod = null;
 
     /**
      * Transaction currency
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'currency_code', type: 'string')]
     protected ?string $currencyCode = null;
 
     /**
      * Source currency for conversion
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'from_currency', type: 'string')]
     protected ?string $fromCurrency = null;
 
     /**
      * Target currency for conversion
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'to_currency', type: 'string')]
     protected ?string $toCurrency = null;
 
     /**
      * Currency conversion service status
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'conversion_service', type: 'string')]
     protected ?string $conversionService = null;
 
     /**
@@ -86,6 +86,7 @@ class PaymentErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'supported_payment_methods',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -94,19 +95,19 @@ class PaymentErrorContext extends AbstractContext
     /**
      * Payment processor specific error code
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'processor_error_code', type: 'string')]
     protected ?string $processorErrorCode = null;
 
     /**
      * Reason for payment decline
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'decline_reason', type: 'string')]
     protected ?string $declineReason = null;
 
     /**
      * Payment token that was declined
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_token', type: 'string')]
     protected ?string $paymentToken = null;
 
     public function getOrderTotal(): ?string

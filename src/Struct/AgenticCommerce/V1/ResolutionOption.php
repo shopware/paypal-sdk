@@ -72,6 +72,7 @@ class ResolutionOption extends Struct
      * Machine-readable action identifier
      */
     #[OA\Property(
+        property: 'action',
         type: 'string',
         enum: self::ACTIONS,
     )]
@@ -80,19 +81,19 @@ class ResolutionOption extends Struct
     /**
      * Human-readable action label
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'label', type: 'string')]
     protected string $label;
 
     /**
      * URL to redirect to for resolution
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'url', type: 'string')]
     protected ?string $url = null;
 
     /**
      * Additional action metadata
      */
-    #[OA\Property(ref: MetaData::class)]
+    #[OA\Property(property: 'metadata', ref: MetaData::class)]
     protected ?MetaData $metadata = null;
 
     public function getAction(): string

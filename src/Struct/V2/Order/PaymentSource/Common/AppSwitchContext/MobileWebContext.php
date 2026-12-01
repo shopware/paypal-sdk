@@ -20,10 +20,10 @@ class MobileWebContext extends Struct
         self::RETURN_FLOW_MANUAL,
     ];
 
-    #[OA\Property(type: 'string', enum: self::RETURN_FLOWS)]
+    #[OA\Property(property: 'return_flow', type: 'string', enum: self::RETURN_FLOWS)]
     protected ?string $returnFlow = null;
 
-    #[OA\Property(type: 'string', maxLength: 512, minLength: 1)]
+    #[OA\Property(property: 'buyer_user_agent', type: 'string', maxLength: 512, minLength: 1)]
     protected ?string $buyerUserAgent = null;
 
     public function getReturnFlow(): ?string

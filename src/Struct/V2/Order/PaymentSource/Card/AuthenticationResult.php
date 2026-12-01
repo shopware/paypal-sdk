@@ -14,10 +14,10 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Card\AuthenticationResult\T
 #[OA\Schema(schema: 'paypal_v2_order_payment_source_card_authentication_result')]
 class AuthenticationResult extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'liability_shift', type: 'string')]
     protected ?string $liabilityShift = null;
 
-    #[OA\Property(ref: ThreeDSecure::class)]
+    #[OA\Property(property: 'three_d_secure', ref: ThreeDSecure::class)]
     protected ?ThreeDSecure $threeDSecure = null;
 
     public function getLiabilityShift(): ?string

@@ -11,19 +11,19 @@ namespace Shopware\PayPalSDK\Struct\V1\Webhook;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_webhook_event_type', required: ['name', 'description', 'status', 'resourceVersion'])]
+#[OA\Schema(schema: 'paypal_v1_webhook_event_type', required: ['name', 'description', 'status', 'resource_version'])]
 class EventType extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'description', readOnly: true, type: 'string')]
     protected string $description;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'status', readOnly: true, type: 'string')]
     protected string $status;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'resource_version', readOnly: true, type: 'string')]
     protected string $resourceVersion;
 
     public function getName(): string

@@ -12,19 +12,19 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V1\WalletDomain\Domain;
 use Shopware\PayPalSDK\Struct\V1\WalletDomain\Merchant;
 
-#[OA\Schema(schema: 'paypal_v1_wallet_domain', required: ['providerType', 'domain'])]
+#[OA\Schema(schema: 'paypal_v1_wallet_domain', required: ['provider_type', 'domain'])]
 class WalletDomain extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'provider_type', type: 'string')]
     protected string $providerType;
 
-    #[OA\Property(ref: Domain::class)]
+    #[OA\Property(property: 'domain', ref: Domain::class)]
     protected Domain $domain;
 
-    #[OA\Property(ref: Merchant::class)]
+    #[OA\Property(property: 'merchant', ref: Merchant::class)]
     protected ?Merchant $merchant = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reason', type: 'string')]
     protected ?string $reason = null;
 
     public function getProviderType(): string

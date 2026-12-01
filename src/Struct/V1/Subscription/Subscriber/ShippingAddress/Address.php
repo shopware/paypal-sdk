@@ -13,25 +13,25 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v1_subscription_subscriber_shipping_address_address', required: ['countryCode'])]
+#[OA\Schema(schema: 'paypal_v1_subscription_subscriber_shipping_address_address', required: ['country_code'])]
 class Address extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'address_line_1', type: 'string')]
     protected ?string $addressLine1 = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'address_line_2', type: 'string')]
     protected ?string $addressLine2 = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'admin_area_1', type: 'string')]
     protected ?string $adminArea1 = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'admin_area_2', type: 'string')]
     protected ?string $adminArea2 = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'postal_code', type: 'string')]
     protected ?string $postalCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'country_code', type: 'string')]
     protected string $countryCode;
 
     public function getAddressLine1(): ?string

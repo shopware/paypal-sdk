@@ -10,49 +10,49 @@ namespace Shopware\PayPalSDK\Struct\V1\Reporting;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_reporting_transaction_search', required: ['startDate', 'endDate'])]
+#[OA\Schema(schema: 'paypal_v1_reporting_transaction_search', required: ['start_date', 'end_date'])]
 class TransactionSearch extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 17, maxLength: 19)]
+    #[OA\Property(property: 'transaction_id', type: 'string', minLength: 17, maxLength: 19)]
     protected ?string $transactionId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'transaction_type', type: 'string')]
     protected ?string $transactionType = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'transaction_status', type: 'string')]
     protected ?string $transactionStatus = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'transaction_amount', type: 'string')]
     protected ?string $transactionAmount = null;
 
-    #[OA\Property(type: 'string', maxLength: 3, minLength: 3)]
+    #[OA\Property(property: 'transaction_currency', type: 'string', maxLength: 3, minLength: 3)]
     protected ?string $transactionCurrency = null;
 
-    #[OA\Property(type: 'string', format: 'date-time')]
+    #[OA\Property(property: 'start_date', type: 'string', format: 'date-time')]
     protected \DateTimeInterface $startDate;
 
-    #[OA\Property(type: 'string', format: 'date-time')]
+    #[OA\Property(property: 'end_date', type: 'string', format: 'date-time')]
     protected \DateTimeInterface $endDate;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_instrument_type', type: 'string')]
     protected ?string $paymentInstrumentType = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'store_id', type: 'string')]
     protected ?string $storeId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'terminal_id', type: 'string')]
     protected ?string $terminalId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'fields', type: 'string')]
     protected ?string $fields = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'balance_affecting_records_only', type: 'string')]
     protected ?string $balanceAffectingRecordsOnly = null;
 
-    #[OA\Property(type: 'integer', minimum: 1, maximum: 500)]
+    #[OA\Property(property: 'page_size', type: 'integer', minimum: 1, maximum: 500)]
     protected ?int $pageSize = null;
 
-    #[OA\Property(type: 'integer', minimum: 1, maximum: 2147483647)]
+    #[OA\Property(property: 'page', type: 'integer', minimum: 1, maximum: 2147483647)]
     protected ?int $page = null;
 
     public function getTransactionId(): ?string

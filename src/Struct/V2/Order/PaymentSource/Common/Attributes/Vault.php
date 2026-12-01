@@ -18,28 +18,28 @@ class Vault extends Struct
     public const string STORE_IN_VAULT_ON_SUCCESS = 'ON_SUCCESS';
     public const string USAGE_TYPE_MERCHANT = 'MERCHANT';
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
+    #[OA\Property(property: 'id', type: 'string', minLength: 1, maxLength: 255)]
     protected ?string $id = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'store_in_vault', type: 'string')]
     protected ?string $storeInVault = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'usage_type', type: 'string')]
     protected ?string $usageType = null;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'status', readOnly: true, type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'confirm_payment_token', type: 'string')]
     protected ?string $confirmPaymentToken = null;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'permit_multiple_payment_tokens', type: 'boolean')]
     protected ?bool $permitMultiplePaymentTokens = null;
 
-    #[OA\Property(ref: Customer::class)]
+    #[OA\Property(property: 'customer', ref: Customer::class)]
     protected ?Customer $customer = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 10)]
     protected ?LinkCollection $links = null;
 
     public function getId(): ?string

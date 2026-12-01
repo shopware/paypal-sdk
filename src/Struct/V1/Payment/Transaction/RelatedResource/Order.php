@@ -11,11 +11,11 @@ use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_order',
-    required: ['id', 'state', 'amount', 'createTime']
+    required: ['id', 'state', 'amount', 'create_time']
 )]
 class Order extends RelatedResource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reason_code', type: 'string')]
     protected ?string $reasonCode = null;
 
     public function getReasonCode(): ?string

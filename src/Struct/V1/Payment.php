@@ -20,44 +20,44 @@ use Shopware\PayPalSDK\Struct\V1\Payment\TransactionCollection;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment',
-    required: ['id', 'intent', 'state', 'payer', 'createTime', 'updateTime']
+    required: ['id', 'intent', 'state', 'payer', 'create_time', 'update_time']
 )]
 class Payment extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string', enum: [ConstantsV1::INTENT_SALE, ConstantsV1::INTENT_AUTHORIZE, ConstantsV1::INTENT_ORDER])]
+    #[OA\Property(property: 'intent', type: 'string', enum: [ConstantsV1::INTENT_SALE, ConstantsV1::INTENT_AUTHORIZE, ConstantsV1::INTENT_ORDER])]
     protected string $intent;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected string $state;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'cart', type: 'string')]
     protected ?string $cart = null;
 
-    #[OA\Property(ref: Payer::class)]
+    #[OA\Property(property: 'payer', ref: Payer::class)]
     protected Payer $payer;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Payment\Transaction::class))]
+    #[OA\Property(property: 'transactions', type: 'array', items: new OA\Items(ref: Payment\Transaction::class))]
     protected ?TransactionCollection $transactions = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected string $updateTime;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(ref: RedirectUrls::class)]
+    #[OA\Property(property: 'redirect_urls', ref: RedirectUrls::class)]
     protected ?RedirectUrls $redirectUrls = null;
 
-    #[OA\Property(ref: ApplicationContext::class)]
+    #[OA\Property(property: 'application_context', ref: ApplicationContext::class)]
     protected ?ApplicationContext $applicationContext = null;
 
-    #[OA\Property(ref: PaymentInstruction::class)]
+    #[OA\Property(property: 'payment_instruction', ref: PaymentInstruction::class)]
     protected ?PaymentInstruction $paymentInstruction = null;
 
     public function getId(): string

@@ -21,6 +21,7 @@ class GeoCoordinates extends Struct
      * Latitude coordinate in decimal degrees (-90 to 90). WGS84 datum.
      */
     #[OA\Property(
+        property: 'latitude',
         type: 'string',
         pattern: Pattern::LATITUDE
     )]
@@ -30,6 +31,7 @@ class GeoCoordinates extends Struct
      * Longitude coordinate in decimal degrees (-180 to 180). WGS84 datum.
      */
     #[OA\Property(
+        property: 'longitude',
         type: 'string',
         pattern: Pattern::LONGITUDE
     )]
@@ -40,6 +42,7 @@ class GeoCoordinates extends Struct
      * ISO 3166-2 format without country prefix (e.g., 'CA' for California, 'ON' for Ontario).
      */
     #[OA\Property(
+        property: 'subdivision',
         type: 'string',
         maxLength: 10,
         minLength: 1,
@@ -51,6 +54,7 @@ class GeoCoordinates extends Struct
      * ISO 3166-1 alpha-2 country code for the coordinate location.
      */
     #[OA\Property(
+        property: 'country_code',
         type: 'string',
         maxLength: 2,
         minLength: 2,

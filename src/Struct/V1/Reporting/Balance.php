@@ -12,23 +12,23 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_reporting_balance',
-    required: ['currency', 'totalBalance', 'availableBalance', 'withheldBalance']
+    required: ['currency', 'total_balance', 'available_balance', 'withheld_balance']
 )]
 class Balance extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 3, maxLength: 3)]
+    #[OA\Property(property: 'currency', type: 'string', minLength: 3, maxLength: 3)]
     protected string $currency;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'total_balance', ref: Money::class)]
     protected Money $totalBalance;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'primary', type: 'boolean')]
     protected ?bool $primary = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'available_balance', ref: Money::class)]
     protected Money $availableBalance;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'withheld_balance', ref: Money::class)]
     protected Money $withheldBalance;
 
     public function getCurrency(): string

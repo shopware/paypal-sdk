@@ -14,14 +14,14 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_item_extensions_billing_dispute_properties_incorrect_transaction_amount',
-    required: ['correctTransactionAmount']
+    required: ['correct_transaction_amount']
 )]
 class IncorrectTransactionAmount extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'correct_transaction_amount', ref: Money::class)]
     protected Money $correctTransactionAmount;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'correct_transaction_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $correctTransactionTime = null;
 
     public function getCorrectTransactionAmount(): Money

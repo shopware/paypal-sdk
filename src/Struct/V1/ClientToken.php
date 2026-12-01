@@ -10,22 +10,22 @@ namespace Shopware\PayPalSDK\Struct\V1;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_client_token', required: ['clientToken', 'expiresIn', 'expireDateTime'])]
+#[OA\Schema(schema: 'paypal_v1_client_token', required: ['client_token', 'expires_in', 'expire_date_time'])]
 class ClientToken extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'client_token', type: 'string')]
     protected string $clientToken;
 
     /**
      * The lifetime of the access token, in seconds.
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'expires_in', type: 'integer')]
     protected int $expiresIn;
 
     /**
      * Calculated expiration date
      */
-    #[OA\Property(type: 'string', format: 'date-time')]
+    #[OA\Property(property: 'expire_date_time', type: 'string', format: 'date-time')]
     protected \DateTimeImmutable $expireDateTime;
 
     public function assign(#[\SensitiveParameter] array $data): static

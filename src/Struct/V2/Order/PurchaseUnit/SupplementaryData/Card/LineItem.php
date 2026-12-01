@@ -21,55 +21,55 @@ use Shopware\PayPalSDK\Struct\V2\Common\Upc;
         'description',
         'sku',
         'url',
-        'imageUrl',
+        'image_url',
         'upc',
-        'unitAmount',
+        'unit_amount',
         'tax',
-        'commodityCode',
-        'discountAmount',
-        'totalAmount',
-        'unitOfMeasure',
+        'commodity_code',
+        'discount_amount',
+        'total_amount',
+        'unit_of_measure',
     ]
 )]
 class LineItem extends Struct
 {
-    #[OA\Property(type: 'string', maxLength: 127, minLength: 1)]
+    #[OA\Property(property: 'name', type: 'string', maxLength: 127, minLength: 1)]
     protected string $name;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'quantity', type: 'integer')]
     protected int $quantity;
 
-    #[OA\Property(type: 'string', maxLength: 2048)]
+    #[OA\Property(property: 'description', type: 'string', maxLength: 2048)]
     protected string $description;
 
-    #[OA\Property(type: 'string', maxLength: 127)]
+    #[OA\Property(property: 'sku', type: 'string', maxLength: 127)]
     protected string $sku;
 
-    #[OA\Property(type: 'string', format: 'uri', minLength: 1, maxLength: 2048)]
+    #[OA\Property(property: 'url', type: 'string', format: 'uri', minLength: 1, maxLength: 2048)]
     protected string $url;
 
-    #[OA\Property(type: 'string', format: 'uri', minLength: 1, maxLength: 2048)]
+    #[OA\Property(property: 'image_url', type: 'string', format: 'uri', minLength: 1, maxLength: 2048)]
     protected string $imageUrl;
 
-    #[OA\Property(ref: Upc::class)]
+    #[OA\Property(property: 'upc', ref: Upc::class)]
     protected Upc $upc;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'unit_amount', ref: Money::class)]
     protected Money $unitAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'tax', ref: Money::class)]
     protected Money $tax;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 12, pattern: Pattern::LEVEL_3_CODE)]
+    #[OA\Property(property: 'commodity_code', type: 'string', minLength: 1, maxLength: 12, pattern: Pattern::LEVEL_3_CODE)]
     protected string $commodityCode;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount_amount', ref: Money::class)]
     protected Money $discountAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'total_amount', ref: Money::class)]
     protected Money $totalAmount;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 12, pattern: Pattern::LEVEL_3_CODE)]
+    #[OA\Property(property: 'unit_of_measure', type: 'string', minLength: 1, maxLength: 12, pattern: Pattern::LEVEL_3_CODE)]
     protected string $unitOfMeasure;
 
     public function getName(): string

@@ -15,37 +15,37 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\DisputeAmount;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\DisputedTransaction;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Item\DisputedTransactionCollection;
 
-#[OA\Schema(schema: 'paypal_v1_webhook_events_dispute', required: ['disputeId', 'reason', 'status'])]
+#[OA\Schema(schema: 'paypal_v1_webhook_events_dispute', required: ['dispute_id', 'reason', 'status'])]
 class Dispute extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'dispute_id', type: 'string')]
     protected string $disputeId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'merchant_id', type: 'string')]
     protected ?string $merchantId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reason', type: 'string')]
     protected string $reason;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'dispute_state', type: 'string')]
     protected ?string $disputeState = null;
 
-    #[OA\Property(ref: DisputeAmount::class)]
+    #[OA\Property(property: 'dispute_amount', ref: DisputeAmount::class)]
     protected ?DisputeAmount $disputeAmount = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'seller_response_due_date', type: 'string')]
     protected ?string $sellerResponseDueDate = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'dispute_life_cycle_stage', type: 'string')]
     protected ?string $disputeLifeCycleStage = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: DisputedTransaction::class))]
+    #[OA\Property(property: 'disputed_transactions', type: 'array', items: new OA\Items(ref: DisputedTransaction::class))]
     protected ?DisputedTransactionCollection $disputedTransactions = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getDisputeId(): string

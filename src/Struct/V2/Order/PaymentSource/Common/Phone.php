@@ -11,13 +11,13 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\Common\PhoneNumber;
 
-#[OA\Schema(schema: 'paypal_v2_order_payment_source_common_phone', required: ['phoneNumber'])]
+#[OA\Schema(schema: 'paypal_v2_order_payment_source_common_phone', required: ['phone_number'])]
 class Phone extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'phone_type', type: 'string')]
     protected ?string $phoneType = null;
 
-    #[OA\Property(ref: PhoneNumber::class)]
+    #[OA\Property(property: 'phone_number', ref: PhoneNumber::class)]
     protected PhoneNumber $phoneNumber;
 
     public function getPhoneType(): ?string

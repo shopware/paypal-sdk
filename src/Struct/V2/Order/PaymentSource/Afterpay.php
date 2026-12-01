@@ -13,26 +13,26 @@ use Shopware\PayPalSDK\Struct\V2\Common\Name;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_afterpay',
-    required: ['name', 'emailAddress', 'phone', 'birthDate', 'countryCode']
+    required: ['name', 'email_address', 'phone', 'birth_date', 'country_code']
 )]
 class Afterpay extends AbstractPaymentSource
 {
-    #[OA\Property(ref: Name::class)]
+    #[OA\Property(property: 'name', ref: Name::class)]
     protected Name $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email_address', type: 'string')]
     protected string $emailAddress;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'phone', type: 'string')]
     protected string $phone;
 
-    #[OA\Property(type: 'string', format: 'date')]
+    #[OA\Property(property: 'birth_date', type: 'string', format: 'date')]
     protected string $birthDate;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected ?Address $billingAddress = null;
 
-    #[OA\Property(type: 'string', maxLength: 2, minLength: 2)]
+    #[OA\Property(property: 'country_code', type: 'string', maxLength: 2, minLength: 2)]
     protected string $countryCode;
 
     public function getEmailAddress(): string

@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(schema: 'paypal_v2_order_payment_source_oxxo', required: ['email'])]
 class Oxxo extends AbstractAPMPaymentSource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected string $email;
 
     public function getEmail(): string

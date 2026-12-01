@@ -13,24 +13,24 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_disputes_common_service_details',
-    required: ['description', 'serviceStarted', 'note', 'purchaseUrl']
+    required: ['description', 'service_started', 'note', 'purchase_url']
 )]
 class ServiceDetails extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
+    #[OA\Property(property: 'description', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
     protected string $description;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'service_started', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected string $serviceStarted;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
+    #[OA\Property(property: 'note', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::MULTILINE_TEXT)]
     protected string $note;
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'sub_reasons', type: 'array', items: new OA\Items(type: 'string'), minItems: 1, maxItems: 10)]
     protected ?array $subReasons = null;
 
-    #[OA\Property(type: 'string', format: 'uri')]
+    #[OA\Property(property: 'purchase_url', type: 'string', format: 'uri')]
     protected string $purchaseUrl;
 
     public function getDescription(): string

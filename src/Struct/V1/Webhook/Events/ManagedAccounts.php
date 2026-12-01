@@ -19,19 +19,19 @@ use Shopware\PayPalSDK\Struct\V3\ManagedAccount\ProcessCollection;
 #[OA\Schema(schema: 'paypal_v1_webhook_events_managed_accounts')]
 class ManagedAccounts extends Struct
 {
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'external_id', type: 'string')]
     protected ?string $externalId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'account_id', type: 'string')]
     protected ?string $accountId = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Capability::class))]
+    #[OA\Property(property: 'capabilities', type: 'array', items: new OA\Items(ref: Capability::class))]
     protected ?CapabilityCollection $capabilities = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Process::class))]
+    #[OA\Property(property: 'process_collection', type: 'array', items: new OA\Items(ref: Process::class))]
     protected ?ProcessCollection $processCollection = null;
 
     public function getLinks(): LinkCollection

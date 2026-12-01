@@ -14,7 +14,7 @@ use Shopware\PayPalSDK\Struct\AgenticCommerce\V1\Referral\BusinessHourCollection
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_business_rule_error_context', required: ['specificIssue'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_business_rule_error_context', required: ['specific_issue'])]
 class BusinessRuleErrorContext extends AbstractContext
 {
     public const string ISSUE__MINIMUM_ORDER_NOT_MET = 'MINIMUM_ORDER_NOT_MET';
@@ -33,97 +33,97 @@ class BusinessRuleErrorContext extends AbstractContext
     /**
      * Current order amount
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'current_amount', type: 'string')]
     protected ?string $currentAmount = null;
 
     /**
      * Required minimum amount
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'required_amount', type: 'string')]
     protected ?string $requiredAmount = null;
 
     /**
      * Maximum allowed amount
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'maximum_amount', type: 'string')]
     protected ?string $maximumAmount = null;
 
     /**
      * Amount needed to meet minimum
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'remaining_amount', type: 'string')]
     protected ?string $remainingAmount = null;
 
     /**
      * Customer account status
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'account_status', type: 'string')]
     protected ?string $accountStatus = null;
 
     /**
      * Reason for account suspension
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'suspension_reason', type: 'string')]
     protected ?string $suspensionReason = null;
 
     /**
      * Date of account suspension
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'suspension_date', type: 'string')]
     protected ?string $suspensionDate = null;
 
     /**
      * Monthly purchase limit
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'monthly_limit', type: 'string')]
     protected ?string $monthlyLimit = null;
 
     /**
      * Current month purchase total
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'current_month_total', type: 'string')]
     protected ?string $currentMonthTotal = null;
 
     /**
      * When limits reset
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reset_date', type: 'string')]
     protected ?string $resetDate = null;
 
     /**
      * Total quantity in bulk order
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'total_quantity', type: 'integer')]
     protected ?int $totalQuantity = null;
 
     /**
      * Quantity requiring approval
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'approval_threshold', type: 'integer')]
     protected ?int $approvalThreshold = null;
 
     /**
      * When maintenance ends
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'maintenance_end_time', type: 'string')]
     protected ?string $maintenanceEndTime = null;
 
     /**
      * Current service status
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'service_status', type: 'string')]
     protected ?string $serviceStatus = null;
 
     /**
      * Seconds before retry recommended
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'retry_after', type: 'integer')]
     protected ?int $retryAfter = null;
 
     /**
      * Support contact information
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'contact_info', type: 'string')]
     protected ?string $contactInfo = null;
 
     /**
@@ -132,6 +132,7 @@ class BusinessRuleErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'restricted_items',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -140,25 +141,25 @@ class BusinessRuleErrorContext extends AbstractContext
     /**
      * Required minimum age
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'age_requirement', type: 'integer')]
     protected ?int $ageRequirement = null;
 
     /**
      * Store business hours
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: BusinessHour::class))]
+    #[OA\Property(property: 'business_hours', type: 'array', items: new OA\Items(ref: BusinessHour::class))]
     protected ?BusinessHourCollection $businessHours = null;
 
     /**
      * Amount needed to meet minimum requirements
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'shortage_amount', type: 'string')]
     protected ?string $shortageAmount = null;
 
     /**
      * Amount by which limit is exceeded
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'exceeds_by', type: 'string')]
     protected ?string $exceedsBy = null;
 
     public function getCurrentAmount(): ?string

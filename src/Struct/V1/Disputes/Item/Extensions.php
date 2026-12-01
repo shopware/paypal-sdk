@@ -16,28 +16,28 @@ use Shopware\PayPalSDK\Struct\V1\Disputes\Item\Extensions\MerchandizeDisputeProp
 #[OA\Schema(schema: 'paypal_v1_disputes_item_extensions')]
 class Extensions extends Struct
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'merchant_contacted', type: 'boolean')]
     protected ?bool $merchantContacted = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'merchant_contacted_outcome', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected ?string $merchantContactedOutcome = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'merchant_contacted_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $merchantContactedTime = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
+    #[OA\Property(property: 'merchant_contacted_mode', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE)]
     protected ?string $merchantContactedMode = null;
 
-    #[OA\Property(type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'buyer_contacted_time', type: 'string', format: 'date-time', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $buyerContactedTime = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
+    #[OA\Property(property: 'buyer_contacted_channel', type: 'string', minLength: 1, maxLength: 255)]
     protected ?string $buyerContactedChannel = null;
 
-    #[OA\Property(ref: BillingDisputeProperties::class)]
+    #[OA\Property(property: 'billing_dispute_properties', ref: BillingDisputeProperties::class)]
     protected ?BillingDisputeProperties $billingDisputeProperties = null;
 
-    #[OA\Property(ref: MerchandizeDisputeProperties::class)]
+    #[OA\Property(property: 'merchandize_dispute_properties', ref: MerchandizeDisputeProperties::class)]
     protected ?MerchandizeDisputeProperties $merchandizeDisputeProperties = null;
 
     public function isMerchantContacted(): ?bool

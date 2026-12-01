@@ -52,6 +52,7 @@ class ValidationIssue extends Struct
      * Consolidated error category
      */
     #[OA\Property(
+        property: 'code',
         type: 'string',
         enum: self::CODES
     )]
@@ -61,6 +62,7 @@ class ValidationIssue extends Struct
      * Type classification for error handling
      */
     #[OA\Property(
+        property: 'type',
         type: 'string',
         enum: self::TYPES
     )]
@@ -69,31 +71,31 @@ class ValidationIssue extends Struct
     /**
      * Technical message for developers and logging
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'message', type: 'string')]
     protected string $message;
 
     /**
      * Customer-friendly message for end users
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'user_message', type: 'string')]
     protected ?string $userMessage = null;
 
     /**
      * Specific item ID if the issue is item-specific
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'item_id', type: 'string')]
     protected ?string $itemId = null;
 
     /**
      * Specific field name if the issue is field-specific
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'field', type: 'string')]
     protected ?string $field = null;
 
     /**
      * Category-specific context information
      */
-    #[OA\Property(nullable: false, oneOf: [
+    #[OA\Property(property: 'context', nullable: false, oneOf: [
         new OA\Schema(ref: InventoryIssueContext::class),
         new OA\Schema(ref: PricingErrorContext::class),
         new OA\Schema(ref: ShippingErrorContext::class),
@@ -106,7 +108,7 @@ class ValidationIssue extends Struct
     /**
      * Available actions to resolve this issue
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: ResolutionOption::class))]
+    #[OA\Property(property: 'resolution_options', type: 'array', items: new OA\Items(ref: ResolutionOption::class))]
     protected ?ResolutionOptionCollection $resolutionOptions = null;
 
     public function getCode(): string

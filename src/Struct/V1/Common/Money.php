@@ -11,13 +11,13 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Pattern;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_common_money', required: ['value', 'currencyCode'])]
+#[OA\Schema(schema: 'paypal_v1_common_money', required: ['value', 'currency_code'])]
 class Money extends Struct
 {
-    #[OA\Property(type: 'string', maxLength: 32, pattern: Pattern::DECIMAL)]
+    #[OA\Property(property: 'value', type: 'string', maxLength: 32, pattern: Pattern::DECIMAL)]
     protected string $value;
 
-    #[OA\Property(type: 'string', minLength: 3, maxLength: 3)]
+    #[OA\Property(property: 'currency_code', type: 'string', minLength: 3, maxLength: 3)]
     protected string $currencyCode;
 
     public function getValue(): string

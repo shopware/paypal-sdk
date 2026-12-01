@@ -17,32 +17,32 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Attributes;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_card',
-    required: ['lastDigits', 'brand', 'type']
+    required: ['last_digits', 'brand', 'type']
 )]
 class Card extends AbstractAPMPaymentSource implements VaultedPaymentSourceInterface
 {
-    #[OA\Property(readOnly: true, type: 'string', minLength: 2, maxLength: 4, pattern: Pattern::CARD_LAST_DIGITS)]
+    #[OA\Property(property: 'last_digits', readOnly: true, type: 'string', minLength: 2, maxLength: 4, pattern: Pattern::CARD_LAST_DIGITS)]
     protected string $lastDigits;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'brand', type: 'string')]
     protected string $brand;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected string $type;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'vault_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
     protected ?string $vaultId = null;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected ?Address $billingAddress = null;
 
-    #[OA\Property(ref: AuthenticationResult::class)]
+    #[OA\Property(property: 'authentication_result', ref: AuthenticationResult::class)]
     protected ?AuthenticationResult $authenticationResult = null;
 
-    #[OA\Property(ref: Attributes::class)]
+    #[OA\Property(property: 'attributes', ref: Attributes::class)]
     protected ?Attributes $attributes = null;
 
-    #[OA\Property(ref: StoredCredential::class)]
+    #[OA\Property(property: 'stored_credential', ref: StoredCredential::class)]
     protected ?StoredCredential $storedCredential = null;
 
     public function getLastDigits(): string

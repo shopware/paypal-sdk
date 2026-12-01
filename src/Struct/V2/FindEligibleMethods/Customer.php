@@ -21,10 +21,10 @@ class Customer extends Struct
     /**
      * ISO 3166-1 alpha-2 country code
      */
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
+    #[OA\Property(property: 'country_code', type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
     protected ?string $countryCode = null;
 
-    #[OA\Property(ref: Channel::class)]
+    #[OA\Property(property: 'channel', ref: Channel::class)]
     protected ?Channel $channel = null;
 
     public function getCountryCode(): ?string

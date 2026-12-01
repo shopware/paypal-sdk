@@ -11,28 +11,28 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Pattern;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_common_address', required: ['line1', 'city', 'countryCode', 'postalCode'])]
+#[OA\Schema(schema: 'paypal_v1_common_address', required: ['line1', 'city', 'country_code', 'postal_code'])]
 class Address extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'line1', type: 'string')]
     protected string $line1;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'line2', type: 'string')]
     protected ?string $line2 = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'city', type: 'string')]
     protected string $city;
 
-    #[OA\Property(type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
+    #[OA\Property(property: 'country_code', type: 'string', minLength: 2, maxLength: 2, pattern: Pattern::COUNTRY_CODE)]
     protected string $countryCode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'postal_code', type: 'string')]
     protected string $postalCode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected ?string $state = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'phone', type: 'string')]
     protected ?string $phone = null;
 
     public function getLine1(): string

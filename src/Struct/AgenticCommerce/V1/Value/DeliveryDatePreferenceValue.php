@@ -26,13 +26,14 @@ class DeliveryDatePreferenceValue extends Struct implements ValueInterface
     /**
      * Preferred delivery date
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'preferred_date', type: 'string')]
     protected ?string $preferredDate = null;
 
     /**
      * Preferred time window
      */
     #[OA\Property(
+        property: 'time_window',
         type: 'string',
         enum: [self::TIME_WINDOW__MORNING, self::TIME_WINDOW__AFTERNOON, self::TIME_WINDOW__EVENING, self::TIME_WINDOW__ANYTIME],
     )]
@@ -42,6 +43,7 @@ class DeliveryDatePreferenceValue extends Struct implements ValueInterface
      * Specific preferred time (HH:MM format)
      */
     #[OA\Property(
+        property: 'specific_time',
         type: 'string',
         pattern: Pattern::TIME
     )]

@@ -21,28 +21,28 @@ use Shopware\PayPalSDK\Struct\V1\Payment\Transaction\RelatedResourceCollection;
 )]
 class Transaction extends Struct
 {
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected Amount $amount;
 
-    #[OA\Property(ref: Payee::class)]
+    #[OA\Property(property: 'payee', ref: Payee::class)]
     protected Payee $payee;
 
-    #[OA\Property(ref: ItemList::class)]
+    #[OA\Property(property: 'item_list', ref: ItemList::class)]
     protected ?ItemList $itemList = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: RelatedResource::class))]
+    #[OA\Property(property: 'related_resources', type: 'array', items: new OA\Items(ref: RelatedResource::class))]
     protected ?RelatedResourceCollection $relatedResources = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'invoice_number', type: 'string')]
     protected ?string $invoiceNumber = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'soft_descriptor', type: 'string')]
     protected ?string $softDescriptor = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected ?string $description = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'custom', type: 'string')]
     protected ?string $custom = null;
 
     public function getAmount(): Amount

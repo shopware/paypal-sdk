@@ -13,10 +13,10 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v3_common_email', required: ['id', 'email'])]
 class Email extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected string $email;
 
     public function getId(): string

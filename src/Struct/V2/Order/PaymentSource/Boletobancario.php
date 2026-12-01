@@ -13,20 +13,20 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Boletobancario\TaxInfo;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_boletobancario',
-    required: ['email', 'expiryDate', 'taxInfo', 'billingAddress']
+    required: ['email', 'expiry_date', 'tax_info', 'billing_address']
 )]
 class Boletobancario extends AbstractAPMPaymentSource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'email', type: 'string')]
     protected string $email;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'expiry_date', type: 'string')]
     protected string $expiryDate;
 
-    #[OA\Property(ref: TaxInfo::class)]
+    #[OA\Property(property: 'tax_info', ref: TaxInfo::class)]
     protected TaxInfo $taxInfo;
 
-    #[OA\Property(ref: Address::class)]
+    #[OA\Property(property: 'billing_address', ref: Address::class)]
     protected Address $billingAddress;
 
     public function getEmail(): string

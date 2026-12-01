@@ -13,29 +13,29 @@ use Shopware\PayPalSDK\Struct\V2\Common\Money;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_amount_breakdown',
-    required: ['itemTotal']
+    required: ['item_total']
 )]
 class Breakdown extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'item_total', ref: Money::class)]
     protected Money $itemTotal;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping', ref: Money::class)]
     protected ?Money $shipping = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'handling', ref: Money::class)]
     protected ?Money $handling = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'tax_total', ref: Money::class)]
     protected ?Money $taxTotal = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'insurance', ref: Money::class)]
     protected ?Money $insurance = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_discount', ref: Money::class)]
     protected ?Money $shippingDiscount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount', ref: Money::class)]
     protected ?Money $discount = null;
 
     public function getItemTotal(): Money

@@ -10,16 +10,16 @@ namespace Shopware\PayPalSDK\Struct\V1\MerchantIntegrations;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_merchant_integrations_credentials', required: ['clientId', 'clientSecret', 'payerId'])]
+#[OA\Schema(schema: 'paypal_v1_merchant_integrations_credentials', required: ['client_id', 'client_secret', 'payer_id'])]
 class Credentials extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'client_id', type: 'string')]
     protected string $clientId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'client_secret', type: 'string')]
     protected string $clientSecret;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payer_id', type: 'string')]
     protected string $payerId;
 
     public function getClientId(): string

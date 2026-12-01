@@ -17,16 +17,16 @@ use Shopware\PayPalSDK\Struct\Struct;
 )]
 class NetworkTransactionReference extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 9, maxLength: 36, pattern: Pattern::NETWORK_TRANSACTION_ID)]
+    #[OA\Property(property: 'id', type: 'string', minLength: 9, maxLength: 36, pattern: Pattern::NETWORK_TRANSACTION_ID)]
     protected string $id;
 
-    #[OA\Property(type: 'string', minLength: 4, maxLength: 4, pattern: Pattern::DIGITS)]
+    #[OA\Property(property: 'date', type: 'string', minLength: 4, maxLength: 4, pattern: Pattern::DIGITS)]
     protected ?string $date = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'network', type: 'string')]
     protected ?string $network = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 36, pattern: Pattern::ACQUIRER_REFERENCE_NUMBER)]
+    #[OA\Property(property: 'acquirer_reference_number', type: 'string', minLength: 1, maxLength: 36, pattern: Pattern::ACQUIRER_REFERENCE_NUMBER)]
     protected ?string $acquirerReferenceNumber = null;
 
     public function getId(): string

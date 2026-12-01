@@ -11,10 +11,10 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Bank\SepaDebit;
 
-#[OA\Schema(schema: 'paypal_v2_order_payment_source_bank', required: ['sepaDebit'])]
+#[OA\Schema(schema: 'paypal_v2_order_payment_source_bank', required: ['sepa_debit'])]
 class Bank extends Struct
 {
-    #[OA\Property(ref: SepaDebit::class)]
+    #[OA\Property(property: 'sepa_debit', ref: SepaDebit::class)]
     protected SepaDebit $sepaDebit;
 
     public function getSepaDebit(): SepaDebit

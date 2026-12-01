@@ -15,29 +15,29 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_v1_subscription_application_context',
-    required: ['brandName', 'locale', 'returnUrl', 'cancelUrl']
+    required: ['brand_name', 'locale', 'return_url', 'cancel_url']
 )]
 class ApplicationContext extends Struct
 {
     public const string USER_ACTION_TYPE_SUBSCRIBE_NOW = 'SUBSCRIBE_NOW';
     public const string USER_ACTION_TYPE_CONTINUE = 'CONTINUE';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'user_action', type: 'string')]
     protected ?string $userAction = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'brand_name', type: 'string')]
     protected string $brandName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'locale', type: 'string')]
     protected string $locale;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'shipping_preference', type: 'string')]
     protected ?string $shippingPreference = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'return_url', type: 'string')]
     protected string $returnUrl;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'cancel_url', type: 'string')]
     protected string $cancelUrl;
 
     public function getUserAction(): ?string

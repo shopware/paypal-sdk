@@ -15,23 +15,23 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_v1_subscription_billing_info_cycle_execution',
-    required: ['tenureType', 'sequence', 'cyclesCompleted', 'cyclesRemaining', 'totalCycles']
+    required: ['tenure_type', 'sequence', 'cycles_completed', 'cycles_remaining', 'total_cycles']
 )]
 class CycleExecution extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tenure_type', type: 'string')]
     protected string $tenureType;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'sequence', type: 'integer')]
     protected int $sequence;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'cycles_completed', type: 'integer')]
     protected int $cyclesCompleted;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'cycles_remaining', type: 'integer')]
     protected int $cyclesRemaining;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'total_cycles', type: 'integer')]
     protected int $totalCycles;
 
     public function getTenureType(): string

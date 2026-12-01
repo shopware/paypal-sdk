@@ -13,25 +13,25 @@ use Shopware\PayPalSDK\Struct\Struct;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_name')]
 class Name extends Struct
 {
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'prefix', type: 'string', maxLength: 140)]
     protected ?string $prefix = null;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'given_name', type: 'string', maxLength: 140)]
     protected ?string $givenName = null;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'surname', type: 'string', maxLength: 140)]
     protected ?string $surname = null;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'middle_name', type: 'string', maxLength: 140)]
     protected ?string $middleName = null;
 
-    #[OA\Property(type: 'string', maxLength: 140)]
+    #[OA\Property(property: 'suffix', type: 'string', maxLength: 140)]
     protected ?string $suffix = null;
 
-    #[OA\Property(type: 'string', maxLength: 300)]
+    #[OA\Property(property: 'alternate_full_name', type: 'string', maxLength: 300)]
     protected ?string $alternateFullName = null;
 
-    #[OA\Property(type: 'string', maxLength: 300)]
+    #[OA\Property(property: 'full_name', type: 'string', maxLength: 300)]
     protected ?string $fullName = null;
 
     public function getPrefix(): ?string

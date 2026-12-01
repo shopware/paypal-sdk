@@ -11,16 +11,16 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Pattern;
 use Shopware\PayPalSDK\Struct\Struct;
 
-#[OA\Schema(schema: 'paypal_v1_disputes_common_seller', required: ['merchantId'])]
+#[OA\Schema(schema: 'paypal_v1_disputes_common_seller', required: ['merchant_id'])]
 class Seller extends Struct
 {
-    #[OA\Property(type: 'string', format: 'email', minLength: 3, maxLength: 254, pattern: Pattern::EMAIL_ADDRESS)]
+    #[OA\Property(property: 'email', type: 'string', format: 'email', minLength: 3, maxLength: 254, pattern: Pattern::EMAIL_ADDRESS)]
     protected ?string $email = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::DISPUTE_MERCHANT_ID)]
+    #[OA\Property(property: 'merchant_id', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::DISPUTE_MERCHANT_ID)]
     protected string $merchantId;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::NAME)]
+    #[OA\Property(property: 'name', type: 'string', minLength: 1, maxLength: 2000, pattern: Pattern::NAME)]
     protected ?string $name = null;
 
     public function getEmail(): ?string

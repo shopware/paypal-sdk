@@ -16,7 +16,7 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_phone',
-    required: ['countryCode', 'nationalNumber']
+    required: ['country_code', 'national_number']
 )]
 class Phone extends Struct
 {
@@ -28,6 +28,7 @@ class Phone extends Struct
      * The national number consists of a national destination code (NDC) and subscriber number (SN)
      */
     #[OA\Property(
+        property: 'country_code',
         type: 'string',
         maxLength: 3,
         minLength: 1,
@@ -41,6 +42,7 @@ class Phone extends Struct
      * The national number consists of a national destination code (NDC) and subscriber number (SN).
      */
     #[OA\Property(
+        property: 'national_number',
         type: 'string',
         maxLength: 14,
         minLength: 1,
@@ -52,6 +54,7 @@ class Phone extends Struct
      * The extension number
      */
     #[OA\Property(
+        property: 'extension_number',
         type: 'string',
         maxLength: 15,
         minLength: 1,

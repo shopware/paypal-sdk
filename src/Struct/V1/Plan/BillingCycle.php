@@ -17,23 +17,23 @@ use Shopware\PayPalSDK\Struct\V1\Plan\BillingCycle\PricingScheme;
  */
 #[OA\Schema(
     schema: 'paypal_v1_plan_billing_cycle',
-    required: ['frequency', 'tenureType', 'sequence', 'pricingScheme', 'totalCycles']
+    required: ['frequency', 'tenure_type', 'sequence', 'pricing_scheme', 'total_cycles']
 )]
 class BillingCycle extends Struct
 {
-    #[OA\Property(ref: Frequency::class)]
+    #[OA\Property(property: 'frequency', ref: Frequency::class)]
     protected Frequency $frequency;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tenure_type', type: 'string')]
     protected string $tenureType;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'sequence', type: 'integer')]
     protected int $sequence;
 
-    #[OA\Property(ref: PricingScheme::class)]
+    #[OA\Property(property: 'pricing_scheme', ref: PricingScheme::class)]
     protected PricingScheme $pricingScheme;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'total_cycles', type: 'integer')]
     protected int $totalCycles;
 
     public function getFrequency(): Frequency

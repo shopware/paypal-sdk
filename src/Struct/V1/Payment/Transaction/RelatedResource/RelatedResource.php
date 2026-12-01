@@ -15,37 +15,37 @@ use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
 abstract class RelatedResource extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'state', type: 'string')]
     protected string $state;
 
-    #[OA\Property(ref: Amount::class)]
+    #[OA\Property(property: 'amount', ref: Amount::class)]
     protected Amount $amount;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'payment_mode', type: 'string')]
     protected ?string $paymentMode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'create_time', type: 'string')]
     protected string $createTime;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'update_time', type: 'string')]
     protected ?string $updateTime = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'protection_eligibility', type: 'string')]
     protected ?string $protectionEligibility = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'protection_eligibility_type', type: 'string')]
     protected ?string $protectionEligibilityType = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'receipt_id', type: 'string')]
     protected ?string $receiptId = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'parent_payment', type: 'string')]
     protected ?string $parentPayment = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getId(): string

@@ -26,13 +26,13 @@ class ThirdPartyDetails extends Struct
     public const string SIGNUP_MODE_VERIFY_WITH_PAYPAL = 'VERIFY_WITH_PAYPAL';
 
     /** @var string[] */
-    #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), maxItems: 20)]
+    #[OA\Property(property: 'features', type: 'array', items: new OA\Items(type: 'string'), maxItems: 20)]
     protected ?array $features = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255)]
+    #[OA\Property(property: 'signup_mode', type: 'string', minLength: 1, maxLength: 255)]
     protected ?string $signupMode = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 127)]
+    #[OA\Property(property: 'organization', type: 'string', minLength: 1, maxLength: 127)]
     protected ?string $organization = null;
 
     /**

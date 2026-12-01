@@ -14,10 +14,10 @@ use Shopware\PayPalSDK\Struct\V1\Common\Money;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v1_plan_billing_cycle_pricing_scheme', required: ['fixedPrice'])]
+#[OA\Schema(schema: 'paypal_v1_plan_billing_cycle_pricing_scheme', required: ['fixed_price'])]
 class PricingScheme extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'fixed_price', ref: Money::class)]
     protected Money $fixedPrice;
 
     public function getFixedPrice(): Money

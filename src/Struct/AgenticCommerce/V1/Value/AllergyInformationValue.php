@@ -28,6 +28,7 @@ class AllergyInformationValue extends Struct implements ValueInterface
      * @var string[]
      */
     #[OA\Property(
+        property: 'allergies',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -37,6 +38,7 @@ class AllergyInformationValue extends Struct implements ValueInterface
      * Allergy severity level
      */
     #[OA\Property(
+        property: 'severity',
         type: 'string',
         enum: [self::SEVERITY__LIFE_THREATENING, self::SEVERITY__MILD, self::SEVERITY__MODERATE, self::SEVERITY__SEVERE],
     )]
@@ -48,6 +50,7 @@ class AllergyInformationValue extends Struct implements ValueInterface
      * @var string[]
      */
     #[OA\Property(
+        property: 'medications',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -58,7 +61,7 @@ class AllergyInformationValue extends Struct implements ValueInterface
      *
      * example: +1-555-999-8888
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'emergency_contact', type: 'string')]
     protected ?string $emergencyContact = null;
 
     /**

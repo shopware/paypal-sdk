@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_customer_name', required: ['givenName', 'surname'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_referral_customer_name', required: ['given_name', 'surname'])]
 class CustomerName extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'given_name', type: 'string')]
     protected string $givenName;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'surname', type: 'string')]
     protected string $surname;
 
     public function getGivenName(): string

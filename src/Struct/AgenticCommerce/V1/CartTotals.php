@@ -42,31 +42,31 @@ use Shopware\PayPalSDK\Struct\Struct;
 )]
 class CartTotals extends Struct
 {
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'subtotal', ref: Money::class)]
     protected ?Money $subtotal = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'discount', ref: Money::class)]
     protected ?Money $discount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping', ref: Money::class)]
     protected ?Money $shipping = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'tax', ref: Money::class)]
     protected ?Money $tax = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'handling', ref: Money::class)]
     protected ?Money $handling = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'insurance', ref: Money::class)]
     protected ?Money $insurance = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'shipping_discount', ref: Money::class)]
     protected ?Money $shippingDiscount = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'custom_charges', ref: Money::class)]
     protected ?Money $customCharges = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'total', ref: Money::class)]
     protected Money $total;
 
     public function getSubtotal(): ?Money

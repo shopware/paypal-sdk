@@ -16,25 +16,25 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource;
 use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Common\Attributes\Customer;
 use Shopware\PayPalSDK\Struct\V3\PaymentToken\Metadata;
 
-#[OA\Schema(schema: 'paypal_v3_payment_token', required: ['id', 'status', 'paymentSource'])]
+#[OA\Schema(schema: 'paypal_v3_payment_token', required: ['id', 'status', 'payment_source'])]
 class PaymentToken extends Struct
 {
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 36, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'id', type: 'string', minLength: 1, maxLength: 36, pattern: Pattern::ALNUM_UNDERSCORE_HYPHEN)]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(ref: Customer::class)]
+    #[OA\Property(property: 'customer', ref: Customer::class)]
     protected ?Customer $customer = null;
 
-    #[OA\Property(ref: PaymentSource::class)]
+    #[OA\Property(property: 'payment_source', ref: PaymentSource::class)]
     protected PaymentSource $paymentSource;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 32)]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class), minItems: 1, maxItems: 32)]
     protected ?LinkCollection $links = null;
 
-    #[OA\Property(ref: Metadata::class)]
+    #[OA\Property(property: 'metadata', ref: Metadata::class)]
     protected ?Metadata $metadata = null;
 
     public function getId(): string

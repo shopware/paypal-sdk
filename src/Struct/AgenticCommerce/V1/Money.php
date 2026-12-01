@@ -16,7 +16,7 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_money',
-    required: ['currencyCode', 'value']
+    required: ['currency_code', 'value']
 )]
 class Money extends Struct
 {
@@ -24,6 +24,7 @@ class Money extends Struct
      * The 3-character ISO-4217 currency code that identifies the currency.
      */
     #[OA\Property(
+        property: 'currency_code',
         type: 'string',
         maxLength: 3,
         minLength: 3
@@ -36,6 +37,7 @@ class Money extends Struct
      * @var numeric-string
      */
     #[OA\Property(
+        property: 'value',
         type: 'string',
         maxLength: 0,
         minLength: 32,

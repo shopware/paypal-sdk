@@ -36,13 +36,14 @@ class Coupon extends Struct
     /**
      * Coupon code identifier
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'code', type: 'string')]
     protected string $code;
 
     /**
      * Action to perform on this specific coupon
      */
     #[OA\Property(
+        property: 'action',
         type: 'string',
         enum: [self::APPLY, self::REMOVE]
     )]

@@ -12,29 +12,29 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v1_shipping_tracker',
-    required: ['transactionId', 'trackingNumber', 'status', 'carrier', 'notifyBuyer', 'shipmentDate']
+    required: ['transaction_id', 'tracking_number', 'status', 'carrier', 'notify_buyer', 'shipment_date']
 )]
 class Tracker extends Struct
 {
     public const string STATUS_SHIPPED = 'SHIPPED';
     public const string STATUS_CANCELLED = 'CANCELLED';
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'transaction_id', type: 'string')]
     protected string $transactionId;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tracking_number', type: 'string')]
     protected string $trackingNumber;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected string $status;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'carrier', type: 'string')]
     protected string $carrier;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'notify_buyer', type: 'boolean')]
     protected bool $notifyBuyer;
 
-    #[OA\Property(type: 'string', format: 'date-time')]
+    #[OA\Property(property: 'shipment_date', type: 'string', format: 'date-time')]
     protected string $shipmentDate;
 
     public function getTransactionId(): string

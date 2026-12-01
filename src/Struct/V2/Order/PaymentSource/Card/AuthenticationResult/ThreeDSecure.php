@@ -12,14 +12,14 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v2_order_payment_source_card_authentication_result_3d_secure',
-    required: ['enrollmentStatus']
+    required: ['enrollment_status']
 )]
 class ThreeDSecure extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'enrollment_status', type: 'string')]
     protected string $enrollmentStatus;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'authentication_status', type: 'string')]
     protected ?string $authenticationStatus = null;
 
     public function getEnrollmentStatus(): string

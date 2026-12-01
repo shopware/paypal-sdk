@@ -12,20 +12,20 @@ use Shopware\PayPalSDK\Struct\Struct;
 
 #[OA\Schema(
     schema: 'paypal_v3_managed_account_individual_owner_identification_document',
-    required: ['id', 'identificationNumber', 'issuingCountryCode', 'type']
+    required: ['id', 'identification_number', 'issuing_country_code', 'type']
 )]
 class IdentificationDocument extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'identification_number', type: 'string')]
     protected string $identificationNumber;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'issuing_country_code', type: 'string')]
     protected string $issuingCountryCode;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'type', type: 'string')]
     protected string $type;
 
     public function getId(): string

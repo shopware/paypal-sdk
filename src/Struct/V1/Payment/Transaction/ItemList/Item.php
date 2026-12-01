@@ -19,22 +19,22 @@ class Item extends Struct
     public const int MAX_LENGTH_NAME = 127;
     public const int MAX_LENGTH_SKU = 127;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_NAME)]
+    #[OA\Property(property: 'name', type: 'string', maxLength: self::MAX_LENGTH_NAME)]
     protected string $name;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'currency', type: 'string')]
     protected string $currency;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'price', type: 'string')]
     protected string $price;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'quantity', type: 'integer')]
     protected int $quantity;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_SKU)]
+    #[OA\Property(property: 'sku', type: 'string', maxLength: self::MAX_LENGTH_SKU)]
     protected ?string $sku = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tax', type: 'string')]
     protected string $tax;
 
     public function getName(): string

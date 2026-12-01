@@ -14,7 +14,7 @@ use Shopware\PayPalSDK\Struct\AgenticCommerce\V1\Referral\MixedItemCollection;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_pricing_error_context', required: ['specificIssue'])]
+#[OA\Schema(schema: 'paypal_agentic_commerce_v1_context_pricing_error_context', required: ['specific_issue'])]
 class PricingErrorContext extends AbstractContext
 {
     public const string ISSUE__PRICE_MISMATCH = 'PRICE_MISMATCH';
@@ -48,31 +48,32 @@ class PricingErrorContext extends AbstractContext
     /**
      * Item with pricing issue
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'item_id', type: 'string')]
     protected ?string $itemId = null;
 
     /**
      * Original price value
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'original_price', type: 'string')]
     protected ?string $originalPrice = null;
 
     /**
      * Current price value
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'current_price', type: 'string')]
     protected ?string $currentPrice = null;
 
     /**
      * Currency code
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'currency_code', type: 'string')]
     protected ?string $currencyCode = null;
 
     /**
      * Reason for price change
      */
     #[OA\Property(
+        property: 'price_change_reason',
         type: 'string',
         enum: self::PRICE_CHANGED_REASONS,
     )]
@@ -81,43 +82,43 @@ class PricingErrorContext extends AbstractContext
     /**
      * Amount of price increase
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'price_increase', type: 'string')]
     protected ?string $priceIncrease = null;
 
     /**
      * Amount of price decrease
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'price_decrease', type: 'string')]
     protected ?string $priceDecrease = null;
 
     /**
      * Coupon code with issues
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'coupon_code', type: 'string')]
     protected ?string $couponCode = null;
 
     /**
      * Coupon usage limit
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'usage_limit', type: 'integer')]
     protected ?int $usageLimit = null;
 
     /**
      * Current coupon usage count
      */
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'current_usage', type: 'integer')]
     protected ?int $currentUsage = null;
 
     /**
      * Discount expiration date
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'expiration_date', type: 'string')]
     protected ?string $expirationDate = null;
 
     /**
      * Minimum order for discount
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'minimum_order_amount', type: 'string')]
     protected ?string $minimumOrderAmount = null;
 
     /**
@@ -126,6 +127,7 @@ class PricingErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'supported_currencies',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -137,6 +139,7 @@ class PricingErrorContext extends AbstractContext
      * @var string[]
      */
     #[OA\Property(
+        property: 'found_currencies',
         type: 'array',
         items: new OA\Items(type: 'string'),
     )]
@@ -145,31 +148,31 @@ class PricingErrorContext extends AbstractContext
     /**
      * Tax calculation service error
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'tax_service_error', type: 'string')]
     protected ?string $taxServiceError = null;
 
     /**
      * Current system date for comparisons
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'current_date', type: 'string')]
     protected ?string $currentDate = null;
 
     /**
      * Discount amount that was applied
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'discount_amount', type: 'string')]
     protected ?string $discountAmount = null;
 
     /**
      * Whether all items must use same currency
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'required_currency_consistency', type: 'boolean')]
     protected ?bool $requiredCurrencyConsistency = null;
 
     /**
      * Items with different currencies
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: MixedItem::class))]
+    #[OA\Property(property: 'mixed_items', type: 'array', items: new OA\Items(ref: MixedItem::class))]
     protected ?MixedItemCollection $mixedItems = null;
 
     public function getItemId(): ?string

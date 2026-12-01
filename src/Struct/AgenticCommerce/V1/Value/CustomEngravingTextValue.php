@@ -38,6 +38,7 @@ class CustomEngravingTextValue extends Struct implements ValueInterface
      * Text to be engraved
      */
     #[OA\Property(
+        property: 'text',
         type: 'string',
         maxLength: 100,
     )]
@@ -47,6 +48,7 @@ class CustomEngravingTextValue extends Struct implements ValueInterface
      * Preferred font style
      */
     #[OA\Property(
+        property: 'font',
         type: 'string',
         enum: [self::FONT__ARIAL, self::FONT__TIMES, self::FONT__SCRIPT, self::FONT__BLOCK],
     )]
@@ -56,6 +58,7 @@ class CustomEngravingTextValue extends Struct implements ValueInterface
      * Text size preference
      */
     #[OA\Property(
+        property: 'size',
         type: 'string',
         enum: [self::SIZE__SMALL, self::SIZE__MEDIUM, self::SIZE__LARGE]
     )]
@@ -65,6 +68,7 @@ class CustomEngravingTextValue extends Struct implements ValueInterface
      * Engraving position
      */
     #[OA\Property(
+        property: 'position',
         type: 'string',
         enum: [self::POSITION__FRONT, self::POSITION__BACK, self::POSITION__SIDE, self::POSITION__BOTTOM]
     )]

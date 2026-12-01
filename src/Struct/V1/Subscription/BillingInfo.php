@@ -19,23 +19,23 @@ use Shopware\PayPalSDK\Struct\V1\Subscription\BillingInfo\OutstandingBalance;
  */
 #[OA\Schema(
     schema: 'paypal_v1_subscription_billing_info',
-    required: ['outstandingBalance', 'lastPayment', 'failedPaymentsCount']
+    required: ['outstanding_balance', 'last_payment', 'failed_payments_count']
 )]
 class BillingInfo extends Struct
 {
-    #[OA\Property(ref: OutstandingBalance::class)]
+    #[OA\Property(property: 'outstanding_balance', ref: OutstandingBalance::class)]
     protected OutstandingBalance $outstandingBalance;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: CycleExecution::class))]
+    #[OA\Property(property: 'cycle_executions', type: 'array', items: new OA\Items(ref: CycleExecution::class))]
     protected ?CycleExecutionCollection $cycleExecutions = null;
 
-    #[OA\Property(ref: LastPayment::class)]
+    #[OA\Property(property: 'last_payment', ref: LastPayment::class)]
     protected LastPayment $lastPayment;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'next_billing_time', type: 'string')]
     protected ?string $nextBillingTime = null;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'failed_payments_count', type: 'integer')]
     protected int $failedPaymentsCount;
 
     public function getOutstandingBalance(): OutstandingBalance

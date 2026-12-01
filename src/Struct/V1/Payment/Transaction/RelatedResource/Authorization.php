@@ -11,14 +11,14 @@ use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_authorization',
-    required: ['id', 'state', 'amount', 'createTime', 'validUntil']
+    required: ['id', 'state', 'amount', 'create_time', 'valid_until']
 )]
 class Authorization extends RelatedResource
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'reason_code', type: 'string')]
     protected ?string $reasonCode = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'valid_until', type: 'string')]
     protected string $validUntil;
 
     public function getReasonCode(): ?string

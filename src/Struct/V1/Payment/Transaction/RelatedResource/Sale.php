@@ -12,11 +12,11 @@ use Shopware\PayPalSDK\Struct\V1\Common\Value;
 
 #[OA\Schema(
     schema: 'paypal_v1_payment_transaction_related_resource_sale',
-    required: ['id', 'state', 'amount', 'createTime', 'transactionFee']
+    required: ['id', 'state', 'amount', 'create_time', 'transaction_fee']
 )]
 class Sale extends RelatedResource
 {
-    #[OA\Property(ref: Value::class)]
+    #[OA\Property(property: 'transaction_fee', ref: Value::class)]
     protected Value $transactionFee;
 
     public function getTransactionFee(): Value

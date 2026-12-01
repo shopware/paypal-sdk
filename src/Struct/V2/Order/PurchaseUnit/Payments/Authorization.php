@@ -13,14 +13,14 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Payments\Common\SellerProtec
 
 #[OA\Schema(
     schema: 'paypal_v2_order_purchase_unit_payments_authorization',
-    required: ['status', 'id', 'sellerProtection', 'expirationTime']
+    required: ['status', 'id', 'seller_protection', 'expiration_time']
 )]
 class Authorization extends Payment
 {
-    #[OA\Property(ref: SellerProtection::class)]
+    #[OA\Property(property: 'seller_protection', ref: SellerProtection::class)]
     protected SellerProtection $sellerProtection;
 
-    #[OA\Property(type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'expiration_time', type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected string $expirationTime;
 
     public function getSellerProtection(): SellerProtection

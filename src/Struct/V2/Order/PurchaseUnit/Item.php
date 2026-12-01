@@ -12,7 +12,7 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\Common\Money;
 use Shopware\PayPalSDK\Util\Utf16;
 
-#[OA\Schema(schema: 'paypal_v2_order_purchase_unit_item', required: ['name', 'unitAmount', 'quantity'])]
+#[OA\Schema(schema: 'paypal_v2_order_purchase_unit_item', required: ['name', 'unit_amount', 'quantity'])]
 class Item extends Struct
 {
     /**
@@ -25,25 +25,25 @@ class Item extends Struct
     public const string CATEGORY_DIGITAL_GOODS = 'DIGITAL_GOODS';
     public const string CATEGORY_DONATION = 'DONATION';
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_NAME, minLength: 1)]
+    #[OA\Property(property: 'name', type: 'string', maxLength: self::MAX_LENGTH_NAME, minLength: 1)]
     protected string $name;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'unit_amount', ref: Money::class)]
     protected Money $unitAmount;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'tax', ref: Money::class)]
     protected ?Money $tax = null;
 
-    #[OA\Property(nullable: false, oneOf: [new OA\Schema(type: 'string'), new OA\Schema(type: 'integer'), new OA\Schema(type: 'number')])]
+    #[OA\Property(property: 'tax_rate', nullable: false, oneOf: [new OA\Schema(type: 'string'), new OA\Schema(type: 'integer'), new OA\Schema(type: 'number')])]
     protected string|int|float|null $taxRate = null;
 
-    #[OA\Property(type: 'string', enum: [self::CATEGORY_PHYSICAL_GOODS, self::CATEGORY_DIGITAL_GOODS, self::CATEGORY_DONATION])]
+    #[OA\Property(property: 'category', type: 'string', enum: [self::CATEGORY_PHYSICAL_GOODS, self::CATEGORY_DIGITAL_GOODS, self::CATEGORY_DONATION])]
     protected ?string $category = null;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'quantity', type: 'integer')]
     protected int $quantity;
 
-    #[OA\Property(type: 'string', maxLength: self::MAX_LENGTH_SKU)]
+    #[OA\Property(property: 'sku', type: 'string', maxLength: self::MAX_LENGTH_SKU)]
     protected ?string $sku = null;
 
     public function getName(): string

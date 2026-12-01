@@ -16,41 +16,42 @@ use Shopware\PayPalSDK\Struct\Struct;
  */
 #[OA\Schema(
     schema: 'paypal_agentic_commerce_v1_shipping_option',
-    required: ['price', 'isSelected']
+    required: ['price', 'is_selected']
 )]
 class ShippingOption extends Struct
 {
     /**
      * Unique shipping option identifier
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'id', type: 'string')]
     protected ?string $id = null;
 
     /**
      * Display name
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected ?string $name = null;
 
     /**
      * Detailed description
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'description', type: 'string')]
     protected ?string $description = null;
 
-    #[OA\Property(ref: Money::class)]
+    #[OA\Property(property: 'price', ref: Money::class)]
     protected Money $price;
 
     /**
      * Whether this shipping option is currently selected
      */
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'is_selected', type: 'boolean')]
     protected bool $isSelected;
 
     /**
      * Estimated delivery date in YYYY-MM-DD format
      */
     #[OA\Property(
+        property: 'estimated_delivery',
         type: 'string',
         pattern: Pattern::DATE
     )]

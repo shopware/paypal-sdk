@@ -20,17 +20,17 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnitCollection;
 #[OA\Schema(schema: 'paypal_v2_find_eligible_methods')]
 class FindEligibleMethods extends Struct
 {
-    #[OA\Property(ref: Customer::class)]
+    #[OA\Property(property: 'customer', ref: Customer::class)]
     protected ?Customer $customer = null;
 
-    #[OA\Property(ref: Preferences::class)]
+    #[OA\Property(property: 'preferences', ref: Preferences::class)]
     protected ?Preferences $preferences = null;
 
     /**
      * Does not have to be a full purchase unit.
      * `[{"amount":{"currency_code":"<iso-4217-code>"},"payee":{"merchant_id":"<merchant-id>"}}]` is enough.
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PurchaseUnit::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'purchase_units', type: 'array', items: new OA\Items(ref: PurchaseUnit::class), minItems: 1, maxItems: 10)]
     protected ?PurchaseUnitCollection $purchaseUnits = null;
 
     public function getCustomer(): ?Customer

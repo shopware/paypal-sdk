@@ -17,17 +17,17 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\AdvancedCar
  */
 #[OA\Schema(
     schema: 'paypal_v2_eligible_methods_data_eligible_methods_advanced_cards',
-    required: ['supportsInstallements', 'cobrandedEnabled']
+    required: ['supports_installements', 'cobranded_enabled']
 )]
 class AdvancedCards extends Struct
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'supports_installements', type: 'boolean')]
     protected bool $supportsInstallements;
 
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'cobranded_enabled', type: 'boolean')]
     protected bool $cobrandedEnabled;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Vendor::class))]
+    #[OA\Property(property: 'vendors', type: 'array', items: new OA\Items(ref: Vendor::class))]
     protected ?VendorCollection $vendors = null;
 
     public function isSupportsInstallements(): bool

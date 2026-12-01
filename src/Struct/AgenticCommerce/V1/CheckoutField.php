@@ -86,6 +86,7 @@ class CheckoutField extends Struct
      * PayPal-approved checkout field type
      */
     #[OA\Property(
+        property: 'type',
         type: 'string',
         enum: self::TYPES,
     )]
@@ -119,6 +120,7 @@ class CheckoutField extends Struct
      * Not caused by customer input
      */
     #[OA\Property(
+        property: 'status',
         type: 'string',
         enum: self::STATUSES
     )]
@@ -128,7 +130,7 @@ class CheckoutField extends Struct
      * Structured value based on field type. Each checkout field type has a specific value schema.
      * Use oneOf to validate against the appropriate structure for the field type.
      */
-    #[OA\Property(nullable: false, oneOf: [
+    #[OA\Property(property: 'value', nullable: false, oneOf: [
         new OA\Schema(ref: AgeVerificationValue::class),
         new OA\Schema(ref: GiftRecipientEmailValue::class),
         new OA\Schema(ref: GiftRecipientNameValue::class),
@@ -148,10 +150,10 @@ class CheckoutField extends Struct
      * This is a flexible object that can contain any field-specific information needed for validation, display, or processing.
      * The structure varies based on the field type.
      */
-    #[OA\Property(type: 'mixed')]
+    #[OA\Property(property: 'context', type: 'mixed')]
     protected mixed $context = null;
 
-    #[OA\Property(ref: ValidationIssue::class)]
+    #[OA\Property(property: 'validation_issue', ref: ValidationIssue::class)]
     protected ?ValidationIssue $validationIssue = null;
 
     public function getType(): string

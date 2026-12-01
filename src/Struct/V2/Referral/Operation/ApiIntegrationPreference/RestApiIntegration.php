@@ -14,7 +14,7 @@ use Shopware\PayPalSDK\Struct\V2\Referral\Operation\ApiIntegrationPreference\Res
 
 #[OA\Schema(
     schema: 'paypal_v2_referral_operation_api_integration_preference_rest_api_integration',
-    required: ['integrationType']
+    required: ['integration_type']
 )]
 class RestApiIntegration extends Struct
 {
@@ -22,13 +22,13 @@ class RestApiIntegration extends Struct
     public const string INTEGRATION_METHOD_TYPE_SDK = 'SDK';
     public const string INTEGRATION_TYPE_THIRD_PARTY = 'THIRD_PARTY';
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'integration_method', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
     protected ?string $integrationMethod = null;
 
-    #[OA\Property(type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
+    #[OA\Property(property: 'integration_type', type: 'string', minLength: 1, maxLength: 255, pattern: Pattern::UPPER_ALNUM_UNDERSCORE_HYPHEN)]
     protected string $integrationType;
 
-    #[OA\Property(ref: ThirdPartyDetails::class)]
+    #[OA\Property(property: 'third_party_details', ref: ThirdPartyDetails::class)]
     protected ?ThirdPartyDetails $thirdPartyDetails = null;
 
     public function getIntegrationMethod(): ?string

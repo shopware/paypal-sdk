@@ -19,16 +19,16 @@ use Shopware\PayPalSDK\Struct\Struct;
 )]
 class Measurements extends Struct
 {
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'chest', type: 'string')]
     protected string $chest;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'waist', type: 'string')]
     protected string $waist;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'height', type: 'string')]
     protected string $height;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'weight', type: 'string')]
     protected string $weight;
 
     public function getChest(): string

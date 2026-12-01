@@ -13,13 +13,13 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v1_plan_payment_preferences', required: ['autoBillOutstanding', 'paymentFailureThreshold'])]
+#[OA\Schema(schema: 'paypal_v1_plan_payment_preferences', required: ['auto_bill_outstanding', 'payment_failure_threshold'])]
 class PaymentPreferences extends Struct
 {
-    #[OA\Property(type: 'boolean')]
+    #[OA\Property(property: 'auto_bill_outstanding', type: 'boolean')]
     protected bool $autoBillOutstanding;
 
-    #[OA\Property(type: 'integer')]
+    #[OA\Property(property: 'payment_failure_threshold', type: 'integer')]
     protected int $paymentFailureThreshold;
 
     public function isAutoBillOutstanding(): bool

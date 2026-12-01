@@ -15,13 +15,13 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\SupplementaryData;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v2_eligible_methods_data', required: ['eligibleMethods'])]
+#[OA\Schema(schema: 'paypal_v2_eligible_methods_data', required: ['eligible_methods'])]
 class EligibleMethodsData extends Struct
 {
-    #[OA\Property(ref: EligibleMethods::class)]
+    #[OA\Property(property: 'eligible_methods', ref: EligibleMethods::class)]
     protected EligibleMethods $eligibleMethods;
 
-    #[OA\Property(ref: SupplementaryData::class)]
+    #[OA\Property(property: 'supplementary_data', ref: SupplementaryData::class)]
     protected ?SupplementaryData $supplementaryData = null;
 
     public function getEligibleMethods(): EligibleMethods

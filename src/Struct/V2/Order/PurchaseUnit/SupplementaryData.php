@@ -15,10 +15,10 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\SupplementaryData\Risk;
 #[OA\Schema(schema: 'paypal_v2_order_purchase_unit_supplementary_data')]
 class SupplementaryData extends Struct
 {
-    #[OA\Property(ref: Card::class)]
+    #[OA\Property(property: 'card', ref: Card::class)]
     protected ?Card $card = null;
 
-    #[OA\Property(ref: Risk::class)]
+    #[OA\Property(property: 'risk', ref: Risk::class)]
     protected ?Risk $risk = null;
 
     public function getCard(): ?Card

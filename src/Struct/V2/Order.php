@@ -24,37 +24,37 @@ class Order extends Struct
 {
     public const string PROCESSING_INSTRUCTION_COMPLETE_ON_APPROVAL = 'ORDER_COMPLETE_ON_PAYMENT_APPROVAL';
 
-    #[OA\Property(type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'create_time', type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $createTime = null;
 
-    #[OA\Property(type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
+    #[OA\Property(property: 'update_time', type: 'string', minLength: 20, maxLength: 64, pattern: Pattern::DATE_TIME)]
     protected ?string $updateTime = null;
 
-    #[OA\Property(readOnly: true, type: 'string')]
+    #[OA\Property(property: 'id', readOnly: true, type: 'string')]
     protected string $id;
 
-    #[OA\Property(type: 'string', enum: [ConstantsV2::INTENT_CAPTURE, ConstantsV2::INTENT_AUTHORIZE])]
+    #[OA\Property(property: 'intent', type: 'string', enum: [ConstantsV2::INTENT_CAPTURE, ConstantsV2::INTENT_AUTHORIZE])]
     protected ?string $intent = null;
 
-    #[OA\Property(ref: Payer::class)]
+    #[OA\Property(property: 'payer', ref: Payer::class)]
     protected ?Payer $payer = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: PurchaseUnit::class), minItems: 1, maxItems: 10)]
+    #[OA\Property(property: 'purchase_units', type: 'array', items: new OA\Items(ref: PurchaseUnit::class), minItems: 1, maxItems: 10)]
     protected ?PurchaseUnitCollection $purchaseUnits = null;
 
-    #[OA\Property(ref: ApplicationContext::class)]
+    #[OA\Property(property: 'application_context', ref: ApplicationContext::class)]
     protected ?ApplicationContext $applicationContext = null;
 
-    #[OA\Property(ref: PaymentSource::class)]
+    #[OA\Property(property: 'payment_source', ref: PaymentSource::class)]
     protected ?PaymentSource $paymentSource = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'status', type: 'string')]
     protected ?string $status = null;
 
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'processing_instruction', type: 'string')]
     protected ?string $processingInstruction = null;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
+    #[OA\Property(property: 'links', type: 'array', items: new OA\Items(ref: Link::class))]
     protected ?LinkCollection $links = null;
 
     public function getCreateTime(): ?string

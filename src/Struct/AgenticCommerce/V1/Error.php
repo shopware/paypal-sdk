@@ -22,25 +22,25 @@ class Error extends Struct
     /**
      * Error name/type
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'name', type: 'string')]
     protected string $name;
 
     /**
      * Error description
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'message', type: 'string')]
     protected string $message;
 
     /**
      * Unique error identifier for support
      */
-    #[OA\Property(type: 'string')]
+    #[OA\Property(property: 'debug_id', type: 'string')]
     protected ?string $debugId = null;
 
     /**
      * Detailed error information
      */
-    #[OA\Property(type: 'array', items: new OA\Items(ref: AgentErrorDetail::class))]
+    #[OA\Property(property: 'details', type: 'array', items: new OA\Items(ref: AgentErrorDetail::class))]
     protected ?AgentErrorDetailCollection $details = null;
 
     public function getName(): string
