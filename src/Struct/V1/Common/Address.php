@@ -104,5 +104,4 @@ class Address extends Struct
     {
         $this->phone = $phone;
     }
-
 }
