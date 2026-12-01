@@ -13,7 +13,7 @@ namespace Shopware\PayPalSDK\Util;
 final class CaseConverter
 {
     /**
-     * Convert from snake_case to camelCase.
+     * Convert from camelCase to snake_case.
      */
     public static function normalize(string $propertyName, bool $withNumbers = true): string
     {
@@ -22,7 +22,7 @@ final class CaseConverter
     }
 
     /**
-     * Convert from camelCase to snake_case.
+     * Convert from snake_case to camelCase.
      */
     public static function denormalize(string $propertyName): string
     {

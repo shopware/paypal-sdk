@@ -35,6 +35,11 @@ class Address extends Struct
     #[OA\Property(property: 'phone', type: 'string')]
     protected ?string $phone = null;
 
+    protected static function jsonKeys(): array
+    {
+        return ['line1' => 'line1', 'line2' => 'line2'];
+    }
+
     public function getLine1(): string
     {
         return $this->line1;
@@ -105,15 +110,4 @@ class Address extends Struct
         $this->phone = $phone;
     }
 
-    public function jsonSerialize(): array
-    {
-        $data = parent::jsonSerialize();
-        unset($data['line_1'], $data['line_2']);
-
-        return [
-            ...$data,
-            ...($this->isset('line1') ? ['line1' => $this->line1] : []),
-            ...($this->isset('line2') ? ['line2' => $this->line2] : []),
-        ];
-    }
 }

@@ -22,8 +22,13 @@ class Link extends Struct
     #[OA\Property(property: 'method', type: 'string')]
     protected string $method;
 
-    #[OA\Property(property: 'enc_type', type: 'string')]
+    #[OA\Property(property: 'encType', type: 'string')]
     protected ?string $encType = null;
+
+    protected static function jsonKeys(): array
+    {
+        return ['encType' => 'encType'];
+    }
 
     public function getHref(): string
     {

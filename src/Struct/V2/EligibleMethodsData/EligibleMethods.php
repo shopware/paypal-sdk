@@ -46,7 +46,7 @@ class EligibleMethods extends Struct
     #[OA\Property(property: 'eps', ref: Eps::class)]
     protected ?Eps $eps = null;
 
-    #[OA\Property(property: 'p_2_4', ref: P24::class)]
+    #[OA\Property(property: 'p24', ref: P24::class)]
     protected ?P24 $p24 = null;
 
     #[OA\Property(property: 'blik', ref: Blik::class)]
@@ -63,6 +63,11 @@ class EligibleMethods extends Struct
 
     #[OA\Property(property: 'klarna', ref: Klarna::class)]
     protected ?Klarna $klarna = null;
+
+    protected static function jsonKeys(): array
+    {
+        return ['p24' => 'p24'];
+    }
 
     public function getPayPal(): ?Paypal
     {

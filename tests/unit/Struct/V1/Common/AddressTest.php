@@ -30,22 +30,22 @@ class AddressTest extends TestCase
     public static function provideJsonSerialize(): \Generator
     {
         yield [[
-            'city' => 'some-city',
-            'phone' => '0123456879',
             'line1' => 'some-line-1',
             'line2' => 'some-line-2',
+            'city' => 'some-city',
+            'phone' => '0123456879',
         ]];
 
         yield [[
+            'line2' => 'some-line-2',
             'city' => 'some-city',
             'phone' => '0123456879',
-            'line2' => 'some-line-2',
         ]];
 
         yield [[
+            'line1' => 'some-line-1',
             'city' => 'some-city',
             'phone' => '0123456879',
-            'line1' => 'some-line-1',
         ]];
     }
 }

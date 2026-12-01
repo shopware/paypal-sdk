@@ -21,6 +21,7 @@ use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct;
 use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\Bar;
 use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\Foo;
 use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\FooCollection;
+use Shopware\PayPalSDK\Util\CaseConverter;
 
 /**
  * @internal
@@ -320,19 +321,9 @@ class StructTest extends TestCase
      */
     public function testStructsDoNotDeclareUnionsWithStructs(): void
     {
-        $root = \dirname(__DIR__, 3) . '/src/Struct/';
         $violations = [];
 
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
-            if (!$file instanceof \SplFileInfo || $file->getExtension() !== 'php') {
-                continue;
-            }
-
-            $class = 'Shopware\PayPalSDK\Struct\\' . \str_replace('/', '\\', \substr($file->getPathname(), \strlen($root), -4));
-            if (!\is_a($class, Struct::class, true)) {
-                continue;
-            }
-
+        foreach (self::structClasses() as $class) {
             foreach ((new \ReflectionClass($class))->getProperties() as $property) {
                 $type = $property->getType();
                 if (!$type instanceof \ReflectionUnionType || $property->getDeclaringClass()->getName() !== $class) {
@@ -343,6 +334,45 @@ class StructTest extends TestCase
                     if ($member instanceof \ReflectionNamedType && (\is_a($member->getName(), Struct::class, true) || \is_a($member->getName(), Collection::class, true))) {
                         $violations[] = $class . '::$' . $property->getName();
                     }
+                }
+            }
+        }
+
+        static::assertSame([], $violations);
+    }
+
+    public function testJsonKeysNameTheSerializedField(): void
+    {
+        $struct = new class extends Struct {
+            protected ?string $p24 = null;
+
+            protected ?string $addressLine1 = null;
+
+            protected static function jsonKeys(): array
+            {
+                return ['p24' => 'p24'];
+            }
+        };
+        $struct->assign(['p24' => 'p24', 'address_line_1' => 'line']);
+
+        static::assertSame(['p24' => 'p24', 'address_line_1' => 'line'], $struct->jsonSerialize());
+    }
+
+    /**
+     * {@see Struct::assign()} finds a property by denormalizing the key.
+     */
+    public function testJsonKeysDenormalizeToTheirProperty(): void
+    {
+        $violations = [];
+
+        foreach (self::structClasses() as $class) {
+            $reflection = new \ReflectionClass($class);
+            $keys = $reflection->getMethod('jsonKeys')->invoke(null);
+            static::assertIsArray($keys);
+
+            foreach ($keys as $property => $key) {
+                if (!\is_string($key) || !$reflection->hasProperty((string) $property) || CaseConverter::denormalize($key) !== $property) {
+                    $violations[] = $class . '::$' . $property;
                 }
             }
         }
@@ -368,6 +398,25 @@ class StructTest extends TestCase
         static::assertNull($struct->getNote());
         static::assertFalse($struct->isset('id'));
         static::assertSame([], $struct->jsonSerialize());
+    }
+
+    /**
+     * @return iterable<class-string<Struct>>
+     */
+    private static function structClasses(): iterable
+    {
+        $root = \dirname(__DIR__, 3) . '/src/Struct/';
+
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
+            if (!$file instanceof \SplFileInfo || $file->getExtension() !== 'php') {
+                continue;
+            }
+
+            $class = 'Shopware\PayPalSDK\Struct\\' . \str_replace('/', '\\', \substr($file->getPathname(), \strlen($root), -4));
+            if (\is_a($class, Struct::class, true)) {
+                yield $class;
+            }
+        }
     }
 
     /**
