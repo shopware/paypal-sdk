@@ -309,10 +309,6 @@ class PaymentSource extends Struct
     }
 
     /**
-     * @return array<string, mixed>
-     */
-
-    /**
      * @template T
      *
      * @param class-string<T> $expectedType
