@@ -10,7 +10,7 @@ namespace Shopware\PayPalSDK\Struct\V1\Payment\Transaction\ItemList;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\V1\Common\Address;
 
-#[OA\Schema(schema: 'paypal_v1_payment_transaction_item_list_shipping_address')]
+#[OA\Schema(schema: 'paypal_v1_payment_transaction_item_list_shipping_address', required: ['recipientName'])]
 class ShippingAddress extends Address
 {
     #[OA\Property(type: 'string')]

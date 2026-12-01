@@ -21,7 +21,7 @@ use OpenApi\Attributes as OA;
  *   merchant_info: array<string, mixed>,
  * }
  */
-#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_google_pay')]
+#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_google_pay', required: ['config'])]
 class GooglePay extends Paypal
 {
     /** @var GooglePayConfig */

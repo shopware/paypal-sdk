@@ -13,7 +13,10 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Paypal;
 /**
  * @experimental
  */
-#[OA\Schema(schema: 'paypal_v2_eligible_methods_data_eligible_methods_advanced_cards_vendor')]
+#[OA\Schema(
+    schema: 'paypal_v2_eligible_methods_data_eligible_methods_advanced_cards_vendor',
+    required: ['eligible', 'network', 'branded']
+)]
 class Vendor extends Paypal
 {
     #[OA\Property(type: 'boolean')]

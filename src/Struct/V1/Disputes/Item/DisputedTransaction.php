@@ -10,7 +10,7 @@ namespace Shopware\PayPalSDK\Struct\V1\Disputes\Item;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\V1\Disputes\Common\Transaction;
 
-#[OA\Schema(schema: 'paypal_v1_disputes_item_disputed_transaction')]
+#[OA\Schema(schema: 'paypal_v1_disputes_item_disputed_transaction', required: ['sellerProtectionEligible'])]
 class DisputedTransaction extends Transaction
 {
     #[OA\Property(type: 'boolean')]

@@ -11,7 +11,10 @@ use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\V1\Common\Address;
 use Shopware\PayPalSDK\Struct\V1\Payment\Transaction\ItemList\ShippingAddress;
 
-#[OA\Schema(schema: 'paypal_v1_payment_payer_payer_info')]
+#[OA\Schema(
+    schema: 'paypal_v1_payment_payer_payer_info',
+    required: ['email', 'firstName', 'lastName', 'shippingAddress', 'phone', 'countryCode']
+)]
 class PayerInfo extends ExecutePayerInfo
 {
     #[OA\Property(type: 'string')]
@@ -23,7 +26,7 @@ class PayerInfo extends ExecutePayerInfo
     #[OA\Property(type: 'string')]
     protected string $lastName;
 
-    #[OA\Property(ref: Address::class, nullable: true)]
+    #[OA\Property(ref: Address::class)]
     protected ?Address $billingAddress = null;
 
     #[OA\Property(ref: ShippingAddress::class)]
