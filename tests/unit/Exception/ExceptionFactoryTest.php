@@ -52,7 +52,7 @@ class ExceptionFactoryTest extends TestCase
     /**
      * Bodies PayPal sent in the sandbox.
      */
-    #[DataProvider('provideAuthenticationFailures')]
+    #[DataProvider('provideAuthenticationFailureIsOAuthApiException')]
     public function testAuthenticationFailureIsOAuthApiException(string $body, string $code, string $reason): void
     {
         $response = $this->factory->createResponse(401)
@@ -67,7 +67,7 @@ class ExceptionFactoryTest extends TestCase
         static::assertSame('f1234567890ab', $exception->debugId);
     }
 
-    public static function provideAuthenticationFailures(): \Generator
+    public static function provideAuthenticationFailureIsOAuthApiException(): \Generator
     {
         yield 'wrong client secret' => ['{"error":"invalid_client","error_description":"Client Authentication failed"}', ApiException::CODE_INVALID_CLIENT, 'Client Authentication failed'];
         yield 'revoked or expired access token' => ['{"error":"invalid_token","error_description":"Access Token not found in cache"}', ApiException::CODE_INVALID_TOKEN, 'Access Token not found in cache'];
@@ -112,7 +112,7 @@ class ExceptionFactoryTest extends TestCase
         static::assertCount(1, $exception->getLinks());
     }
 
-    #[DataProvider('provideOtherErrors')]
+    #[DataProvider('provideOtherErrorIsApiException')]
     public function testOtherErrorIsApiException(int $status, string $body, string $code): void
     {
         $response = $this->factory->createResponse($status)->withBody($this->factory->createStream($body));
@@ -123,7 +123,7 @@ class ExceptionFactoryTest extends TestCase
         static::assertSame($code, $exception->getErrorCode());
     }
 
-    public static function provideOtherErrors(): \Generator
+    public static function provideOtherErrorIsApiException(): \Generator
     {
         yield 'malformed client token domain' => [401, '{"error":"invalid_domain","error_description":"Domain format not valid"}', ApiException::CODE_INVALID_DOMAIN];
         yield 'unsupported grant type' => [400, '{"error":"unsupported_grant_type","error_description":"unsupported grant_type"}', ApiException::CODE_UNSUPPORTED_GRANT_TYPE];
@@ -135,7 +135,7 @@ class ExceptionFactoryTest extends TestCase
         ];
     }
 
-    #[DataProvider('provideUnstructured401Bodies')]
+    #[DataProvider('provideUnstructured401IsOAuthApiException')]
     public function testUnstructured401IsOAuthApiException(string $body, string $reason): void
     {
         $response = $this->factory->createResponse(401)->withBody($this->factory->createStream($body));
@@ -147,7 +147,7 @@ class ExceptionFactoryTest extends TestCase
         static::assertSame($reason, $exception->getReason());
     }
 
-    public static function provideUnstructured401Bodies(): \Generator
+    public static function provideUnstructured401IsOAuthApiException(): \Generator
     {
         yield 'empty' => ['', 'Unauthorized'];
         yield 'plain text' => ['Gateway authentication rejected', 'Gateway authentication rejected'];
