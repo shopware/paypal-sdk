@@ -28,31 +28,39 @@ class StructMethodRuleTest extends RuleTestCase
         $this->analyse([__DIR__ . '/../../../fixture/Struct/PHPStanRuleStruct.php'], [
             [
                 'Method setSetterNotVoid should return void',
-                113,
+                123,
             ],
             [
-                'Method getWrongGetSetTypes should return Shopware\PayPalSDK\Struct\Struct but returns stdClass',
-                120,
+                'Method getWrongGetSetTypes should return Shopware\\PayPalSDK\\Struct\\Struct but returns stdClass',
+                130,
             ],
             [
-                'Method setWrongGetSetTypes should have first param accept Shopware\PayPalSDK\Struct\Struct but accepts stdClass',
-                125,
+                'Method setWrongGetSetTypes should have first param accept Shopware\\PayPalSDK\\Struct\\Struct but accepts stdClass',
+                135,
             ],
             [
                 'Method getWrongGetSetSignature should be public',
-                129,
+                139,
             ],
             [
-                'Method getWrongGetSetSignature should return Shopware\PayPalSDK\Struct\Struct but returns void',
-                129,
+                'Method getWrongGetSetSignature should return Shopware\\PayPalSDK\\Struct\\Struct but returns void',
+                139,
             ],
             [
                 'Method getWrongGetSetSignature should have no parameters',
-                129,
+                139,
             ],
             [
                 'Method setWrongGetSetSignature should have a setter with one parameter',
-                133,
+                143,
+            ],
+            [
+                'Method getNullableCollectionGetter should not return null for a list',
+                157,
+            ],
+            [
+                'Method getNullableArrayGetter should not return null for a list',
+                170,
             ],
         ]);
     }

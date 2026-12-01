@@ -88,7 +88,8 @@ abstract class Struct implements \JsonSerializable
         $data = [];
 
         foreach (\get_object_vars($this) as $property => $value) {
-            if ($value === null) {
+            // collection getters create empty collections on read, which must not change the output
+            if ($value === null || ($value instanceof Collection && $value->count() === 0)) {
                 continue;
             }
 
@@ -106,6 +107,13 @@ abstract class Struct implements \JsonSerializable
 
     public function unset(string $propertyName): void
     {
+        // an uninitialized property makes its getter throw, so nullable ones are reset to null
+        if (\property_exists($this, $propertyName) && (new \ReflectionProperty($this, $propertyName))->getType()?->allowsNull()) {
+            $this->{$propertyName} = null;
+
+            return;
+        }
+
         unset($this->{$propertyName});
     }
 
