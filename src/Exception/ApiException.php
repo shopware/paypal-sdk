@@ -8,6 +8,8 @@
 namespace Shopware\PayPalSDK\Exception;
 
 use Psr\Http\Message\ResponseInterface;
+use Shopware\PayPalSDK\Struct\Error\DetailCollection;
+use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
 /**
  * Exception used for any PayPal API related error.
@@ -20,18 +22,24 @@ class ApiException extends \Exception implements \JsonSerializable
     public const string CODE_SERVICE_UNAVAILABLE = 'SERVICE_UNAVAILABLE';
     public const string CODE_INTERNAL_SERVER_ERROR = 'INTERNAL_SERVER_ERROR';
 
-    // https://developer.paypal.com/api/rest/responses/#link-authorizationerrors
-    public const string CODE_INVALID_AUTHZ_CODE = 'INVALID_AUTHZ_CODE';
-    public const string CODE_INVALID_CLIENT = 'INVALID_CLIENT';
-    public const string CODE_INVALID_REDIRECT_URI = 'INVALID_REDIRECT_URI';
-    public const string CODE_INVALID_RESPONSE_TYPE = 'INVALID_RESPONSE_TYPE';
-    public const string CODE_INVALID_TOKEN = 'INVALID_TOKEN';
-    public const string CODE_INVALID_USER = 'INVALID_USER';
+    // OAuth codes, which https://developer.paypal.com/api/rest/responses/#link-authorizationerrors prints in uppercase, but PayPal sends in lowercase
+    public const string CODE_INVALID_AUTHZ_CODE = 'invalid_authz_code';
+    public const string CODE_INVALID_CLIENT = 'invalid_client';
+    public const string CODE_INVALID_DOMAIN = 'invalid_domain';
+    public const string CODE_INVALID_REDIRECT_URI = 'invalid_redirect_uri';
+    public const string CODE_INVALID_REFRESH_TOKEN = 'invalid_refresh_token';
+    public const string CODE_INVALID_RESPONSE_TYPE = 'invalid_response_type';
+    public const string CODE_INVALID_SUBJECT = 'invalid_subject';
+    public const string CODE_INVALID_TOKEN = 'invalid_token';
+    public const string CODE_INVALID_USER = 'invalid_user';
+    public const string CODE_REMEMBER_ME_EXPIRED = 'remember_me_expired';
+    public const string CODE_UNAUTHORIZED_CLIENT = 'unauthorized_client';
+    public const string CODE_UNSUPPORTED_GRANT_TYPE = 'unsupported_grant_type';
+
+    // REST names and issues of rejected requests
+    public const string CODE_AUTHENTICATION_FAILURE = 'AUTHENTICATION_FAILURE';
     public const string CODE_NOT_AUTHORIZED = 'NOT_AUTHORIZED';
-    public const string CODE_REMEMBER_ME_EXPIRED = 'REMEMBER_ME_EXPIRED';
     public const string CODE_RISK_DECLINE = 'RISK_DECLINE';
-    public const string CODE_UNAUTHORIZED_CLIENT = 'UNAUTHORIZED_CLIENT';
-    public const string CODE_UNSUPPORTED_GRANT_TYPE = 'UNSUPPORTED_GRANT_TYPE';
 
     // https://developer.paypal.com/api/rest/responses/#link-failedrequests
     public const string CODE_INVALID_PARAMETER_VALUE = 'INVALID_PARAMETER_VALUE';
@@ -164,19 +172,30 @@ class ApiException extends \Exception implements \JsonSerializable
     public const string CODE_PNREF_EXPIRED = 'PNREF_EXPIRED';
     public const string CODE_PAYPAL_TRANSACTION_ID_EXPIRED = 'PAYPAL_TRANSACTION_ID_EXPIRED';
 
+    protected readonly LinkCollection $links;
+
     /**
-     * @param string $errorCode error code or name given.
-     * @param string $reason reason or message given.
-     * @param ResponseInterface $response original response that come back.
+     * Typically the fields that have an error.
      */
+    protected readonly DetailCollection $details;
+
     public function __construct(
         protected readonly string $errorCode,
         protected readonly string $reason,
         protected readonly ResponseInterface $response,
+        public readonly ?string $debugId = null,
+        ?LinkCollection $links = null,
+        ?DetailCollection $details = null,
     ) {
-        parent::__construct(
-            \sprintf('The error "%s" occurred with the following message: %s.', $errorCode, \rtrim($reason, '.'))
-        );
+        $this->links = $links ?? new LinkCollection();
+        $this->details = $details ?? new DetailCollection();
+
+        $message = \sprintf('The error "%s" occurred with the following message: %s.', $errorCode, \rtrim($reason, '.'));
+        if ($detailMessage = (string) $this->details) {
+            $message .= self::MESSAGE_DELIMITER . $detailMessage;
+        }
+
+        parent::__construct($message);
     }
 
     public function getErrorCode(): string
@@ -199,22 +218,29 @@ class ApiException extends \Exception implements \JsonSerializable
         return (string) $this->response->getBody();
     }
 
-    /**
-     * Read from the `PayPal-Debug-Id` header, the only place an OAuth error names it.
-     */
+    public function getDetails(): DetailCollection
+    {
+        return $this->details;
+    }
+
+    public function getLinks(): LinkCollection
+    {
+        return $this->links;
+    }
+
     public function getDebugId(): ?string
     {
-        return $this->response->getHeaderLine('PayPal-Debug-Id') ?: null;
+        return $this->debugId;
     }
 
     /**
-     * Is error code or issue one of the given codes/issues?
+     * Is the error code or one of the issues one of the given codes?
      *
      * @param self::CODE_*|string $codes
      */
     public function is(string ...$codes): bool
     {
-        return \in_array($this->errorCode, $codes, true);
+        return \in_array($this->errorCode, $codes, true) || \array_intersect($this->details->getIssues(), $codes) !== [];
     }
 
     /**
@@ -227,7 +253,10 @@ class ApiException extends \Exception implements \JsonSerializable
             'code' => $this->errorCode,
             'title' => $this->reason,
             'detail' => $this->getMessage(),
-            'meta' => [],
+            'meta' => [
+                'details' => $this->details->jsonSerialize(),
+                'links' => $this->links->jsonSerialize(),
+            ],
         ];
     }
 }

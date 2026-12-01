@@ -28,13 +28,11 @@ class RetryAfterApiExceptionTest extends TestCase
             ApiException::CODE_RATE_LIMIT_REACHED,
             'Rate limit reached',
             $response,
-            'debug-id',
             retryAfter: '120',
         );
 
         static::assertSame(ApiException::CODE_RATE_LIMIT_REACHED, $exception->getErrorCode());
         static::assertSame(429, $exception->getStatusCode());
-        static::assertSame('debug-id', $exception->debugId);
         static::assertNotNull($exception->getRetryAt());
         static::assertNotNull($exception->getRetryDelay());
         static::assertGreaterThanOrEqual(110000, $exception->getRetryDelay());
@@ -49,7 +47,6 @@ class RetryAfterApiExceptionTest extends TestCase
             ApiException::CODE_RATE_LIMIT_REACHED,
             'Rate limit reached',
             new Response(429),
-            'debug-id',
             retryAfter: $retryAt->setTimezone(new \DateTimeZone('GMT'))->format('D, d M Y H:i:s \G\M\T'),
         );
 
@@ -67,7 +64,6 @@ class RetryAfterApiExceptionTest extends TestCase
             ApiException::CODE_RATE_LIMIT_REACHED,
             'Rate limit reached',
             new Response(429),
-            'debug-id',
             retryAfter: $retryAfter,
         );
 

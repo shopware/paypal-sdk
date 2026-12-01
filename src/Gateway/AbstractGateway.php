@@ -87,7 +87,7 @@ abstract class AbstractGateway implements GatewayInterface
 
             return $this->requestService->handleResponse($response);
         } catch (ApiException $e) {
-            if (!$rejection && $token->isCached() && $e->is('invalid_token', ApiException::CODE_INVALID_TOKEN)) {
+            if (!$rejection && $token->isCached() && $e->is(ApiException::CODE_INVALID_TOKEN)) {
                 return $this->requestAuthenticated($method, $path, $body, $context, $e);
             }
 

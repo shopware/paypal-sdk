@@ -12,7 +12,11 @@
 - `PaymentGateway::voidAuthorization()` returns `?Authorization`, which is `null` for an empty response.
 - `Webhook\Event::identifyResourceType()` is private. Override `identifyResource()` instead.
 - `Token` and `ClientToken` expiration dates are `DateTimeImmutable`. Pass the result of `modify()` to `setExpireDateTime()`.
-- A REST error with HTTP 401 is an `ErrorApiException` with its details. An unstructured 401 response is an `ApiException`.
+- `ErrorApiException` is removed. Every `ApiException` has `getDetails()` and `getLinks()`, empty without a REST error body, and `is()` checks the issues too. Replace `$e instanceof ErrorApiException ? $e->getDetails() : …` with `$e->getDetails()`.
+- `ApiException::$debugId` holds the `PayPal-Debug-Id` header, also for OAuth errors, and is `null` without it. `ApiException` takes the arguments of the former `ErrorApiException`: `new ApiException($code, $reason, $response, $debugId, $links, $details)`.
+- `OAuthApiException` means PayPal rejected the credentials, the access token or the auth assertion: every HTTP 401 except `invalid_domain`, whatever the body. Other OAuth errors, like `unsupported_grant_type`, are a plain `ApiException`.
+- Every HTTP 429 is a `RetryAfterApiException`, also without an error body.
+- The OAuth error code constants hold the lowercase codes PayPal sends, e.g. `ApiException::CODE_INVALID_CLIENT` is `invalid_client`, no longer `INVALID_CLIENT`.
 - `$collection[] = $element` adds and validates the element.
 - `Struct::from(Order::class, $data)` is `Order::from($data)`, and `Collection::createFromAssociative()` is `Collection::from()`.
 - `Struct::jsonSerialize()` omits `null` properties and empty collections, and lists inherited properties first. Structs no longer filter their output with `array_filter()`, so `false`, `0` and `''` are serialized.

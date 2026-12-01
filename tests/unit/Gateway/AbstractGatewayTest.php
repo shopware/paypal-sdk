@@ -208,7 +208,7 @@ class AbstractGatewayTest extends TestCase
             $this->gateway->testPost(null, Order::class, $context);
             static::fail('Expected an ' . ApiException::class . ' to be thrown.');
         } catch (ApiException $e) {
-            static::assertTrue($e->is('invalid_token', ApiException::CODE_INVALID_TOKEN));
+            static::assertTrue($e->is(ApiException::CODE_INVALID_TOKEN));
         }
 
         static::assertCount(2, $this->client->getAll(), 'A fresh token must not be refreshed again.');
@@ -251,7 +251,7 @@ class AbstractGatewayTest extends TestCase
             $this->gateway->testPost(null, Order::class, $context);
             static::fail('Expected an ' . ApiException::class . ' to be thrown.');
         } catch (ApiException $e) {
-            static::assertTrue($e->is('invalid_token', ApiException::CODE_INVALID_TOKEN));
+            static::assertTrue($e->is(ApiException::CODE_INVALID_TOKEN));
         }
 
         static::assertCount(3, $this->client->getAll(), 'The retry must not be retried itself.');
