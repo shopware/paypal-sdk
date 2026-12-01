@@ -98,11 +98,6 @@ class PaymentSource extends Struct
     #[OA\Property(property: 'bank', ref: Bank::class)]
     protected ?Bank $bank = null;
 
-    protected static function jsonKeys(): array
-    {
-        return ['p24' => 'p24'];
-    }
-
     public function getAfterpay(): ?Afterpay
     {
         return $this->afterpay;

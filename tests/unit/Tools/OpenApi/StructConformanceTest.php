@@ -49,7 +49,7 @@ class StructConformanceTest extends TestCase
             'enum Thing::$kind -D',
             'enum Thing::$kind +C',
             // `jsonSerialize()` writes `line_1`
-            'field Thing::$line1',
+            'field Thing::$street1',
             // `assign()` maps `postcode` to `$postcode`
             'field Thing::$postCode',
             'spec-only Thing::$postcode',

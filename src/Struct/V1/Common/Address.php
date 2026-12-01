@@ -35,11 +35,6 @@ class Address extends Struct
     #[OA\Property(property: 'phone', type: 'string')]
     protected ?string $phone = null;
 
-    protected static function jsonKeys(): array
-    {
-        return ['line1' => 'line1', 'line2' => 'line2'];
-    }
-
     public function getLine1(): string
     {
         return $this->line1;

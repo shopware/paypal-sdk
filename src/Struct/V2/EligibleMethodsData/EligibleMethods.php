@@ -64,11 +64,6 @@ class EligibleMethods extends Struct
     #[OA\Property(property: 'klarna', ref: Klarna::class)]
     protected ?Klarna $klarna = null;
 
-    protected static function jsonKeys(): array
-    {
-        return ['p24' => 'p24'];
-    }
-
     public function getPayPal(): ?Paypal
     {
         return $this->paypal;

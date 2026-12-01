@@ -86,7 +86,6 @@ abstract class Struct implements \JsonSerializable
     public function jsonSerialize(): array
     {
         $data = [];
-        $jsonKeys = static::jsonKeys();
 
         foreach (\get_object_vars($this) as $property => $value) {
             // collection getters create empty collections on read, which must not change the output
@@ -103,7 +102,7 @@ abstract class Struct implements \JsonSerializable
                 $value = $value->jsonSerialize();
             }
 
-            $data[$jsonKeys[$property] ?? (self::$jsonKeys[$property] ??= CaseConverter::normalize($property))] = $value;
+            $data[self::$jsonKeys[$property] ??= CaseConverter::normalize($property)] = $value;
         }
 
         return $data;
@@ -136,17 +135,6 @@ abstract class Struct implements \JsonSerializable
     public function getVars(): array
     {
         return \get_object_vars($this);
-    }
-
-    /**
-     * Keys PayPal names other than the snake_case of the property, e.g. `p24` instead of `p_2_4`.
-     * {@see self::assign()} finds the property only if the key denormalizes to its name.
-     *
-     * @return array<string, string>
-     */
-    protected static function jsonKeys(): array
-    {
-        return [];
     }
 
     /**
@@ -195,7 +183,7 @@ abstract class Struct implements \JsonSerializable
         $setter = 'set' . \ucfirst($name);
 
         $metadata = [$name, \method_exists($class, $setter) ? $setter : null, $target, $acceptsArray];
-        if ($key === $name || $key === ($class::jsonKeys()[$name] ?? CaseConverter::normalize($name))) {
+        if ($key === $name || $key === CaseConverter::normalize($name)) {
             self::$assignMetadata[$class][$key] = $metadata;
         }
 
