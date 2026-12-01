@@ -12,9 +12,9 @@ use Shopware\PayPalSDK\Struct\Error\DetailCollection;
 use Shopware\PayPalSDK\Struct\V1\Common\LinkCollection;
 
 /**
- * Exception used for recoverable API errors that provide a retry delay.
+ * PayPal rate limits the requests (HTTP 429), the `Retry-After` header tells when to retry.
  */
-class RetryAfterApiException extends ErrorApiException
+class RetryAfterApiException extends ApiException
 {
     private readonly ?\DateTimeImmutable $retryAt;
 
@@ -22,7 +22,7 @@ class RetryAfterApiException extends ErrorApiException
         string $errorCode,
         string $reason,
         ResponseInterface $response,
-        string $debugId,
+        ?string $debugId = null,
         ?LinkCollection $links = null,
         ?DetailCollection $details = null,
         ?string $retryAfter = null,

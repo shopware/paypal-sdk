@@ -8,7 +8,6 @@
 namespace Shopware\PayPalSDK\Util;
 
 use Shopware\PayPalSDK\Exception\ApiException;
-use Shopware\PayPalSDK\Exception\ErrorApiException;
 
 /**
  * Tells who has to act on a PayPal error, `null` means none of the categories applies, e.g. a technical error.
@@ -138,9 +137,7 @@ final class IssueClassifier
 
     public static function classify(ApiException $e): ?IssueCategory
     {
-        $issues = $e instanceof ErrorApiException ? $e->getDetails()->getIssues() : [];
-
-        return self::classifyCodes($e->getErrorCode(), ...$issues);
+        return self::classifyCodes($e->getErrorCode(), ...$e->getDetails()->getIssues());
     }
 
     /**

@@ -12,7 +12,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Exception\ApiException;
-use Shopware\PayPalSDK\Exception\ErrorApiException;
 use Shopware\PayPalSDK\Exception\ExceptionFactory;
 use Shopware\PayPalSDK\Exception\OAuthApiException;
 use Shopware\PayPalSDK\Exception\RetryAfterApiException;
@@ -46,108 +45,120 @@ class ExceptionFactoryTest extends TestCase
 
         $exception = ExceptionFactory::createFromResponse($response);
 
-        static::assertInstanceOf(ErrorApiException::class, $exception);
+        static::assertSame(ApiException::class, $exception::class);
         static::assertSame('The error "DUPLICATE_INVOICE_ID" occurred with the following message: Duplicate invoice ID.', $exception->getMessage());
+        static::assertSame('1234567890', $exception->debugId, 'Without the header, the debug ID comes from the body.');
     }
 
-    public function testCreateFromResponse401(): void
+    /**
+     * Bodies PayPal sent in the sandbox.
+     */
+    #[DataProvider('provideAuthenticationFailureIsOAuthApiException')]
+    public function testAuthenticationFailureIsOAuthApiException(string $body, string $code, string $reason): void
     {
-        $error = new Error();
-        $error->setError(ApiException::CODE_INVALID_CLIENT);
-        $error->setErrorDescription('Client authentication failed');
-
-        $response = $this->factory
-            ->createResponse()
-            ->withBody($this->factory->createStream(\json_encode($error, \JSON_THROW_ON_ERROR)))
-            ->withStatus(401);
+        $response = $this->factory->createResponse(401)
+            ->withHeader('PayPal-Debug-Id', 'f1234567890ab')
+            ->withBody($this->factory->createStream($body));
 
         $exception = ExceptionFactory::createFromResponse($response);
 
         static::assertInstanceOf(OAuthApiException::class, $exception);
-        static::assertSame('The error "INVALID_CLIENT" occurred with the following message: Client authentication failed.', $exception->getMessage());
+        static::assertSame($code, $exception->getErrorCode());
+        static::assertSame($reason, $exception->getReason());
+        static::assertSame('f1234567890ab', $exception->debugId);
     }
 
-    public function testCreateFromResponseOAuthError(): void
+    public static function provideAuthenticationFailureIsOAuthApiException(): \Generator
     {
-        $error = new Error();
-        $error->setError(ApiException::CODE_INVALID_CLIENT);
-        $error->setErrorDescription('Client authentication failed');
+        yield 'wrong client secret' => ['{"error":"invalid_client","error_description":"Client Authentication failed"}', ApiException::CODE_INVALID_CLIENT, 'Client Authentication failed'];
+        yield 'revoked or expired access token' => ['{"error":"invalid_token","error_description":"Access Token not found in cache"}', ApiException::CODE_INVALID_TOKEN, 'Access Token not found in cache'];
+        yield 'malformed access token' => ['{"error":"invalid_token","error_description":"Token signature verification failed"}', ApiException::CODE_INVALID_TOKEN, 'Token signature verification failed'];
+        yield 'unknown auth assertion subject' => ['{"error":"invalid_subject","error_description":"Subject Authentication failed"}', ApiException::CODE_INVALID_SUBJECT, 'Subject Authentication failed'];
+        yield 'unknown authorization code' => ['{"error":"invalid_authz_code","error_description":"Authorization code not found in cache"}', ApiException::CODE_INVALID_AUTHZ_CODE, 'Authorization code not found in cache'];
+        yield 'invalid refresh token' => ['{"error":"invalid_refresh_token","error_description":"Refresh token is invalid"}', ApiException::CODE_INVALID_REFRESH_TOKEN, 'Refresh token is invalid'];
+        yield 'mismatching redirect URI' => ['{"error":"invalid_redirect_uri","error_description":"Redirect uri does not match"}', ApiException::CODE_INVALID_REDIRECT_URI, 'Redirect uri does not match'];
+        yield 'OAuth error without description' => ['{"error":"invalid_token"}', ApiException::CODE_INVALID_TOKEN, 'Unauthorized'];
+        yield 'missing authorization header' => [
+            '{"name":"AUTHENTICATION_FAILURE","message":"Authentication failed due to invalid authentication credentials or a missing Authorization header.","links":[{"href":"https://developer.paypal.com/docs/api/overview/#error","rel":"information_link"}]}',
+            ApiException::CODE_AUTHENTICATION_FAILURE,
+            'Authentication failed due to invalid authentication credentials or a missing Authorization header.',
+        ];
+    }
 
-        $response = $this->factory
-            ->createResponse()
-            ->withBody($this->factory->createStream(\json_encode($error, \JSON_THROW_ON_ERROR)))
-            ->withStatus(400);
+    public function testRestErrorTakesTheDebugIdFromTheHeader(): void
+    {
+        $response = $this->factory->createResponse(404)
+            ->withHeader('PayPal-Debug-Id', 'f202559f6bf99')
+            ->withBody($this->factory->createStream('{"name":"RESOURCE_NOT_FOUND","message":"The specified resource does not exist.","debug_id":"f202559f6bf99","details":[{"issue":"INVALID_RESOURCE_ID"}]}'));
+
+        $exception = ExceptionFactory::createFromResponse($response);
+
+        static::assertSame('f202559f6bf99', $exception->debugId);
+        static::assertTrue($exception->is(ApiException::CODE_INVALID_RESOURCE_ID));
+    }
+
+    public function testRestAuthenticationFailureKeepsLinksAndDetails(): void
+    {
+        $response = $this->factory->createResponse(401)->withBody($this->factory->createStream(\json_encode([
+            'name' => ApiException::CODE_AUTHENTICATION_FAILURE,
+            'message' => 'Authentication failed due to invalid authentication credentials or a missing Authorization header.',
+            'details' => [['issue' => 'MISSING_AUTHORIZATION_HEADER']],
+            'links' => [['href' => 'https://developer.paypal.com/docs/api/overview/#error', 'rel' => 'information_link']],
+        ], \JSON_THROW_ON_ERROR)));
 
         $exception = ExceptionFactory::createFromResponse($response);
 
         static::assertInstanceOf(OAuthApiException::class, $exception);
-        static::assertSame('The error "INVALID_CLIENT" occurred with the following message: Client authentication failed.', $exception->getMessage());
+        static::assertTrue($exception->is('MISSING_AUTHORIZATION_HEADER'));
+        static::assertCount(1, $exception->getLinks());
     }
 
-    public function testCreateFromResponse401WithoutBody(): void
+    #[DataProvider('provideOtherErrorIsApiException')]
+    public function testOtherErrorIsApiException(int $status, string $body, string $code): void
     {
-        $response = $this->factory
-            ->createResponse()
-            ->withStatus(401);
+        $response = $this->factory->createResponse($status)->withBody($this->factory->createStream($body));
 
         $exception = ExceptionFactory::createFromResponse($response);
 
         static::assertSame(ApiException::class, $exception::class);
-        static::assertSame(ApiException::CODE_UNKNOWN, $exception->getErrorCode());
-        static::assertSame('Unauthorized', $exception->getReason());
+        static::assertSame($code, $exception->getErrorCode());
     }
 
-    #[DataProvider('provideNonOAuth401PreservesResponseBody')]
-    public function testNonOAuth401PreservesResponseBody(string $body): void
+    public static function provideOtherErrorIsApiException(): \Generator
+    {
+        yield 'malformed client token domain' => [401, '{"error":"invalid_domain","error_description":"Domain format not valid"}', ApiException::CODE_INVALID_DOMAIN];
+        yield 'unsupported grant type' => [400, '{"error":"unsupported_grant_type","error_description":"unsupported grant_type"}', ApiException::CODE_UNSUPPORTED_GRANT_TYPE];
+        yield 'unknown response type' => [400, '{"error":"invalid_response_type","error_description":"Invalid response type for the request: [unknown, token]"}', ApiException::CODE_INVALID_RESPONSE_TYPE];
+        yield 'missing permission' => [
+            403,
+            '{"name":"NOT_AUTHORIZED","debug_id":"f95522028ac18","message":"Authorization failed due to insufficient permissions.","details":[{"issue":"NOT_AUTHORIZED","description":"Authorization failed due to insufficient permissions."}]}',
+            ApiException::CODE_NOT_AUTHORIZED,
+        ];
+    }
+
+    #[DataProvider('provideUnstructured401IsOAuthApiException')]
+    public function testUnstructured401IsOAuthApiException(string $body, string $reason): void
     {
         $response = $this->factory->createResponse(401)->withBody($this->factory->createStream($body));
 
         $exception = ExceptionFactory::createFromResponse($response);
 
-        static::assertSame(ApiException::class, $exception::class);
-        static::assertSame(ApiException::CODE_UNKNOWN, $exception->getErrorCode());
-        static::assertSame($body, $exception->getReason());
-        static::assertSame(401, $exception->getStatusCode());
-    }
-
-    public static function provideNonOAuth401PreservesResponseBody(): \Generator
-    {
-        yield 'plain text' => ['Gateway authentication rejected'];
-        yield 'JSON scalar' => ['"Access denied"'];
-        yield 'missing error code' => ['{"error_description":"Access denied"}'];
-        yield 'empty error code' => ['{"error":""}'];
-        yield 'nested error' => ['{"error":{"message":"Access denied"}}'];
-        yield 'numeric error code' => ['{"error":401}'];
-        yield 'invalid description' => ['{"error":"invalid_client","error_description":[]}'];
-        yield 'invalid URI' => ['{"error":"invalid_client","error_uri":123}'];
-    }
-
-    public function testRestErrorWith401PreservesDetails(): void
-    {
-        $response = $this->factory->createResponse(401)->withBody($this->factory->createStream(\json_encode([
-            'name' => 'NOT_AUTHORIZED',
-            'message' => 'Permission denied',
-            'debug_id' => 'debug-123',
-            'details' => [['issue' => 'PERMISSION_DENIED', 'description' => 'Missing permission']],
-        ], \JSON_THROW_ON_ERROR)));
-
-        $exception = ExceptionFactory::createFromResponse($response);
-
-        static::assertInstanceOf(ErrorApiException::class, $exception);
-        static::assertSame('NOT_AUTHORIZED', $exception->getErrorCode());
-        static::assertSame('Permission denied', $exception->getReason());
-        static::assertSame('debug-123', $exception->debugId);
-        static::assertTrue($exception->is('PERMISSION_DENIED'));
-    }
-
-    public function testOAuthErrorWithoutDescriptionPreservesErrorCode(): void
-    {
-        $response = $this->factory->createResponse(401)->withBody($this->factory->createStream('{"error":"invalid_token"}'));
-
-        $exception = ExceptionFactory::createFromResponse($response);
-
         static::assertInstanceOf(OAuthApiException::class, $exception);
-        static::assertSame('invalid_token', $exception->getErrorCode());
+        static::assertSame(ApiException::CODE_UNKNOWN, $exception->getErrorCode());
+        static::assertSame($reason, $exception->getReason());
+    }
+
+    public static function provideUnstructured401IsOAuthApiException(): \Generator
+    {
+        yield 'empty' => ['', 'Unauthorized'];
+        yield 'plain text' => ['Gateway authentication rejected', 'Gateway authentication rejected'];
+        yield 'JSON scalar' => ['"Access denied"', '"Access denied"'];
+        yield 'missing error code' => ['{"error_description":"Access denied"}', '{"error_description":"Access denied"}'];
+        yield 'empty error code' => ['{"error":""}', '{"error":""}'];
+        yield 'nested error' => ['{"error":{"message":"Access denied"}}', '{"error":{"message":"Access denied"}}'];
+        yield 'numeric error code' => ['{"error":401}', '{"error":401}'];
+        yield 'invalid description' => ['{"error":"invalid_client","error_description":[]}', '{"error":"invalid_client","error_description":[]}'];
+        yield 'invalid URI' => ['{"error":"invalid_client","error_uri":123}', '{"error":"invalid_client","error_uri":123}'];
     }
 
     public function testCreateFromResponseWithoutBody(): void
@@ -198,7 +209,7 @@ class ExceptionFactoryTest extends TestCase
         static::assertLessThanOrEqual(120000, $exception->getRetryDelay());
     }
 
-    public function testCreateFromResponseWithRetryAfterWithoutErrorBody(): void
+    public function testCreateFromResponse429WithoutBodyKeepsRetryAfter(): void
     {
         $response = $this->factory
             ->createResponse()
@@ -207,10 +218,9 @@ class ExceptionFactoryTest extends TestCase
 
         $exception = ExceptionFactory::createFromResponse($response);
 
-        static::assertNotInstanceOf(RetryAfterApiException::class, $exception);
-        static::assertSame(ApiException::class, $exception::class);
+        static::assertInstanceOf(RetryAfterApiException::class, $exception);
         static::assertSame(ApiException::CODE_UNKNOWN, $exception->getErrorCode());
-        static::assertSame(429, $exception->getStatusCode());
+        static::assertGreaterThanOrEqual(110000, $exception->getRetryDelay());
     }
 
     public function testCreateFromResponseWithRateLimitCodeWithoutTooManyRequestsStatus(): void
@@ -228,7 +238,7 @@ class ExceptionFactoryTest extends TestCase
 
         $exception = ExceptionFactory::createFromResponse($response);
 
-        static::assertSame(ErrorApiException::class, $exception::class);
+        static::assertSame(ApiException::class, $exception::class);
         static::assertSame(ApiException::CODE_RATE_LIMIT_REACHED, $exception->getErrorCode());
     }
 

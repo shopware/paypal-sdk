@@ -8,7 +8,8 @@
 namespace Shopware\PayPalSDK\Exception;
 
 /**
- * Exception used for authentication errors.
+ * PayPal rejected the credentials, the access token or the auth assertion (HTTP 401), with an OAuth or a REST error.
+ * An OAuth error has no details or links.
  */
 class OAuthApiException extends ApiException
 {

@@ -87,7 +87,8 @@ abstract class AbstractGateway implements GatewayInterface
 
             return $this->requestService->handleResponse($response);
         } catch (ApiException $e) {
-            if (!$rejection && $token->isCached() && $e->is('invalid_token', ApiException::CODE_INVALID_TOKEN)) {
+            // PayPal sends `invalid_token`, but its docs print `INVALID_TOKEN`
+            if (!$rejection && $token->isCached() && $e->is(ApiException::CODE_INVALID_TOKEN, 'INVALID_TOKEN')) {
                 return $this->requestAuthenticated($method, $path, $body, $context, $e);
             }
 

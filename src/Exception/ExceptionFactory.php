@@ -12,70 +12,60 @@ use Shopware\PayPalSDK\Struct\Error\Error;
 
 class ExceptionFactory
 {
-    protected static function createOAuthFromResponse(ResponseInterface $response): OAuthApiException
-    {
-        $content = \json_decode((string) $response->getBody(), true) ?: [];
-        $error = (new Error())->assign(\is_array($content) ? \array_intersect_key($content, [
-            'error' => true,
-            'error_description' => true,
-        ]) : []);
-
-        return new OAuthApiException(
-            $error->getError() ?? OAuthApiException::CODE_INVALID_CLIENT,
-            $error->getErrorDescription() ?? $response->getReasonPhrase(),
-            $response,
-        );
-    }
-
     public static function createFromResponse(ResponseInterface $response): ApiException
     {
         $content = \json_decode((string) $response->getBody(), true) ?: [];
-        $content = \is_array($content) ? $content : [];
+        $error = self::readError(\is_array($content) ? $content : [], $response) ?? self::errorFromStatus($response);
+        // an OAuth error has the debug ID only in the header
+        $debugId = $response->getHeaderLine('PayPal-Debug-Id') ?: $error->getDebugId();
+        $arguments = [
+            'errorCode' => $error->getName() ?? '',
+            'reason' => $error->getMessage() ?? '',
+            'response' => $response,
+            'debugId' => $debugId,
+            'links' => $error->getLinks(),
+            'details' => $error->getDetails(),
+        ];
 
+        return match ($response->getStatusCode()) {
+            // PayPal answers a malformed client token domain with 401 `invalid_domain`, although the credentials are fine
+            401 => $error->getName() === ApiException::CODE_INVALID_DOMAIN ? new ApiException(...$arguments) : new OAuthApiException(...$arguments),
+            429 => new RetryAfterApiException(...$arguments, retryAfter: $response->getHeaderLine('Retry-After') ?: null),
+            default => new ApiException(...$arguments),
+        };
+    }
+
+    /**
+     * Reads a REST error or an OAuth error, whose code becomes the name.
+     *
+     * @param array<mixed> $content
+     */
+    private static function readError(array $content, ResponseInterface $response): ?Error
+    {
         if (self::isOAuthError($content)) {
-            return self::createOAuthFromResponse($response);
+            return (new Error())->assign([
+                'name' => $content['error'],
+                'message' => $content['error_description'] ?? $response->getReasonPhrase(),
+            ]);
         }
 
         // Non-OAuth payloads can use these names with unrelated value types.
         unset($content['error'], $content['error_description']);
         $error = (new Error())->assign($content);
 
-        if ($error->getName() && $error->getMessage()) {
-            if ($response->getStatusCode() === 429) {
-                return new RetryAfterApiException(
-                    $error->getName(),
-                    $error->getMessage(),
-                    $response,
-                    $error->getDebugId() ?? '',
-                    $error->getLinks(),
-                    $error->getDetails(),
-                    $response->getHeaderLine('Retry-After') ?: null,
-                );
-            }
+        return $error->getName() && $error->getMessage() ? $error : null;
+    }
 
-            return new ErrorApiException(
-                $error->getName(),
-                $error->getMessage(),
-                $response,
-                $error->getDebugId() ?? '',
-                $error->getLinks(),
-                $error->getDetails(),
-            );
-        }
-
-        if ($response->getStatusCode() === 501) {
-            $code = ApiException::CODE_INTERNAL_SERVER_ERROR;
-            $reason = 'An internal server error at PayPal has occurred.';
-        } elseif ($response->getStatusCode() === 503) {
-            $code = ApiException::CODE_SERVICE_UNAVAILABLE;
-            $reason = 'PayPal is unavailable.';
-        }
-
-        return new ApiException(
-            $code ?? ApiException::CODE_UNKNOWN,
-            $reason ?? (string) $response->getBody() ?: $response->getReasonPhrase(),
-            $response,
-        );
+    /**
+     * For a body without an error, e.g. from a proxy.
+     */
+    private static function errorFromStatus(ResponseInterface $response): Error
+    {
+        return (new Error())->assign(match ($response->getStatusCode()) {
+            501 => ['name' => ApiException::CODE_INTERNAL_SERVER_ERROR, 'message' => 'An internal server error at PayPal has occurred.'],
+            503 => ['name' => ApiException::CODE_SERVICE_UNAVAILABLE, 'message' => 'PayPal is unavailable.'],
+            default => ['name' => ApiException::CODE_UNKNOWN, 'message' => (string) $response->getBody() ?: $response->getReasonPhrase()],
+        });
     }
 
     /**
