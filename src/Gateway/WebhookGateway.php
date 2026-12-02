@@ -78,9 +78,6 @@ class WebhookGateway extends AbstractGateway
         );
     }
 
-    /**
-     * Newest events first.
-     */
     public function getWebhookEvents(ApiContextInterface $context, ?\DateTimeInterface $startTime = null, ?\DateTimeInterface $endTime = null, ?int $pageSize = null): WebhookEventList
     {
         return $this->request(
