@@ -13,7 +13,7 @@ use Shopware\PayPalSDK\Struct\Struct;
 /**
  * PayPal requires either the webhook ID or the URL.
  */
-#[OA\Schema(schema: 'paypal_v1_webhook_simulate_event', required: ['event_type'])]
+#[OA\Schema(schema: 'paypal_v1_webhook_simulate_event', required: ['eventType'])]
 class SimulateEvent extends Struct
 {
     #[OA\Property(type: 'string')]
