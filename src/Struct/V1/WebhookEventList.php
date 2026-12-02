@@ -23,8 +23,8 @@ class WebhookEventList extends Struct
     #[OA\Property(type: 'integer')]
     protected int $count = 0;
 
-    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class))]
-    protected LinkCollection $links;
+    #[OA\Property(type: 'array', items: new OA\Items(ref: Link::class), nullable: true)]
+    protected ?LinkCollection $links = null;
 
     public function getEvents(): ?EventCollection
     {
@@ -46,12 +46,12 @@ class WebhookEventList extends Struct
         $this->count = $count;
     }
 
-    public function getLinks(): LinkCollection
+    public function getLinks(): ?LinkCollection
     {
         return $this->links;
     }
 
-    public function setLinks(LinkCollection $links): void
+    public function setLinks(?LinkCollection $links): void
     {
         $this->links = $links;
     }
