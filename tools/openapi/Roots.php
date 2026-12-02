@@ -14,6 +14,8 @@ use Shopware\PayPalSDK\Struct\V1\Reporting\Balances;
 use Shopware\PayPalSDK\Struct\V1\Reporting\Transactions;
 use Shopware\PayPalSDK\Struct\V1\Webhook;
 use Shopware\PayPalSDK\Struct\V1\Webhook\Event;
+use Shopware\PayPalSDK\Struct\V1\Webhook\SimulateEvent;
+use Shopware\PayPalSDK\Struct\V1\WebhookEventList;
 use Shopware\PayPalSDK\Struct\V1\WebhookList;
 use Shopware\PayPalSDK\Struct\V2\ConfirmOrder;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData;
@@ -105,7 +107,9 @@ final class Roots
             new Operation($webhooks, 'GET', '/v1/notifications/webhooks', receives: WebhookList::class),
             new Operation($webhooks, 'GET', '/v1/notifications/webhooks/{id}', receives: Webhook::class),
             new Operation($webhooks, 'PATCH', '/v1/notifications/webhooks/{id}', sends: V1Patch::class, receives: Webhook::class),
+            new Operation($webhooks, 'GET', '/v1/notifications/webhooks-events', receives: WebhookEventList::class),
             new Operation($webhooks, 'GET', '/v1/notifications/webhooks-events/{id}', receives: Event::class),
+            new Operation($webhooks, 'POST', '/v1/notifications/simulate-event', sends: SimulateEvent::class, receives: Event::class),
 
             new Operation('reporting_transactions_v1', 'GET', '/v1/reporting/transactions', receives: Transactions::class),
             new Operation('reporting_transactions_v1', 'GET', '/v1/reporting/balances', receives: Balances::class),
