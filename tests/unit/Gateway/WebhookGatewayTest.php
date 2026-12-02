@@ -149,6 +149,7 @@ class WebhookGatewayTest extends TestCase
         $response = $this->gateways->webhookGateway()->getWebhookEvents($context);
 
         static::assertNull($response->getEvents());
+        static::assertNull($response->getLinks());
 
         $last = $this->client->getLast();
         static::assertNotNull($last);
