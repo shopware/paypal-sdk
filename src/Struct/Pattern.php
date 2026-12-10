@@ -51,7 +51,13 @@ final class Pattern
 
     public const string ACQUIRER_REFERENCE_NUMBER = '^[a-zA-Z0-9]+$';
 
+    public const string BANK_ACCOUNT_NUMBER = '\d+';
+
+    public const string BANK_NICK_NAME = '^[0-9A-Za-z_-]+$';
+
     public const string BILLING_AGREEMENT_ID = '^[a-zA-Z0-9-]+$';
+
+    public const string BUSINESS_INDUSTRY_CODE = '^\d+$';
 
     public const string CARD_LAST_DIGITS = '^[0-9]{2,4}$';
 

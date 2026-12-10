@@ -13,6 +13,9 @@ use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\Common\Link;
 use Shopware\PayPalSDK\Struct\V2\Common\LinkCollection;
 use Shopware\PayPalSDK\Struct\V2\Referral\BusinessEntity;
+use Shopware\PayPalSDK\Struct\V2\Referral\FinancialInstruments;
+use Shopware\PayPalSDK\Struct\V2\Referral\IndividualOwner;
+use Shopware\PayPalSDK\Struct\V2\Referral\IndividualOwnerCollection;
 use Shopware\PayPalSDK\Struct\V2\Referral\LegalConsent;
 use Shopware\PayPalSDK\Struct\V2\Referral\LegalConsentCollection;
 use Shopware\PayPalSDK\Struct\V2\Referral\Operation;
@@ -40,6 +43,12 @@ class Referral extends Struct
     #[OA\Property(property: 'business_entity', ref: BusinessEntity::class)]
     protected BusinessEntity $businessEntity;
 
+    #[OA\Property(property: 'individual_owners', type: 'array', items: new OA\Items(ref: IndividualOwner::class), maxItems: 2)]
+    protected ?IndividualOwnerCollection $individualOwners = null;
+
+    #[OA\Property(property: 'email', type: 'string', minLength: 3, maxLength: 254, pattern: Pattern::LOOSE_EMAIL_ADDRESS, format: 'email')]
+    protected ?string $email = null;
+
     #[OA\Property(property: 'preferred_language_code', type: 'string', minLength: 2, maxLength: 10, pattern: Pattern::LANGUAGE_ALPHA_REGION)]
     protected string $preferredLanguageCode;
 
@@ -48,6 +57,9 @@ class Referral extends Struct
 
     #[OA\Property(property: 'partner_config_override', ref: PartnerConfigOverride::class)]
     protected PartnerConfigOverride $partnerConfigOverride;
+
+    #[OA\Property(property: 'financial_instruments', ref: FinancialInstruments::class)]
+    protected ?FinancialInstruments $financialInstruments = null;
 
     #[OA\Property(property: 'operations', type: 'array', items: new OA\Items(ref: Operation::class), minItems: 1, maxItems: 5)]
     protected ?OperationCollection $operations = null;
@@ -79,6 +91,26 @@ class Referral extends Struct
         $this->businessEntity = $businessEntity;
     }
 
+    public function getIndividualOwners(): IndividualOwnerCollection
+    {
+        return $this->individualOwners ??= new IndividualOwnerCollection();
+    }
+
+    public function setIndividualOwners(?IndividualOwnerCollection $individualOwners): void
+    {
+        $this->individualOwners = $individualOwners;
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(?string $email): void
+    {
+        $this->email = $email;
+    }
+
     public function getPreferredLanguageCode(): string
     {
         return $this->preferredLanguageCode;
@@ -107,6 +139,16 @@ class Referral extends Struct
     public function setPartnerConfigOverride(PartnerConfigOverride $partnerConfigOverride): void
     {
         $this->partnerConfigOverride = $partnerConfigOverride;
+    }
+
+    public function getFinancialInstruments(): ?FinancialInstruments
+    {
+        return $this->financialInstruments;
+    }
+
+    public function setFinancialInstruments(?FinancialInstruments $financialInstruments): void
+    {
+        $this->financialInstruments = $financialInstruments;
     }
 
     public function getOperations(): OperationCollection
