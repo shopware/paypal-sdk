@@ -15,6 +15,18 @@ use Shopware\PayPalSDK\Struct\V1\Reporting\Money;
 #[OA\Schema(schema: 'paypal_v1_reporting_transactions_transaction_info')]
 class TransactionInfo extends Struct
 {
+    /* PayPal or merchant rules denied the transaction. */
+    public const string TRANSACTION_STATUS_DENIED = 'D';
+
+    /* The transaction was created but waits for another payment process to complete, such as an ACH transaction. */
+    public const string TRANSACTION_STATUS_PENDING = 'P';
+
+    /* The transaction successfully completed without a denial and after any pending statuses. */
+    public const string TRANSACTION_STATUS_SUCCESS = 'S';
+
+    /* A successful transaction was reversed and funds were refunded to the original sender. */
+    public const string TRANSACTION_STATUS_REVERSED = 'V';
+
     #[OA\Property(property: 'paypal_account_id', type: 'string', minLength: 1, maxLength: 24, pattern: Pattern::ALNUM_OR_EMPTY)]
     protected ?string $paypalAccountId = null;
 
