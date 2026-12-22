@@ -8,7 +8,6 @@
 namespace Shopware\PayPalSDK\Tests\Unit\Struct;
 
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Struct\Collection;
 use Shopware\PayPalSDK\Struct\V2\Common\Address;
@@ -20,9 +19,6 @@ use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\FooCollection;
  * @internal
  */
 #[CoversClass(Collection::class)]
-#[UsesClass(TestCollection::class)]
-#[UsesClass(Foo::class)]
-#[UsesClass(FooCollection::class)]
 class CollectionTest extends TestCase
 {
     public function testConstructor(): void
@@ -48,7 +44,7 @@ class CollectionTest extends TestCase
         $collection->add((new Money())->assign(['value' => '2']));
 
         $collection->clear();
-        static::assertEmpty($collection->getElements());
+        static::assertSame([], $collection->getElements());
     }
 
     public function testCount(): void
@@ -85,26 +81,26 @@ class CollectionTest extends TestCase
     public function testMap(): void
     {
         $collection = new TestCollection();
-        $collection->map(function (): void {
+        $collection->map(static function (): void {
             static::fail('map should not be called for empty collection');
         });
 
         $collection->add((new Money())->assign(['value' => '1']));
         $collection->add((new Money())->assign(['value' => '2']));
-        $result = $collection->map(fn (Money $element) => $element->getValue() . '_test');
+        $result = $collection->map(static fn (Money $element) => $element->getValue() . '_test');
         static::assertEquals(['1_test', '2_test'], $result);
     }
 
     public function testFmap(): void
     {
         $collection = new TestCollection();
-        $collection->fmap(function (): void {
+        $collection->fmap(static function (): void {
             static::fail('fmap should not be called for empty collection');
         });
 
         $collection->add((new Money())->assign(['value' => '1']));
         $collection->add((new Money())->assign(['value' => '2']));
-        $filtered = $collection->fmap(fn (Money $element) => $element->getValue() === '1' ? false : $element->getValue() . '_test');
+        $filtered = $collection->fmap(static fn (Money $element) => $element->getValue() === '1' ? false : $element->getValue() . '_test');
         static::assertEquals([1 => '2_test'], $filtered);
     }
 
@@ -112,7 +108,7 @@ class CollectionTest extends TestCase
     {
         $collection = new TestCollection();
 
-        $collection->sort(function (): void {
+        $collection->sort(static function (): void {
             static::fail('fmap should not be called for empty collection');
         });
 
@@ -120,7 +116,7 @@ class CollectionTest extends TestCase
         $collection->add((new Money())->assign(['value' => '1']));
         $collection->add((new Money())->assign(['value' => '2']));
 
-        $collection->sort(fn (Money $a, Money $b) => \strcmp($a->getValue(), $b->getValue()));
+        $collection->sort(static fn (Money $a, Money $b) => \strcmp($a->getValue(), $b->getValue()));
 
         static::assertEquals([1, 2, 0], $collection->getKeys());
     }
@@ -128,7 +124,7 @@ class CollectionTest extends TestCase
     public function testFilter(): void
     {
         $collection = new TestCollection();
-        $collection->filter(function (): void {
+        $collection->filter(static function (): void {
             static::fail('filter should not be called for empty collection');
         });
 
@@ -136,7 +132,7 @@ class CollectionTest extends TestCase
         $collection->add((new Money())->assign(['value' => '2']));
         $collection->add((new Money())->assign(['value' => '3']));
 
-        $filtered = $collection->filter(fn (Money $element) => $element->getValue() !== '2');
+        $filtered = $collection->filter(static fn (Money $element) => $element->getValue() !== '2');
         static::assertEquals([0, 2], $filtered->getKeys());
     }
 
@@ -166,7 +162,7 @@ class CollectionTest extends TestCase
     public function testSlice(): void
     {
         $collection = new TestCollection();
-        static::assertEmpty($collection->slice(0)->getElements());
+        static::assertSame([], $collection->slice(0)->getElements());
 
         $collection->add((new Money())->assign(['value' => '1']));
         $collection->add((new Money())->assign(['value' => '2']));

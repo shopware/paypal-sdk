@@ -60,6 +60,7 @@ abstract class Collection implements \IteratorAggregate, \Countable, \JsonSerial
             }
         }
 
+        // @phpstan-ignore-next-line return.type add() rejects elements that are not a TElement
         return $collection;
     }
 

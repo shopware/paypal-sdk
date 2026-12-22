@@ -9,7 +9,6 @@ namespace Shopware\PayPalSDK\Tests\Unit\Struct;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Struct\AgenticCommerce\V1\Context\ShippingErrorContext;
 use Shopware\PayPalSDK\Struct\Collection;
@@ -19,17 +18,12 @@ use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Bank\SepaDebit;
 use Shopware\PayPalSDK\Struct\V2\Order\PaymentSource\Card\AuthenticationResult;
 use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct;
 use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\Bar;
-use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\Foo;
 use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\FooCollection;
 
 /**
  * @internal
  */
 #[CoversClass(Struct::class)]
-#[UsesClass(TestStruct::class)]
-#[UsesClass(Bar::class)]
-#[UsesClass(Foo::class)]
-#[UsesClass(FooCollection::class)]
 class StructTest extends TestCase
 {
     public function testAssignScalarValue(): void
@@ -161,7 +155,7 @@ class StructTest extends TestCase
     #[DataProvider('provideAssignEmptyArrayToNonArrayProperty')]
     public function testAssignEmptyArrayToNonArrayProperty(string $key): void
     {
-        static::assertEmpty($this->cycleStruct([$key => []]));
+        static::assertSame([], $this->cycleStruct([$key => []]));
     }
 
     public static function provideAssignEmptyArrayToNonArrayProperty(): \Generator
@@ -215,7 +209,7 @@ class StructTest extends TestCase
             'no_setter' => 'testValue',
         ]);
 
-        static::assertEmpty($actual);
+        static::assertSame([], $actual);
     }
 
     public function testSerializeDateTime(): void

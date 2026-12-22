@@ -37,6 +37,6 @@ final class CaseConverter
     public static function denormalize(string $propertyName): string
     {
         /** @phpstan-ignore-next-line argument.type */
-        return lcfirst(preg_replace_callback('/(^|_|\.)+(.)/', fn ($match) => ($match[1] === '.' ? '_' : '') . strtoupper($match[2]), $propertyName));
+        return lcfirst(preg_replace_callback('/(^|_|\.)+(.)/', static fn ($match) => ($match[1] === '.' ? '_' : '') . strtoupper($match[2]), $propertyName));
     }
 }

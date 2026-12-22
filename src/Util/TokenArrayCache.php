@@ -15,9 +15,7 @@ final class TokenArrayCache implements CacheInterface
     /**
      * @param array<string, Token> $tokens
      */
-    public function __construct(
-        protected array $tokens = [],
-    ) {}
+    public function __construct(private array $tokens = []) {}
 
     /**
      * @param null $default

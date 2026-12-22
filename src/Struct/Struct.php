@@ -20,7 +20,7 @@ abstract class Struct implements \JsonSerializable
      */
     private static array $assignMetadata = [];
 
-    /** @var array<string, string> */
+    /** @var array<array-key, string> */
     private static array $jsonKeys = [];
 
     final public function __construct() {}

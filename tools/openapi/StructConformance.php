@@ -674,7 +674,7 @@ final class StructConformance
     {
         $type = $schema['type'] ?? null;
         if (\is_array($type)) {
-            $type = array_values(array_diff($type, ['null']))[0] ?? null;
+            $type = array_values(array_filter($type, static fn (mixed $name): bool => $name !== 'null'))[0] ?? null;
         }
 
         if ($type === 'object' || isset($schema['properties'])) {

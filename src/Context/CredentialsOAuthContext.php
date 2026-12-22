@@ -39,7 +39,7 @@ class CredentialsOAuthContext implements CredentialsOAuthContextInterface
     }
 
     /**
-     * @return array{grant_type: string}
+     * @return array{grant_type: string, ...<string, string>}
      */
     public function getBody(): array
     {

@@ -64,9 +64,7 @@ class RetryAfterApiException extends ApiException
                 return null;
             }
 
-            $retryAt = (new \DateTimeImmutable())->modify(\sprintf('+%d seconds', $seconds));
-
-            return $retryAt ?: null;
+            return (new \DateTimeImmutable())->modify(\sprintf('+%d seconds', $seconds));
         }
 
         $retryAt = \strtotime($retryAfter);
