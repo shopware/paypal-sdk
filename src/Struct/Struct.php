@@ -87,7 +87,7 @@ abstract class Struct implements \JsonSerializable
     {
         $data = [];
 
-        foreach (\get_object_vars($this) as $property => $value) {
+        foreach ($this->getVars() as $property => $value) {
             // collection getters create empty collections on read, which must not change the output
             if ($value === null || ($value instanceof Collection && $value->count() === 0)) {
                 continue;
@@ -102,9 +102,10 @@ abstract class Struct implements \JsonSerializable
                 $value = $value->jsonSerialize();
             }
 
-            $data[self::$jsonKeys[$property] ??= CaseConverter::normalize($property)] = $value;
+            $data[\is_int($property) ? $property : self::$jsonKeys[$property] ??= CaseConverter::normalize($property)] = $value;
         }
 
+        // @phpstan-ignore-next-line return.type only the dynamic properties of an ArrayStruct can have int keys
         return $data;
     }
 
@@ -130,7 +131,7 @@ abstract class Struct implements \JsonSerializable
      * Unlike {@see self::jsonSerialize()}, property names are not normalized
      * and properties return as actual values and struct instances.
      *
-     * @return array<string, mixed>
+     * @return array<array-key, mixed>
      */
     public function getVars(): array
     {
