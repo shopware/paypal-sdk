@@ -16,6 +16,7 @@ use Shopware\PayPalSDK\Gateway\PaymentGateway;
 use Shopware\PayPalSDK\Gateway\PaymentV1Gateway;
 use Shopware\PayPalSDK\Gateway\ReportingGateway;
 use Shopware\PayPalSDK\Gateway\TokenGateway;
+use Shopware\PayPalSDK\Gateway\VaultGateway;
 use Shopware\PayPalSDK\Gateway\WebhookGateway;
 use Shopware\PayPalSDK\RequestService;
 use Shopware\PayPalSDK\Struct\V1\Token;
@@ -71,6 +72,11 @@ class TestGateways
     public function tokenGateway(): TokenGateway
     {
         return new TokenGateway($this->client, $this->tokenCache, $this->requestService);
+    }
+
+    public function vaultGateway(): VaultGateway
+    {
+        return new VaultGateway($this->client, $this->tokenGateway(), $this->requestService);
     }
 
     public function webhookGateway(): WebhookGateway
