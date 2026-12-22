@@ -10,7 +10,6 @@ namespace Shopware\PayPalSDK\Tests\Unit\Gateway;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Context\ApiContext;
 use Shopware\PayPalSDK\Context\CredentialsOAuthContext;
@@ -30,7 +29,6 @@ use Shopware\PayPalSDK\Tests\Fixture\Gateway\TestGateway;
  * @internal
  */
 #[CoversClass(AbstractGateway::class)]
-#[UsesClass(TestGateway::class)]
 class AbstractGatewayTest extends TestCase
 {
     protected TestClient $client;

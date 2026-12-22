@@ -8,7 +8,6 @@
 namespace Shopware\PayPalSDK\Tests\Unit\Struct;
 
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Struct\Collection;
 use Shopware\PayPalSDK\Struct\V2\Common\Address;
@@ -20,9 +19,6 @@ use Shopware\PayPalSDK\Tests\Fixture\Struct\TestStruct\FooCollection;
  * @internal
  */
 #[CoversClass(Collection::class)]
-#[UsesClass(TestCollection::class)]
-#[UsesClass(Foo::class)]
-#[UsesClass(FooCollection::class)]
 class CollectionTest extends TestCase
 {
     public function testConstructor(): void
