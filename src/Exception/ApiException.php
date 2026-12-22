@@ -172,6 +172,9 @@ class ApiException extends \Exception implements \JsonSerializable
     public const string CODE_PNREF_EXPIRED = 'PNREF_EXPIRED';
     public const string CODE_PAYPAL_TRANSACTION_ID_EXPIRED = 'PAYPAL_TRANSACTION_ID_EXPIRED';
 
+    // the transaction search finds more rows than it lists for one search, so the caller narrows the filter
+    public const string CODE_RESULTSET_TOO_LARGE = 'RESULTSET_TOO_LARGE';
+
     protected readonly LinkCollection $links;
 
     /**
