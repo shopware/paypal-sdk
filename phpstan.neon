@@ -1,6 +1,4 @@
 includes:
-    - vendor/symplify/phpstan-rules/config/phpunit-rules.neon
-    - vendor/symplify/phpstan-rules/config/static-rules.neon
     - vendor/phpstan/phpstan/conf/bleedingEdge.neon
 
 rules:
@@ -22,6 +20,17 @@ parameters:
     reportStaticMethodSignatures: false
     reportMaybesInPropertyPhpDocTypes: false
 
+    symplify:
+        naming: false
+        complexity: false
+        configurable: false
+        modern: false
+        symfony: false
+        symfonyConfig: false
+        doctrine: false
+        collections: false
+        mocks: true
+
     strictRules:
         allRules: false
         disallowedLooseComparison: true
@@ -36,12 +45,6 @@ parameters:
         - tools
 
     ignoreErrors:
-        - identifier: symplify.forbiddenExtendOfNonAbstractClass
-
-        - # Tests are allowed to do so
-          identifier: symplify.multipleClassLikeInFile
-          path: tests/*
-
         - # That's what they meant for
           message: '#.*#'
           paths:

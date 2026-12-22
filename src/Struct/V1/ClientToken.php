@@ -35,7 +35,7 @@ class ClientToken extends Struct
         // Calculate the expiration date manually
         $expirationDateTime = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
         $interval = \DateInterval::createFromDateString(\sprintf('%s seconds', $newToken->expiresIn));
-        $newToken->expireDateTime = $expirationDateTime->add($interval ?: new \DateInterval('PT0S'));
+        $newToken->expireDateTime = $expirationDateTime->add($interval);
 
         return $newToken;
     }

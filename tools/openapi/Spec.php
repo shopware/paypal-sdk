@@ -209,7 +209,7 @@ final readonly class Spec
         $schema['type'] = 'object';
         $schema['properties'] = $properties;
         if ($required !== []) {
-            $schema['required'] = array_values(array_unique($required));
+            $schema['required'] = array_values(array_unique(array_filter($required, is_string(...))));
         }
 
         return $schema;

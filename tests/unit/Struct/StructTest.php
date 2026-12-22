@@ -161,7 +161,7 @@ class StructTest extends TestCase
     #[DataProvider('provideAssignEmptyArrayToNonArrayProperty')]
     public function testAssignEmptyArrayToNonArrayProperty(string $key): void
     {
-        static::assertEmpty($this->cycleStruct([$key => []]));
+        static::assertSame([], $this->cycleStruct([$key => []]));
     }
 
     public static function provideAssignEmptyArrayToNonArrayProperty(): \Generator
@@ -215,7 +215,7 @@ class StructTest extends TestCase
             'no_setter' => 'testValue',
         ]);
 
-        static::assertEmpty($actual);
+        static::assertSame([], $actual);
     }
 
     public function testSerializeDateTime(): void

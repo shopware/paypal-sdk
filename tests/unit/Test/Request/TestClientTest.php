@@ -147,7 +147,7 @@ class TestClientTest extends TestCase
         static::assertSame('/v2/checkout/orders', $this->client->get(3)?->getRequest()->getUri()->getPath());
 
         $this->client->resetRequests();
-        static::assertEmpty($this->client->getAll());
+        static::assertSame([], $this->client->getAll());
     }
 
     protected function orderGatewayHandler(TestRequestContext $context): ?Response

@@ -20,7 +20,7 @@ abstract class Struct implements \JsonSerializable
      */
     private static array $assignMetadata = [];
 
-    /** @var array<string, string> */
+    /** @var array<array-key, string> */
     private static array $jsonKeys = [];
 
     final public function __construct() {}
@@ -130,7 +130,7 @@ abstract class Struct implements \JsonSerializable
      * Unlike {@see self::jsonSerialize()}, property names are not normalized
      * and properties return as actual values and struct instances.
      *
-     * @return array<string, mixed>
+     * @return array<array-key, mixed>
      */
     public function getVars(): array
     {

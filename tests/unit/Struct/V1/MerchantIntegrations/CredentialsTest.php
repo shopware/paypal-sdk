@@ -25,6 +25,6 @@ class CredentialsTest extends TestCase
         ]);
 
         static::assertSame(Credentials::class . " Object\n(\n)\n", \print_r($credentials, true));
-        static::assertEmpty($credentials->jsonSerialize());
+        static::assertSame([], $credentials->jsonSerialize());
     }
 }

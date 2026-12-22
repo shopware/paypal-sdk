@@ -34,7 +34,7 @@ class ClientTokenOAuthContext extends CredentialsOAuthContext
     }
 
     /**
-     * @return array{grant_type: string, response_type: string, 'domains[]'?: string}
+     * @return array{grant_type: string, response_type: string, 'domains[]'?: string, ...<string, string>}
      */
     public function getBody(): array
     {

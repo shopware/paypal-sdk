@@ -116,7 +116,7 @@ class TokenGatewayTest extends TestCase
 
     public function testNonCacheableContextNeverAccessesCache(): void
     {
-        $oauthContext = $this->createMock(OAuthContextInterface::class);
+        $oauthContext = static::createStub(OAuthContextInterface::class);
         $oauthContext->method('getCacheKey')->willReturn(null);
         $oauthContext->method('getBody')->willReturn(['grant_type' => 'client_credentials']);
         $context = new ApiContext($oauthContext, true);

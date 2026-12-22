@@ -104,7 +104,7 @@ class OpenAPISchemaTest extends TestCase
             }
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     public function testGenerationWithoutWarningsOrErrors(): void
@@ -120,7 +120,7 @@ class OpenAPISchemaTest extends TestCase
             $failures[] = $record->level->getName() . ': ' . $record->message;
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     public function testClassSchemaNaming(): void
@@ -141,7 +141,7 @@ class OpenAPISchemaTest extends TestCase
             }
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     /**
@@ -185,7 +185,7 @@ class OpenAPISchemaTest extends TestCase
             }
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     /**
@@ -216,7 +216,7 @@ class OpenAPISchemaTest extends TestCase
             }
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     public function testEmptyStructSchemasAreObjects(): void
@@ -245,7 +245,7 @@ class OpenAPISchemaTest extends TestCase
             }
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     public function testNullablePropertiesCanBeReadAndAssignedNull(): void
@@ -295,7 +295,7 @@ class OpenAPISchemaTest extends TestCase
             }
         }
 
-        static::assertEmpty($failures, \implode(\PHP_EOL, $failures));
+        static::assertSame([], $failures, \implode(\PHP_EOL, $failures));
     }
 
     private function schemaForSource(string $class): ?Schema
@@ -319,7 +319,7 @@ class OpenAPISchemaTest extends TestCase
     {
         $parts = \explode('\\', $fqdn); // split fqdn into parts
         $parts = \array_map(fn ($part) => $this->camelToSnakeCase($part), $parts); // normalize each part to snake_case
-        $parts = \array_filter($parts, fn ($part) => (bool) $part); // remove empty parts
+        $parts = \array_filter($parts, static fn ($part) => (bool) $part); // remove empty parts
 
         return \implode('_', $parts);
     }

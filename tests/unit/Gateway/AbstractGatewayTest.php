@@ -11,7 +11,6 @@ use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Shopware\PayPalSDK\Context\ApiContext;
 use Shopware\PayPalSDK\Context\CredentialsOAuthContext;
@@ -36,9 +35,6 @@ class AbstractGatewayTest extends TestCase
 {
     protected TestClient $client;
 
-    /** @phpstan-ignore-next-line phpunit.noMockObjectAndRealObjectProperty */
-    protected RequestService&MockObject $requestService;
-
     protected TestGateways $gateways;
 
     protected TestGateway $gateway;
@@ -46,18 +42,17 @@ class AbstractGatewayTest extends TestCase
     protected function setUp(): void
     {
         $this->client = new TestClient();
-        $this->requestService = $this->createMock(RequestService::class);
-        $this->gateways = new TestGateways($this->client, $this->requestService);
-
-        $this->gateway = new TestGateway($this->client, $this->gateways->tokenGateway(), $this->requestService);
+        $this->useRequestService(new RequestService());
     }
 
     public function testRequest(): void
     {
         $requestService = new RequestService();
-        $this->requestService->expects(static::once())->method('createRequest')->willReturnCallback($requestService->createRequest(...));
-        $this->requestService->expects(static::once())->method('withBody')->willReturnCallback($requestService->withBody(...));
-        $this->requestService->expects(static::once())->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
+        $requestServiceMock = $this->createMock(RequestService::class);
+        $this->useRequestService($requestServiceMock);
+        $requestServiceMock->expects(static::once())->method('createRequest')->willReturnCallback($requestService->createRequest(...));
+        $requestServiceMock->expects(static::once())->method('withBody')->willReturnCallback($requestService->withBody(...));
+        $requestServiceMock->expects(static::once())->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
 
         $body = new class extends Struct {
             protected string $someKey = 'test-value';
@@ -106,9 +101,11 @@ class AbstractGatewayTest extends TestCase
     public function testRequestWithoutBody(): void
     {
         $requestService = new RequestService();
-        $this->requestService->expects(static::once())->method('createRequest')->willReturnCallback($requestService->createRequest(...));
-        $this->requestService->expects(static::never())->method('withBody');
-        $this->requestService->expects(static::once())->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
+        $requestServiceMock = $this->createMock(RequestService::class);
+        $this->useRequestService($requestServiceMock);
+        $requestServiceMock->expects(static::once())->method('createRequest')->willReturnCallback($requestService->createRequest(...));
+        $requestServiceMock->expects(static::never())->method('withBody');
+        $requestServiceMock->expects(static::once())->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
 
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
 
@@ -143,9 +140,11 @@ class AbstractGatewayTest extends TestCase
     public function testRequestWithoutBodyExpectsBody(): void
     {
         $requestService = new RequestService();
-        $this->requestService->expects(static::once())->method('createRequest')->willReturnCallback($requestService->createRequest(...));
-        $this->requestService->expects(static::never())->method('withBody');
-        $this->requestService->expects(static::once())->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
+        $requestServiceMock = $this->createMock(RequestService::class);
+        $this->useRequestService($requestServiceMock);
+        $requestServiceMock->expects(static::once())->method('createRequest')->willReturnCallback($requestService->createRequest(...));
+        $requestServiceMock->expects(static::never())->method('withBody');
+        $requestServiceMock->expects(static::once())->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
 
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
 
@@ -174,8 +173,6 @@ class AbstractGatewayTest extends TestCase
     #[DataProvider('provideRequestRetriesWithRefreshedTokenOnInvalidCachedToken')]
     public function testRequestRetriesWithRefreshedTokenOnInvalidCachedToken(string $body): void
     {
-        $this->useRealRequestService();
-
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
         $this->gateways->setCachedToken($context, $this->createToken('CACHED-TOKEN'));
 
@@ -207,8 +204,6 @@ class AbstractGatewayTest extends TestCase
 
     public function testRequestDoesNotRetryWithFreshToken(): void
     {
-        $this->useRealRequestService();
-
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
 
         // no cached token, so the token gateway requests a fresh one
@@ -227,8 +222,6 @@ class AbstractGatewayTest extends TestCase
 
     public function testRequestDoesNotRetryOnOtherApiException(): void
     {
-        $this->useRealRequestService();
-
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
         $this->gateways->setCachedToken($context, $this->createToken('CACHED-TOKEN'));
 
@@ -249,8 +242,6 @@ class AbstractGatewayTest extends TestCase
 
     public function testRequestRethrowsWhenRetryFailsAgain(): void
     {
-        $this->useRealRequestService();
-
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
         $this->gateways->setCachedToken($context, $this->createToken('CACHED-TOKEN'));
 
@@ -270,8 +261,6 @@ class AbstractGatewayTest extends TestCase
 
     public function testRequestRetrySendsBodyAgain(): void
     {
-        $this->useRealRequestService();
-
         $context = new ApiContext(new CredentialsOAuthContext('client-id', 'client-secret'), true);
         $this->gateways->setCachedToken($context, $this->createToken('CACHED-TOKEN'));
 
@@ -293,16 +282,10 @@ class AbstractGatewayTest extends TestCase
         static::assertJsonStringEqualsJsonString(\json_encode($body, \JSON_THROW_ON_ERROR), (string) $retry->getBody());
     }
 
-    /**
-     * Replaces the mocked request service with a real one, so responses are handled
-     * and {@see ApiException}s are actually thrown.
-     */
-    protected function useRealRequestService(): void
+    protected function useRequestService(RequestService $requestService): void
     {
-        $requestService = new RequestService();
-        $this->requestService->method('createRequest')->willReturnCallback($requestService->createRequest(...));
-        $this->requestService->method('withBody')->willReturnCallback($requestService->withBody(...));
-        $this->requestService->method('handleResponse')->willReturnCallback($requestService->handleResponse(...));
+        $this->gateways = new TestGateways($this->client, $requestService);
+        $this->gateway = new TestGateway($this->client, $this->gateways->tokenGateway(), $requestService);
     }
 
     protected function createToken(string $accessToken): Token
