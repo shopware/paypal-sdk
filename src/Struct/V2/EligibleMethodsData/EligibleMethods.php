@@ -10,17 +10,23 @@ namespace Shopware\PayPalSDK\Struct\V2\EligibleMethodsData;
 use OpenApi\Attributes as OA;
 use Shopware\PayPalSDK\Struct\Struct;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\AdvancedCards;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Afterpay;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\ApplePay;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Bancontact;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Bizum;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Blik;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Boletobancario;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Eps;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\GooglePay;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Ideal;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Klarna;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Multibanco;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\MyBank;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\OxxoPay;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\P24;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Paypal;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\PaypalPayLater;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Swish;
 
 /**
  * @experimental
@@ -63,6 +69,33 @@ class EligibleMethods extends Struct
 
     #[OA\Property(property: 'klarna', ref: Klarna::class)]
     protected ?Klarna $klarna = null;
+
+    #[OA\Property(property: 'oxxo_pay', ref: OxxoPay::class)]
+    protected ?OxxoPay $oxxoPay = null;
+
+    #[OA\Property(property: 'multibanco', ref: Multibanco::class)]
+    protected ?Multibanco $multibanco = null;
+
+    #[OA\Property(property: 'mybank', ref: MyBank::class)]
+    protected ?MyBank $mybank = null;
+
+    #[OA\Property(property: 'boletobancario', ref: Boletobancario::class)]
+    protected ?Boletobancario $boletobancario = null;
+
+    #[OA\Property(property: 'afterpay', ref: Afterpay::class)]
+    protected ?Afterpay $afterpay = null;
+
+    #[OA\Property(property: 'swish', ref: Swish::class)]
+    protected ?Swish $swish = null;
+
+    /**
+     * PayPal lists an eligible method without details as an empty object, which {@see Struct::assign()} skips.
+     * A null entry keeps such a method from being empty and is itself ignored.
+     */
+    public function assign(#[\SensitiveParameter] array $data): static
+    {
+        return parent::assign(\array_map(static fn (mixed $method): mixed => $method === [] ? [null] : $method, $data));
+    }
 
     public function getPayPal(): ?Paypal
     {
@@ -182,6 +215,66 @@ class EligibleMethods extends Struct
     public function setKlarna(?Klarna $klarna): void
     {
         $this->klarna = $klarna;
+    }
+
+    public function getOxxoPay(): ?OxxoPay
+    {
+        return $this->oxxoPay;
+    }
+
+    public function setOxxoPay(?OxxoPay $oxxoPay): void
+    {
+        $this->oxxoPay = $oxxoPay;
+    }
+
+    public function getMultibanco(): ?Multibanco
+    {
+        return $this->multibanco;
+    }
+
+    public function setMultibanco(?Multibanco $multibanco): void
+    {
+        $this->multibanco = $multibanco;
+    }
+
+    public function getMybank(): ?MyBank
+    {
+        return $this->mybank;
+    }
+
+    public function setMybank(?MyBank $mybank): void
+    {
+        $this->mybank = $mybank;
+    }
+
+    public function getBoletobancario(): ?Boletobancario
+    {
+        return $this->boletobancario;
+    }
+
+    public function setBoletobancario(?Boletobancario $boletobancario): void
+    {
+        $this->boletobancario = $boletobancario;
+    }
+
+    public function getAfterpay(): ?Afterpay
+    {
+        return $this->afterpay;
+    }
+
+    public function setAfterpay(?Afterpay $afterpay): void
+    {
+        $this->afterpay = $afterpay;
+    }
+
+    public function getSwish(): ?Swish
+    {
+        return $this->swish;
+    }
+
+    public function setSwish(?Swish $swish): void
+    {
+        $this->swish = $swish;
     }
 
     /**
