@@ -35,7 +35,9 @@ class AbstractGatewayTest extends TestCase
 {
     protected TestClient $client;
 
-    /** @phpstan-ignore-next-line phpunit.noMockObjectAndRealObjectProperty */
+    /**
+     * @phpstan-ignore-next-line phpunit.noMockObjectAndRealObjectProperty
+     */
     protected RequestService&MockObject $requestService;
 
     protected TestGateways $gateways;

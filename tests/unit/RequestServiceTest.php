@@ -48,7 +48,7 @@ class RequestServiceTest extends TestCase
         static::assertSame('GET', $request->getMethod());
         static::assertSame('https://api-m.paypal.com/some/endpoint', (string) $request->getUri());
         static::assertEquals(['Host' => ['api-m.paypal.com']], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testCreateRequestWithSandbox(): void
@@ -63,7 +63,7 @@ class RequestServiceTest extends TestCase
         static::assertSame('GET', $request->getMethod());
         static::assertSame('https://api-m.sandbox.paypal.com/some/endpoint', (string) $request->getUri());
         static::assertEquals(['Host' => ['api-m.sandbox.paypal.com']], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testCreateRequestWithQuery(): void
@@ -79,7 +79,7 @@ class RequestServiceTest extends TestCase
         static::assertSame('GET', $request->getMethod());
         static::assertSame('https://api-m.paypal.com/some/endpoint?key=value&kEY2=vaL%C3%BCe2', (string) $request->getUri());
         static::assertEquals(['Host' => ['api-m.paypal.com']], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testCreateRequestWithHeaders(): void
@@ -99,7 +99,7 @@ class RequestServiceTest extends TestCase
             'x-header' => ['value'],
             'paypal-partner-attribution-id' => ['some-partner-id'],
         ], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testCreateRequestWithThirdParty(): void
@@ -119,7 +119,7 @@ class RequestServiceTest extends TestCase
             'Host' => ['api-m.paypal.com'],
             'PayPal-Auth-Assertion' => ['eyJhbGciOiJub25lIn0=.eyJpc3MiOiIiLCJwYXllcl9pZCI6InNvbWUtbWVyY2hhbnQtaWQifQ==.'],
         ], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testCreateRequestWithThirdPartyWithoutMerchantId(): void
@@ -152,7 +152,7 @@ class RequestServiceTest extends TestCase
         static::assertEquals([
             'Host' => ['api-m.paypal.com'],
         ], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testCreateRequestWithAll(): void
@@ -177,7 +177,7 @@ class RequestServiceTest extends TestCase
             'PayPal-Auth-Assertion' => ['eyJhbGciOiJub25lIn0=.eyJpc3MiOiIiLCJwYXllcl9pZCI6InNvbWUtbWVyY2hhbnQtaWQifQ==.'],
             'Content-Type' => ['application/json'],
         ], $request->getHeaders());
-        static::assertEmpty((string) $request->getBody());
+        static::assertSame('', (string) $request->getBody());
     }
 
     public function testWithBody(): void

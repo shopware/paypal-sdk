@@ -18,9 +18,7 @@ use Shopware\PayPalSDK\Exception\ExceptionFactory;
 
 class RequestService implements RequestServiceInterface
 {
-    public function __construct(
-        protected readonly Psr17Factory $factory = new Psr17Factory(),
-    ) {}
+    public function __construct(protected readonly Psr17Factory $factory = new Psr17Factory()) {}
 
     /**
      * @throws \LogicException
