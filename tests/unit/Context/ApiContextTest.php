@@ -126,7 +126,7 @@ class ApiContextTest extends TestCase
         $newContext = $context->withHeader('paypal-header', null);
 
         static::assertNotSame($context, $newContext);
-        static::assertEmpty($newContext->getHeaders());
+        static::assertSame([], $newContext->getHeaders());
     }
 
     public function testWithQueryParameter(): void
@@ -145,7 +145,7 @@ class ApiContextTest extends TestCase
         $newContext = $context->withQueryParameter('Query-Param', null);
 
         static::assertNotSame($context, $newContext);
-        static::assertEmpty($newContext->getQueryParameters());
+        static::assertSame([], $newContext->getQueryParameters());
 
         $newContext = $context->withQueryParameter('query-param', 'someValue');
 
@@ -181,7 +181,7 @@ class ApiContextTest extends TestCase
         $newContext = $context->withPartnerAttributionId(null);
 
         static::assertNotSame($context, $newContext);
-        static::assertEmpty($newContext->getHeaders());
+        static::assertSame([], $newContext->getHeaders());
     }
 
     public function testWithPreferRepresentation(): void
@@ -200,7 +200,7 @@ class ApiContextTest extends TestCase
         $newContext = $context->withPreferRepresentation(false);
 
         static::assertNotSame($context, $newContext);
-        static::assertEmpty($newContext->getHeaders());
+        static::assertSame([], $newContext->getHeaders());
     }
 
     public function testWithRequestId(): void
@@ -219,7 +219,7 @@ class ApiContextTest extends TestCase
         $newContext = $context->withRequestId(null);
 
         static::assertNotSame($context, $newContext);
-        static::assertEmpty($newContext->getHeaders());
+        static::assertSame([], $newContext->getHeaders());
     }
 
     public function testWithClientMetadataId(): void
@@ -238,6 +238,6 @@ class ApiContextTest extends TestCase
         $newContext = $context->withClientMetadataId(null);
 
         static::assertNotSame($context, $newContext);
-        static::assertEmpty($newContext->getHeaders());
+        static::assertSame([], $newContext->getHeaders());
     }
 }

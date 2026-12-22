@@ -61,13 +61,13 @@ class StructTest extends TestCase
     public function testAssignNull(): void
     {
         $data = ['foo' => null];
-        static::assertEmpty($this->cycleStruct($data));
+        static::assertSame([], $this->cycleStruct($data));
     }
 
     public function testAssignEmptyArray(): void
     {
         $data = ['foo' => []];
-        static::assertEmpty($this->cycleStruct($data));
+        static::assertSame([], $this->cycleStruct($data));
     }
 
     public function testAssignNoSetter(): void
@@ -76,7 +76,7 @@ class StructTest extends TestCase
             'no_setter' => 'testValue',
         ]);
 
-        static::assertEmpty($actual);
+        static::assertSame([], $actual);
     }
 
     /**

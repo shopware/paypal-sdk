@@ -41,7 +41,7 @@ class UserIdOAuthContext extends CredentialsOAuthContext
     }
 
     /**
-     * @return array{grant_type: string, response_type: string, target_customer_id?: string}
+     * @return array{grant_type: string, response_type: string, target_customer_id?: string, ...<string, string>}
      */
     public function getBody(): array
     {

@@ -25,7 +25,7 @@ class TokenTest extends TestCase
         ]);
 
         static::assertSame(Token::class . " Object\n(\n)\n", \print_r($token, true));
-        static::assertEmpty($token->jsonSerialize());
+        static::assertSame([], $token->jsonSerialize());
     }
 
     public function testIsNotCachedByDefault(): void
@@ -70,7 +70,7 @@ class TokenTest extends TestCase
         ]);
         $token->setCached(true);
 
-        static::assertEmpty($token->jsonSerialize());
+        static::assertSame([], $token->jsonSerialize());
         static::assertSame(Token::class . " Object\n(\n)\n", \print_r($token, true));
     }
 
