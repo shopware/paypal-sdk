@@ -35,6 +35,7 @@ return [
     'sdk-only V2\EligibleMethodsData\EligibleMethods::$oxxoPay' => 'the find-eligible-methods spec lists only PayPal, Venmo and Pay Later (#56)',
     'sdk-only V2\EligibleMethodsData\EligibleMethods::$p24' => 'the find-eligible-methods spec lists only PayPal, Venmo and Pay Later (#55)',
     'sdk-only V2\EligibleMethodsData\EligibleMethods::$swish' => 'the find-eligible-methods spec lists only PayPal, Venmo and Pay Later (#56)',
+    'sdk-only V2\EligibleMethodsData\EligibleMethods::$trustly' => 'the find-eligible-methods spec lists only PayPal, Venmo and Pay Later (#56)',
     'sdk-only V2\FindEligibleMethods\Preferences::$commit' => 'not in the find-eligible-methods spec (#55)',
     'sdk-only V2\FindEligibleMethods\Preferences::$intent' => 'not in the find-eligible-methods spec (#55)',
     'sdk-only V2\FindEligibleMethods\Preferences::$vault' => 'not in the find-eligible-methods spec (#55)',

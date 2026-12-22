@@ -27,6 +27,8 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\P24;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Paypal;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\PaypalPayLater;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Swish;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Trustly;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Venmo;
 
 /**
  * @experimental
@@ -87,6 +89,12 @@ class EligibleMethods extends Struct
 
     #[OA\Property(property: 'swish', ref: Swish::class)]
     protected ?Swish $swish = null;
+
+    #[OA\Property(property: 'trustly', ref: Trustly::class)]
+    protected ?Trustly $trustly = null;
+
+    #[OA\Property(property: 'venmo', ref: Venmo::class)]
+    protected ?Venmo $venmo = null;
 
     /**
      * PayPal lists an eligible method without details as an empty object, which {@see Struct::assign()} skips.
@@ -275,6 +283,26 @@ class EligibleMethods extends Struct
     public function setSwish(?Swish $swish): void
     {
         $this->swish = $swish;
+    }
+
+    public function getTrustly(): ?Trustly
+    {
+        return $this->trustly;
+    }
+
+    public function setTrustly(?Trustly $trustly): void
+    {
+        $this->trustly = $trustly;
+    }
+
+    public function getVenmo(): ?Venmo
+    {
+        return $this->venmo;
+    }
+
+    public function setVenmo(?Venmo $venmo): void
+    {
+        $this->venmo = $venmo;
     }
 
     /**

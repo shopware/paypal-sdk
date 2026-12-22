@@ -26,6 +26,8 @@ use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\OxxoPay;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\P24;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Paypal;
 use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Swish;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Trustly;
+use Shopware\PayPalSDK\Struct\V2\EligibleMethodsData\EligibleMethods\Venmo;
 
 /**
  * @internal
@@ -63,6 +65,7 @@ class EligibleMethodsTest extends TestCase
         yield 'OXXO' => ['{"oxxo_pay":{}}', OxxoPay::class];
         yield 'Przelewy24' => ['{"p24":{}}', P24::class];
         yield 'Swish' => ['{"swish":{}}', Swish::class];
+        yield 'Trustly' => ['{"trustly":{}}', Trustly::class];
     }
 
     public function testOnlyListedMethodsAreEligible(): void
@@ -75,6 +78,15 @@ class EligibleMethodsTest extends TestCase
         static::assertTrue($eligibleMethods->has(P24::class));
         static::assertFalse($eligibleMethods->has(Klarna::class));
         static::assertFalse($eligibleMethods->has(Bancontact::class));
+    }
+
+    public function testVenmoIsNotMistakenForPaypal(): void
+    {
+        $eligibleMethods = $this->decode('{"venmo":{"can_be_vaulted":true}}');
+
+        static::assertTrue($eligibleMethods->has(Venmo::class));
+        static::assertFalse($eligibleMethods->has(Paypal::class));
+        static::assertSame('{"venmo":{"can_be_vaulted":true}}', \json_encode($eligibleMethods, \JSON_THROW_ON_ERROR));
     }
 
     private function decode(string $json): EligibleMethods
